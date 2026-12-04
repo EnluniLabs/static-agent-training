@@ -1,0 +1,41 @@
+{
+  "merge": "L2+R3",
+  "merge_results": {
+    "pairs": 17,
+    "mixed_percent": 19.38109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 3403,
+        "episodes": 8280,
+        "percent": 41.09903381642512
+      },
+      "long_left": {
+        "successes": 1097,
+        "episodes": 8120,
+        "percent": 13.509852216748769
+      },
+      "short_right": {
+        "successes": 1662,
+        "episodes": 8280,
+        "percent": 20.07246376811594
+      },
+      "long_right": {
+        "successes": 195,
+        "episodes": 8120,
+        "percent": 2.4014778325123154
+      }
+    },
+    "gain_over_better_parent_pp": -2.6310975609756078
+  },
+  "original_generation": 87,
+  "original_pairs": 7,
+  "original_mixed": 20.420731707317074,
+  "original_direction": [
+    30.265700483091788,
+    3.7192118226600983,
+    40.48309178743961,
+    6.625615763546798
+  ],
+  "episodes": 32800,
+  "learning": "off"
+}

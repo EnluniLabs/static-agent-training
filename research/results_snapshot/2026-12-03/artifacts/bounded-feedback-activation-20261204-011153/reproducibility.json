@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-04T01:17:19.741547+00:00",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "git_revision": "3278544e39613b51c116307db004a6afb1dc255a",
+  "source_manifest": "source-hashes.json",
+  "previous_candidate_sha256": {
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-101/z_off/champion.json.gz": "c1e5bdde812da61068a3879be9e317dd8c788d8c6d135fc6d4462d42dd5048be",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-101/z_both/champion.json.gz": "28889661107efd0c7aa68660136dd2c307b9cd3cf46bdbd097822d7aaf92c3a4",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-101/mlp_empirical/champion.json.gz": "a021f1a8dd6e69e273703a90c87beb558974be5f22b325091b7a62272ed0cae7",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-101/gru_empirical/champion.json.gz": "b4b05a2ab67200be5ca85c743f3f99246531f79294d06a9b004a116f2440e5a9",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-211/z_off/champion.json.gz": "096e8a4bbc951ef937cc26f01f284395cb95e9de5c62558ecab904b536744d5a",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-211/z_both/champion.json.gz": "535cf29e5e622a2c70ce1a51c05a261f9f30e8f4236989ea337ba4c7126d7b47",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-211/mlp_empirical/champion.json.gz": "fb19240e6e9e57585a7664620bdcb852a8fb1e0144cd2645b1399f4fedd2713a",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-211/gru_empirical/champion.json.gz": "0f9a53e61650b01d720709be3555b1d9fe7ebe68d8e5b94053104f0a600e3bd4",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-307/z_off/champion.json.gz": "5c65189dcb5b06842ff58e5faeabda8f4404f3ec7db1b73f5687c3495f3709bd",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-307/z_both/champion.json.gz": "46b16bb0e20dee89e838a07393e7171b05016d8fb71dc544ad62d2bc8dd40ad5",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-307/mlp_empirical/champion.json.gz": "7b2d11910214c28d7146f32fba43c7f01a0400a17b05493d0747b6fcc37d84d3",
+    "runs/independent-native-architecture-pilot-20261203-163910/seed-307/gru_empirical/champion.json.gz": "0d77727da74ff892ae2d322ce997914bd8be3d81962123ca3d79b02e4b2cefda"
+  },
+  "commands": [
+    ".venv/bin/python -m unittest research.feedback_activation.test_runtime research.feedback_activation.test_run tests.test_agent_z tests.test_agent_z_plus tests.test_agent_z_plus_evolved_mode research.architecture_comparison.test_neural_models",
+    ".venv/bin/python -u -m research.feedback_activation.run --output runs/NEW_DIRECTORY",
+    ".venv/bin/python -m research.feedback_activation.reporting.analyze runs/NEW_DIRECTORY"
+  ]
+}

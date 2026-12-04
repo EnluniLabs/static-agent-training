@@ -1,0 +1,99 @@
+{
+  "source": "runs/z-plus-best-ever-champion-merge-20261124-222043",
+  "learning": "both",
+  "empirical_rate": 0.05,
+  "structural_rate": 0.05,
+  "episodes": 32800,
+  "reset_semantics": "Each distance/direction bucket and replay seed starts from original candidate weights, matching the frozen assessment call boundaries.",
+  "baseline": {
+    "selection": {
+      "left": {
+        "generation": 316,
+        "held_out": 0.734,
+        "training": 0.77
+      },
+      "right": {
+        "generation": 439,
+        "held_out": 0.6,
+        "training": 0.576
+      }
+    },
+    "episodes": 32800,
+    "results": {
+      "left": {
+        "mixed": 38.00609756097561,
+        "left": 73.0060975609756,
+        "right": 3.0060975609756095,
+        "pairs": 15,
+        "direction": {
+          "short_left": 88.67149758454106,
+          "long_left": 57.032019704433495,
+          "short_right": 5.942028985507246,
+          "long_right": 0.012315270935960592
+        }
+      },
+      "right": {
+        "mixed": 28.01829268292683,
+        "left": 0.4634146341463415,
+        "right": 55.573170731707314,
+        "pairs": 38,
+        "direction": {
+          "short_left": 0.9178743961352657,
+          "long_left": 0.0,
+          "short_right": 95.65217391304348,
+          "long_right": 14.704433497536947
+        }
+      },
+      "merged": {
+        "mixed": 11.527439024390244,
+        "left": 8.195121951219512,
+        "right": 14.859756097560975,
+        "pairs": 51,
+        "direction": {
+          "short_left": 16.147342995169083,
+          "long_left": 0.08620689655172414,
+          "short_right": 19.758454106280194,
+          "long_right": 9.864532019704434
+        }
+      }
+    }
+  },
+  "results": {
+    "left": {
+      "mixed": 0.7286585365853658,
+      "left": 1.201219512195122,
+      "right": 0.25609756097560976,
+      "pairs": 15,
+      "direction": {
+        "short_left": 1.9685990338164252,
+        "long_left": 0.4187192118226601,
+        "short_right": 0.5072463768115942,
+        "long_right": 0.0
+      }
+    },
+    "right": {
+      "mixed": 0.5030487804878049,
+      "left": 0.10365853658536585,
+      "right": 0.9024390243902439,
+      "pairs": 38,
+      "direction": {
+        "short_left": 0.20531400966183574,
+        "long_left": 0.0,
+        "short_right": 1.7028985507246377,
+        "long_right": 0.08620689655172414
+      }
+    },
+    "merged": {
+      "mixed": 0.3719512195121951,
+      "left": 0.3597560975609756,
+      "right": 0.38414634146341464,
+      "pairs": 51,
+      "direction": {
+        "short_left": 0.7125603864734299,
+        "long_left": 0.0,
+        "short_right": 0.6763285024154589,
+        "long_right": 0.08620689655172414
+      }
+    }
+  }
+}

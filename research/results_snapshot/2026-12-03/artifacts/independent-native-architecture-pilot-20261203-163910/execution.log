@@ -1,0 +1,180 @@
+101 z_off {'generation': 1, 'mean': 0.18098958333333334, 'best': 0.24375, 'mean_parameters': 903.4375, 'max_parameters': 1416, 'rejected_developments': 1, 'held_out_frozen': 0.16875}
+101 z_empirical {'generation': 1, 'mean': 0.18098958333333334, 'best': 0.24375, 'mean_parameters': 903.4375, 'max_parameters': 1416, 'rejected_developments': 1, 'held_out_frozen': 0.16875}
+101 z_off {'generation': 10, 'mean': 0.2, 'best': 0.26875, 'mean_parameters': 1149.2708333333333, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 z_empirical {'generation': 10, 'mean': 0.2, 'best': 0.26875, 'mean_parameters': 1149.2708333333333, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 z_off {'generation': 20, 'mean': 0.172265625, 'best': 0.23125, 'mean_parameters': 833.375, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+101 z_empirical {'generation': 20, 'mean': 0.172265625, 'best': 0.23125, 'mean_parameters': 833.375, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+101 z_off {'generation': 30, 'mean': 0.18815104166666666, 'best': 0.26875, 'mean_parameters': 925.5625, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+101 z_empirical {'generation': 30, 'mean': 0.18815104166666666, 'best': 0.26875, 'mean_parameters': 925.5625, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+101 z_off {'generation': 40, 'mean': 0.17408854166666668, 'best': 0.2375, 'mean_parameters': 928.0208333333334, 'max_parameters': 1829, 'rejected_developments': 0, 'held_out_frozen': 0.15}
+101 z_empirical {'generation': 40, 'mean': 0.17408854166666668, 'best': 0.2375, 'mean_parameters': 928.0208333333334, 'max_parameters': 1829, 'rejected_developments': 0, 'held_out_frozen': 0.15}
+101 z_off {'generation': 50, 'mean': 0.154296875, 'best': 0.21875, 'mean_parameters': 963.6666666666666, 'max_parameters': 1593, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+101 z_empirical {'generation': 50, 'mean': 0.154296875, 'best': 0.21875, 'mean_parameters': 963.6666666666666, 'max_parameters': 1593, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+101 z_off {'generation': 60, 'mean': 0.20260416666666667, 'best': 0.25625, 'mean_parameters': 982.1041666666666, 'max_parameters': 1298, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+101 z_empirical {'generation': 60, 'mean': 0.20260416666666667, 'best': 0.25625, 'mean_parameters': 982.1041666666666, 'max_parameters': 1298, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+101 z_off {'generation': 70, 'mean': 0.18385416666666668, 'best': 0.24375, 'mean_parameters': 1068.1458333333333, 'max_parameters': 1416, 'rejected_developments': 0, 'held_out_frozen': 0.29375}
+101 z_empirical {'generation': 70, 'mean': 0.18385416666666668, 'best': 0.24375, 'mean_parameters': 1068.1458333333333, 'max_parameters': 1416, 'rejected_developments': 0, 'held_out_frozen': 0.29375}
+101 z_off {'generation': 80, 'mean': 0.17630208333333333, 'best': 0.2375, 'mean_parameters': 1171.3958333333333, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+CELL COMPLETE 101 z_off 0.20121951219512196
+101 z_empirical {'generation': 80, 'mean': 0.17630208333333333, 'best': 0.2375, 'mean_parameters': 1171.3958333333333, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+101 z_both {'generation': 1, 'mean': 0.178515625, 'best': 0.23125, 'mean_parameters': 903.4375, 'max_parameters': 1416, 'rejected_developments': 1, 'held_out_frozen': 0.2}
+CELL COMPLETE 101 z_empirical 0.20121951219512196
+101 anonymous_both {'generation': 1, 'mean': 0.18059895833333334, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.15}
+101 z_both {'generation': 10, 'mean': 0.20403645833333334, 'best': 0.275, 'mean_parameters': 881.3125, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.16875}
+101 anonymous_both {'generation': 10, 'mean': 0.19869791666666667, 'best': 0.2625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 z_both {'generation': 20, 'mean': 0.185546875, 'best': 0.24375, 'mean_parameters': 590, 'max_parameters': 1121, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+101 z_both {'generation': 30, 'mean': 0.19361979166666668, 'best': 0.275, 'mean_parameters': 464.625, 'max_parameters': 649, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+101 anonymous_both {'generation': 20, 'mean': 0.1765625, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+101 z_both {'generation': 40, 'mean': 0.17486979166666666, 'best': 0.21875, 'mean_parameters': 339.25, 'max_parameters': 649, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+101 z_both {'generation': 50, 'mean': 0.1734375, 'best': 0.225, 'mean_parameters': 533.4583333333334, 'max_parameters': 1062, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+101 z_both {'generation': 60, 'mean': 0.22044270833333332, 'best': 0.28125, 'mean_parameters': 458.4791666666667, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.225}
+101 anonymous_both {'generation': 30, 'mean': 0.19752604166666668, 'best': 0.25625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 z_both {'generation': 70, 'mean': 0.198828125, 'best': 0.2625, 'mean_parameters': 709.2291666666666, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.2875}
+101 anonymous_both {'generation': 40, 'mean': 0.16015625, 'best': 0.21875, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.14375}
+101 z_both {'generation': 80, 'mean': 0.201953125, 'best': 0.275, 'mean_parameters': 800.1875, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.25625}
+CELL COMPLETE 101 z_both 0.19634146341463415
+101 mlp_empirical {'generation': 1, 'mean': 0.18619791666666666, 'best': 0.25, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.23125}
+101 anonymous_both {'generation': 50, 'mean': 0.15234375, 'best': 0.2125, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.15625}
+101 mlp_empirical {'generation': 10, 'mean': 0.2552083333333333, 'best': 0.35, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.25625}
+101 anonymous_both {'generation': 60, 'mean': 0.19192708333333333, 'best': 0.2625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+101 mlp_empirical {'generation': 20, 'mean': 0.34401041666666665, 'best': 0.48125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.44375}
+101 anonymous_both {'generation': 70, 'mean': 0.18971354166666668, 'best': 0.25, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 mlp_empirical {'generation': 30, 'mean': 0.5104166666666666, 'best': 0.6125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.625}
+101 anonymous_both {'generation': 80, 'mean': 0.176171875, 'best': 0.225, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.16875}
+CELL COMPLETE 101 anonymous_both 0.19817073170731708
+101 gru_empirical {'generation': 1, 'mean': 0.18515625, 'best': 0.25625, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.2375}
+101 mlp_empirical {'generation': 40, 'mean': 0.6727864583333333, 'best': 0.775, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.75625}
+101 gru_empirical {'generation': 10, 'mean': 0.23463541666666668, 'best': 0.325, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+101 mlp_empirical {'generation': 50, 'mean': 0.7009114583333333, 'best': 0.8125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.825}
+101 gru_empirical {'generation': 20, 'mean': 0.304296875, 'best': 0.36875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.3}
+101 mlp_empirical {'generation': 60, 'mean': 0.8453125, 'best': 0.89375, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.825}
+101 mlp_empirical {'generation': 70, 'mean': 0.8678385416666666, 'best': 0.93125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.9125}
+101 gru_empirical {'generation': 30, 'mean': 0.45729166666666665, 'best': 0.54375, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.54375}
+101 mlp_empirical {'generation': 80, 'mean': 0.8981770833333333, 'best': 0.93125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.8625}
+CELL COMPLETE 101 mlp_empirical 0.8835365853658537
+211 z_off {'generation': 1, 'mean': 0.181640625, 'best': 0.2375, 'mean_parameters': 848.125, 'max_parameters': 1239, 'rejected_developments': 1, 'held_out_frozen': 0.1625}
+211 z_off {'generation': 10, 'mean': 0.17252604166666666, 'best': 0.23125, 'mean_parameters': 684.6458333333334, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+211 z_off {'generation': 20, 'mean': 0.1875, 'best': 0.23125, 'mean_parameters': 840.75, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.16875}
+211 z_off {'generation': 30, 'mean': 0.20182291666666666, 'best': 0.275, 'mean_parameters': 484.2916666666667, 'max_parameters': 708, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+101 gru_empirical {'generation': 40, 'mean': 0.6161458333333333, 'best': 0.7, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.63125}
+211 z_off {'generation': 40, 'mean': 0.17200520833333333, 'best': 0.23125, 'mean_parameters': 479.375, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.18125}
+211 z_off {'generation': 50, 'mean': 0.1703125, 'best': 0.23125, 'mean_parameters': 607.2083333333334, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+211 z_off {'generation': 60, 'mean': 0.15651041666666668, 'best': 0.21875, 'mean_parameters': 492.8958333333333, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.2625}
+211 z_off {'generation': 70, 'mean': 0.17747395833333332, 'best': 0.23125, 'mean_parameters': 749.7916666666666, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.25}
+211 z_off {'generation': 80, 'mean': 0.1640625, 'best': 0.2375, 'mean_parameters': 442.5, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.18125}
+CELL COMPLETE 211 z_off 0.19207317073170732
+211 z_empirical {'generation': 1, 'mean': 0.181640625, 'best': 0.2375, 'mean_parameters': 848.125, 'max_parameters': 1239, 'rejected_developments': 1, 'held_out_frozen': 0.1625}
+101 gru_empirical {'generation': 50, 'mean': 0.6138020833333333, 'best': 0.70625, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.78125}
+211 z_empirical {'generation': 10, 'mean': 0.17252604166666666, 'best': 0.23125, 'mean_parameters': 684.6458333333334, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+211 z_empirical {'generation': 20, 'mean': 0.1875, 'best': 0.23125, 'mean_parameters': 840.75, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.16875}
+211 z_empirical {'generation': 30, 'mean': 0.20182291666666666, 'best': 0.275, 'mean_parameters': 484.2916666666667, 'max_parameters': 708, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+211 z_empirical {'generation': 40, 'mean': 0.17200520833333333, 'best': 0.23125, 'mean_parameters': 479.375, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.18125}
+211 z_empirical {'generation': 50, 'mean': 0.1703125, 'best': 0.23125, 'mean_parameters': 607.2083333333334, 'max_parameters': 1180, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+101 gru_empirical {'generation': 60, 'mean': 0.7338541666666667, 'best': 0.80625, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.76875}
+211 z_empirical {'generation': 60, 'mean': 0.15651041666666668, 'best': 0.21875, 'mean_parameters': 492.8958333333333, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.2625}
+211 z_empirical {'generation': 70, 'mean': 0.17747395833333332, 'best': 0.23125, 'mean_parameters': 749.7916666666666, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.25}
+211 z_empirical {'generation': 80, 'mean': 0.1640625, 'best': 0.2375, 'mean_parameters': 442.5, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.18125}
+CELL COMPLETE 211 z_empirical 0.19207317073170732
+211 z_both {'generation': 1, 'mean': 0.175390625, 'best': 0.225, 'mean_parameters': 848.125, 'max_parameters': 1239, 'rejected_developments': 1, 'held_out_frozen': 0.15}
+211 z_both {'generation': 10, 'mean': 0.17174479166666667, 'best': 0.24375, 'mean_parameters': 802.6458333333334, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.15}
+101 gru_empirical {'generation': 70, 'mean': 0.76484375, 'best': 0.825, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.83125}
+211 z_both {'generation': 20, 'mean': 0.18828125, 'best': 0.25, 'mean_parameters': 1235.3125, 'max_parameters': 1711, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+211 z_both {'generation': 30, 'mean': 0.21328125, 'best': 0.29375, 'mean_parameters': 1105.0208333333333, 'max_parameters': 1593, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+101 gru_empirical {'generation': 80, 'mean': 0.8009114583333333, 'best': 0.86875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.86875}
+CELL COMPLETE 101 gru_empirical 0.8256097560975609
+211 z_both {'generation': 40, 'mean': 0.1765625, 'best': 0.2625, 'mean_parameters': 1165.25, 'max_parameters': 1652, 'rejected_developments': 0, 'held_out_frozen': 0.24375}
+211 anonymous_both {'generation': 1, 'mean': 0.17252604166666666, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+211 z_both {'generation': 50, 'mean': 0.17565104166666667, 'best': 0.23125, 'mean_parameters': 631.7916666666666, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+211 anonymous_both {'generation': 10, 'mean': 0.17578125, 'best': 0.225, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+211 z_both {'generation': 60, 'mean': 0.1703125, 'best': 0.24375, 'mean_parameters': 674.8125, 'max_parameters': 1298, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+211 anonymous_both {'generation': 20, 'mean': 0.18723958333333332, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+211 z_both {'generation': 70, 'mean': 0.196484375, 'best': 0.25, 'mean_parameters': 715.375, 'max_parameters': 1298, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+211 z_both {'generation': 80, 'mean': 0.16145833333333334, 'best': 0.2125, 'mean_parameters': 571.5625, 'max_parameters': 1062, 'rejected_developments': 0, 'held_out_frozen': 0.23125}
+211 anonymous_both {'generation': 30, 'mean': 0.21263020833333332, 'best': 0.28125, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+CELL COMPLETE 211 z_both 0.18597560975609756
+211 mlp_empirical {'generation': 1, 'mean': 0.18216145833333333, 'best': 0.2625, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.16875}
+211 anonymous_both {'generation': 40, 'mean': 0.16927083333333334, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.24375}
+211 mlp_empirical {'generation': 10, 'mean': 0.24192708333333332, 'best': 0.33125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.375}
+211 anonymous_both {'generation': 50, 'mean': 0.174609375, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+211 mlp_empirical {'generation': 20, 'mean': 0.41158854166666664, 'best': 0.5, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.5125}
+211 anonymous_both {'generation': 60, 'mean': 0.17825520833333333, 'best': 0.25, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.1375}
+211 anonymous_both {'generation': 70, 'mean': 0.20768229166666666, 'best': 0.275, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+211 mlp_empirical {'generation': 30, 'mean': 0.6197916666666666, 'best': 0.70625, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.5875}
+211 anonymous_both {'generation': 80, 'mean': 0.15494791666666666, 'best': 0.2, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+CELL COMPLETE 211 anonymous_both 0.17682926829268292
+211 gru_empirical {'generation': 1, 'mean': 0.18528645833333332, 'best': 0.23125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.15625}
+211 mlp_empirical {'generation': 40, 'mean': 0.6860677083333333, 'best': 0.775, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.75625}
+211 gru_empirical {'generation': 10, 'mean': 0.17526041666666667, 'best': 0.225, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.25625}
+211 mlp_empirical {'generation': 50, 'mean': 0.7278645833333334, 'best': 0.79375, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.78125}
+211 gru_empirical {'generation': 20, 'mean': 0.2390625, 'best': 0.3125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.2875}
+211 mlp_empirical {'generation': 60, 'mean': 0.736328125, 'best': 0.8, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.84375}
+211 gru_empirical {'generation': 30, 'mean': 0.380078125, 'best': 0.5125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.4625}
+211 mlp_empirical {'generation': 70, 'mean': 0.75625, 'best': 0.83125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.83125}
+211 gru_empirical {'generation': 40, 'mean': 0.4947916666666667, 'best': 0.58125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.49375}
+211 mlp_empirical {'generation': 80, 'mean': 0.8109375, 'best': 0.86875, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.875}
+CELL COMPLETE 211 mlp_empirical 0.8609756097560975
+307 z_off {'generation': 1, 'mean': 0.15260416666666668, 'best': 0.20625, 'mean_parameters': 908.3541666666666, 'max_parameters': 1711, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+307 z_off {'generation': 10, 'mean': 0.17356770833333332, 'best': 0.2375, 'mean_parameters': 571.5625, 'max_parameters': 1121, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+307 z_off {'generation': 20, 'mean': 0.15481770833333333, 'best': 0.21875, 'mean_parameters': 823.5416666666666, 'max_parameters': 1121, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+307 z_off {'generation': 30, 'mean': 0.20755208333333333, 'best': 0.2875, 'mean_parameters': 915.7291666666666, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.2375}
+211 gru_empirical {'generation': 50, 'mean': 0.591796875, 'best': 0.71875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.60625}
+307 z_off {'generation': 40, 'mean': 0.21171875, 'best': 0.24375, 'mean_parameters': 441.2708333333333, 'max_parameters': 649, 'rejected_developments': 0, 'held_out_frozen': 0.25625}
+307 z_off {'generation': 50, 'mean': 0.1875, 'best': 0.25, 'mean_parameters': 495.3541666666667, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.24375}
+307 z_off {'generation': 60, 'mean': 0.20833333333333334, 'best': 0.29375, 'mean_parameters': 472, 'max_parameters': 885, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+307 z_off {'generation': 70, 'mean': 0.18411458333333333, 'best': 0.2625, 'mean_parameters': 489.2083333333333, 'max_parameters': 767, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+307 z_off {'generation': 80, 'mean': 0.17291666666666666, 'best': 0.2375, 'mean_parameters': 355.2291666666667, 'max_parameters': 708, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+CELL COMPLETE 307 z_off 0.19146341463414634
+307 z_empirical {'generation': 1, 'mean': 0.15260416666666668, 'best': 0.20625, 'mean_parameters': 908.3541666666666, 'max_parameters': 1711, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+211 gru_empirical {'generation': 60, 'mean': 0.5977864583333333, 'best': 0.69375, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.65}
+307 z_empirical {'generation': 10, 'mean': 0.17356770833333332, 'best': 0.2375, 'mean_parameters': 571.5625, 'max_parameters': 1121, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+307 z_empirical {'generation': 20, 'mean': 0.15481770833333333, 'best': 0.21875, 'mean_parameters': 823.5416666666666, 'max_parameters': 1121, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+307 z_empirical {'generation': 30, 'mean': 0.20755208333333333, 'best': 0.2875, 'mean_parameters': 915.7291666666666, 'max_parameters': 1534, 'rejected_developments': 0, 'held_out_frozen': 0.2375}
+307 z_empirical {'generation': 40, 'mean': 0.21171875, 'best': 0.24375, 'mean_parameters': 441.2708333333333, 'max_parameters': 649, 'rejected_developments': 0, 'held_out_frozen': 0.25625}
+211 gru_empirical {'generation': 70, 'mean': 0.7390625, 'best': 0.79375, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.69375}
+307 z_empirical {'generation': 50, 'mean': 0.1875, 'best': 0.25, 'mean_parameters': 495.3541666666667, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.24375}
+307 z_empirical {'generation': 60, 'mean': 0.20833333333333334, 'best': 0.29375, 'mean_parameters': 472, 'max_parameters': 885, 'rejected_developments': 0, 'held_out_frozen': 0.20625}
+307 z_empirical {'generation': 70, 'mean': 0.18411458333333333, 'best': 0.2625, 'mean_parameters': 489.2083333333333, 'max_parameters': 767, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+307 z_empirical {'generation': 80, 'mean': 0.17291666666666666, 'best': 0.2375, 'mean_parameters': 355.2291666666667, 'max_parameters': 708, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+CELL COMPLETE 307 z_empirical 0.19146341463414634
+307 z_both {'generation': 1, 'mean': 0.15026041666666667, 'best': 0.2375, 'mean_parameters': 908.3541666666666, 'max_parameters': 1711, 'rejected_developments': 0, 'held_out_frozen': 0.1625}
+211 gru_empirical {'generation': 80, 'mean': 0.6975260416666667, 'best': 0.7875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.71875}
+CELL COMPLETE 211 gru_empirical 0.7591463414634146
+307 anonymous_both {'generation': 1, 'mean': 0.15677083333333333, 'best': 0.20625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+307 z_both {'generation': 10, 'mean': 0.17434895833333333, 'best': 0.2375, 'mean_parameters': 448.6458333333333, 'max_parameters': 767, 'rejected_developments': 0, 'held_out_frozen': 0.175}
+307 z_both {'generation': 20, 'mean': 0.16236979166666668, 'best': 0.2125, 'mean_parameters': 543.2916666666666, 'max_parameters': 1003, 'rejected_developments': 0, 'held_out_frozen': 0.15625}
+307 anonymous_both {'generation': 10, 'mean': 0.17213541666666668, 'best': 0.225, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+307 z_both {'generation': 30, 'mean': 0.20260416666666667, 'best': 0.25625, 'mean_parameters': 833.375, 'max_parameters': 1357, 'rejected_developments': 0, 'held_out_frozen': 0.21875}
+307 anonymous_both {'generation': 20, 'mean': 0.16341145833333334, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+307 z_both {'generation': 40, 'mean': 0.20234375, 'best': 0.275, 'mean_parameters': 1097.6458333333333, 'max_parameters': 1475, 'rejected_developments': 0, 'held_out_frozen': 0.18125}
+307 anonymous_both {'generation': 30, 'mean': 0.209765625, 'best': 0.2625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+307 z_both {'generation': 50, 'mean': 0.19153645833333333, 'best': 0.275, 'mean_parameters': 1113.625, 'max_parameters': 1475, 'rejected_developments': 0, 'held_out_frozen': 0.23125}
+307 anonymous_both {'generation': 40, 'mean': 0.20611979166666666, 'best': 0.2625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+307 z_both {'generation': 60, 'mean': 0.19778645833333333, 'best': 0.25625, 'mean_parameters': 971.0416666666666, 'max_parameters': 1416, 'rejected_developments': 0, 'held_out_frozen': 0.1875}
+307 anonymous_both {'generation': 50, 'mean': 0.20703125, 'best': 0.28125, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+307 z_both {'generation': 70, 'mean': 0.1734375, 'best': 0.25625, 'mean_parameters': 1010.375, 'max_parameters': 1298, 'rejected_developments': 0, 'held_out_frozen': 0.225}
+307 anonymous_both {'generation': 60, 'mean': 0.20481770833333332, 'best': 0.2625, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+307 z_both {'generation': 80, 'mean': 0.1703125, 'best': 0.25, 'mean_parameters': 1020.2083333333334, 'max_parameters': 1475, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+CELL COMPLETE 307 z_both 0.19939024390243903
+307 mlp_empirical {'generation': 1, 'mean': 0.16080729166666666, 'best': 0.2125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.15625}
+307 anonymous_both {'generation': 70, 'mean': 0.17630208333333333, 'best': 0.26875, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2125}
+307 mlp_empirical {'generation': 10, 'mean': 0.28359375, 'best': 0.38125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.31875}
+307 anonymous_both {'generation': 80, 'mean': 0.18033854166666666, 'best': 0.24375, 'mean_parameters': 1888, 'max_parameters': 1888, 'rejected_developments': 0, 'held_out_frozen': 0.2375}
+CELL COMPLETE 307 anonymous_both 0.20853658536585365
+307 gru_empirical {'generation': 1, 'mean': 0.1578125, 'best': 0.21875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.19375}
+307 gru_empirical {'generation': 10, 'mean': 0.20794270833333334, 'best': 0.2875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.2}
+307 mlp_empirical {'generation': 20, 'mean': 0.4529947916666667, 'best': 0.58125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.55}
+307 gru_empirical {'generation': 20, 'mean': 0.271484375, 'best': 0.33125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.38125}
+307 mlp_empirical {'generation': 30, 'mean': 0.766015625, 'best': 0.8375, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.8125}
+307 mlp_empirical {'generation': 40, 'mean': 0.8127604166666667, 'best': 0.875, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.9125}
+307 gru_empirical {'generation': 30, 'mean': 0.3736979166666667, 'best': 0.4625, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.43125}
+307 mlp_empirical {'generation': 50, 'mean': 0.8720052083333333, 'best': 0.93125, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.91875}
+307 mlp_empirical {'generation': 60, 'mean': 0.90546875, 'best': 0.95, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.9375}
+307 gru_empirical {'generation': 40, 'mean': 0.46484375, 'best': 0.58125, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.55625}
+307 mlp_empirical {'generation': 70, 'mean': 0.8759114583333333, 'best': 0.925, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.9625}
+307 mlp_empirical {'generation': 80, 'mean': 0.9283854166666666, 'best': 0.975, 'mean_parameters': 1863, 'max_parameters': 1863, 'rejected_developments': 0, 'held_out_frozen': 0.95625}
+CELL COMPLETE 307 mlp_empirical 0.9554878048780487
+307 gru_empirical {'generation': 50, 'mean': 0.6115885416666667, 'best': 0.6875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.575}
+307 gru_empirical {'generation': 60, 'mean': 0.6609375, 'best': 0.725, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.65625}
+307 gru_empirical {'generation': 70, 'mean': 0.7299479166666667, 'best': 0.80625, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.7125}
+307 gru_empirical {'generation': 80, 'mean': 0.8009114583333333, 'best': 0.86875, 'mean_parameters': 1774, 'max_parameters': 1774, 'rejected_developments': 0, 'held_out_frozen': 0.8375}
+CELL COMPLETE 307 gru_empirical 0.8347560975609756

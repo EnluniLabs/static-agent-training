@@ -19,10 +19,10 @@ Every anchor and physical action has eight expectation logits z[q,a,j]. The prob
 
     Pφ(s | q,a) = Π_j p[q,a,j]^s[j] (1 − p[q,a,j])^(1 − s[j])
     K_q,r(a) = Σ_(s = 0 … 255) Pφ(s | q,a) Eθ(q′ | s,r)
-    π(a | q,r) = K_q,r(a) / Σ_b K_q,r(b)
+    π(a | q,r) = K_q,r(a)² / Σ_b K_q,r(b)²
     π_ε(a | q,r) = (1 − ε) π(a | q,r) + ε / |A|
 
-The prior is uniform over the adapter's nine physical action signals. The default exploration probability ε is 0.05. If every compatibility underflows to zero, use a uniform distribution. Embedding normalization subtracts the maximum logit before evaluating the log normalizer. Bernoulli zero and one probabilities use stable sigmoids evaluated at opposite logits.
+Compatibility scores are rescaled by their maximum before squaring for numerical stability. The prior is uniform over the adapter's nine physical action signals. The default exploration probability ε is 0.05. If every compatibility underflows to zero, use a uniform distribution. Embedding normalization subtracts the maximum logit before evaluating the log normalizer. Bernoulli zero and one probabilities use stable sigmoids evaluated at opposite logits.
 
 The Python implementation explicitly sums all 256 bytes. The native implementation marginalizes the unused bits analytically. The embedding in region r is independent of those bits, so summing their Bernoulli factors gives one. It enumerates every assignment of the remaining bits. This is an exact rearrangement up to floating-point rounding.
 

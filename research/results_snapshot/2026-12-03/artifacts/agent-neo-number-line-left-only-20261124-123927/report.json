@@ -1,0 +1,1 @@
+{"config":{"action_policy":"batch","backend":"native","environment":"original","episodes":500,"generations":1000,"initial_population":null,"learning":"off","left_only":true,"population":1000,"regions":2,"seed":7,"speciation":true,"structure_preset":"baseline"},"pid":10518,"schema_version":"crt-agent-neo-run-v1","status":"stopped"}

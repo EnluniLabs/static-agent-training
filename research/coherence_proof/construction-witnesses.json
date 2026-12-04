@@ -1,0 +1,182 @@
+[
+  {
+    "program": "push",
+    "step": 1,
+    "beta_steps": 55,
+    "nodes": 101
+  },
+  {
+    "program": "push",
+    "step": 2,
+    "beta_steps": 55,
+    "nodes": 109
+  },
+  {
+    "program": "push",
+    "step": 3,
+    "beta_steps": 55,
+    "nodes": 117
+  },
+  {
+    "program": "push",
+    "step": 4,
+    "beta_steps": 55,
+    "nodes": 125
+  },
+  {
+    "program": "push",
+    "step": 5,
+    "beta_steps": 55,
+    "nodes": 133
+  },
+  {
+    "program": "push",
+    "step": 6,
+    "beta_steps": 55,
+    "nodes": 141
+  },
+  {
+    "program": "push",
+    "step": 7,
+    "beta_steps": 55,
+    "nodes": 149
+  },
+  {
+    "program": "push",
+    "step": 8,
+    "beta_steps": 55,
+    "nodes": 157
+  },
+  {
+    "program": "push",
+    "step": 9,
+    "beta_steps": 55,
+    "nodes": 165
+  },
+  {
+    "program": "push",
+    "step": 10,
+    "beta_steps": 55,
+    "nodes": 173
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 1,
+    "beta_steps": 55,
+    "nodes": 121
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 2,
+    "beta_steps": 39,
+    "nodes": 113
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 3,
+    "beta_steps": 55,
+    "nodes": 121
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 4,
+    "beta_steps": 39,
+    "nodes": 113
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 5,
+    "beta_steps": 55,
+    "nodes": 121
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 6,
+    "beta_steps": 39,
+    "nodes": 113
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 7,
+    "beta_steps": 55,
+    "nodes": 121
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 8,
+    "beta_steps": 39,
+    "nodes": 113
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 9,
+    "beta_steps": 55,
+    "nodes": 121
+  },
+  {
+    "program": "toggle_empty_nonempty",
+    "step": 10,
+    "beta_steps": 39,
+    "nodes": 113
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 1,
+    "beta_steps": 86,
+    "nodes": 349
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 2,
+    "beta_steps": 277,
+    "nodes": 357
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 3,
+    "beta_steps": 144,
+    "nodes": 357
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 4,
+    "beta_steps": 473,
+    "nodes": 365
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 5,
+    "beta_steps": 144,
+    "nodes": 365
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 6,
+    "beta_steps": 335,
+    "nodes": 365
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 7,
+    "beta_steps": 144,
+    "nodes": 365
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 8,
+    "beta_steps": 674,
+    "nodes": 373
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 9,
+    "beta_steps": 144,
+    "nodes": 373
+  },
+  {
+    "program": "binary_increment_recursive",
+    "step": 10,
+    "beta_steps": 335,
+    "nodes": 373
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "seed": 42,
+  "episodes": 100,
+  "assessment_episodes": 200,
+  "workers": 4,
+  "batch_size": 32,
+  "initialization_seconds": {
+    "categorical": 0.4483286720060278,
+    "senses": 1.554226591004408
+  },
+  "scope": "whole generation evaluation including packing, reference RNG generation, transfers, and champion replay; excludes reproduction and checkpoint writes; warm compilation",
+  "measurements": [
+    {
+      "model": "categorical",
+      "population": 32,
+      "backend": "native",
+      "seconds": [
+        0.5339412639877992,
+        0.5346921140007908
+      ],
+      "median_seconds": 0.534316688994295,
+      "summary": {
+        "generation": 0,
+        "mean": 0.06281250000000001,
+        "best": 0.15,
+        "assessment_mean": 0.06421875,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "champion_assessment": 0.135,
+        "unique_genotypes": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 61733,
+        "tested": 50062,
+        "conflicts": 10216,
+        "prediction_accuracy": 0.025188765930246493,
+        "unique_structures": 32,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "1b136b8a893e967111c67c4d6aed6fe64c6372b7c0fe09f7e01c27a1a2c59fbb",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    },
+    {
+      "model": "categorical",
+      "population": 32,
+      "backend": "cuda",
+      "seconds": [
+        2.033210537993,
+        2.0210572670039255
+      ],
+      "median_seconds": 2.0271339024984627,
+      "summary": {
+        "generation": 0,
+        "mean": 0.06281250000000001,
+        "best": 0.15,
+        "assessment_mean": 0.06421875,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "champion_assessment": 0.135,
+        "unique_genotypes": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 61733,
+        "tested": 50062,
+        "conflicts": 10216,
+        "prediction_accuracy": 0.025188765930246493,
+        "unique_structures": 32,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "1b136b8a893e967111c67c4d6aed6fe64c6372b7c0fe09f7e01c27a1a2c59fbb",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    },
+    {
+      "model": "categorical",
+      "population": 32,
+      "backend": "python",
+      "seconds": [
+        6.85294855000393,
+        6.892925574997207
+      ],
+      "median_seconds": 6.872937062500569,
+      "summary": {
+        "generation": 0,
+        "mean": 0.06281250000000001,
+        "best": 0.15,
+        "assessment_mean": 0.06421875,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "champion_assessment": 0.135,
+        "unique_genotypes": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 61733,
+        "tested": 50062,
+        "conflicts": 10216,
+        "prediction_accuracy": 0.025188765930246493,
+        "unique_structures": 32,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "1b136b8a893e967111c67c4d6aed6fe64c6372b7c0fe09f7e01c27a1a2c59fbb",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    },
+    {
+      "model": "senses",
+      "population": 32,
+      "backend": "native",
+      "seconds": [
+        0.46390673199493904,
+        0.4548556420049863
+      ],
+      "median_seconds": 0.45938118699996267,
+      "summary": {
+        "generation": 0,
+        "model": "senses",
+        "mean": 0.1184375,
+        "best": 0.21,
+        "assessment_mean": 0.12140625000000001,
+        "champion_assessment": 0.17,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "unique_genotypes": 32,
+        "unique_structures": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 2651,
+        "tested": 2510,
+        "conflicts": 7039,
+        "prediction_accuracy": 0.0,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "ab95bd4652742bdf63e1cfbcb3831a2e7cc79b8ba6a359fb6f0d46c2eb8903a8",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    },
+    {
+      "model": "senses",
+      "population": 32,
+      "backend": "cuda",
+      "seconds": [
+        4.161298402003013,
+        4.177712864999194
+      ],
+      "median_seconds": 4.169505633501103,
+      "summary": {
+        "generation": 0,
+        "model": "senses",
+        "mean": 0.1184375,
+        "best": 0.21,
+        "assessment_mean": 0.12140625000000001,
+        "champion_assessment": 0.17,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "unique_genotypes": 32,
+        "unique_structures": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 2651,
+        "tested": 2510,
+        "conflicts": 7039,
+        "prediction_accuracy": 0.0,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "ab95bd4652742bdf63e1cfbcb3831a2e7cc79b8ba6a359fb6f0d46c2eb8903a8",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    },
+    {
+      "model": "senses",
+      "population": 32,
+      "backend": "python",
+      "seconds": [
+        6.936077587000909,
+        7.072362092992989
+      ],
+      "median_seconds": 7.004219839996949,
+      "summary": {
+        "generation": 0,
+        "model": "senses",
+        "mean": 0.1184375,
+        "best": 0.21,
+        "assessment_mean": 0.12140625000000001,
+        "champion_assessment": 0.17,
+        "random_training": 0.16694592588226684,
+        "random_assessment": 0.16658197730179702,
+        "unique_genotypes": 32,
+        "unique_structures": 32,
+        "mean_repertoire": 13.875,
+        "expectations": 2651,
+        "tested": 2510,
+        "conflicts": 7039,
+        "prediction_accuracy": 0.0,
+        "task_id": "0cb69bbebbfc69be75a35fd917c864945d306a882f843a03f6acc7dc20d689eb",
+        "population_id": "ab95bd4652742bdf63e1cfbcb3831a2e7cc79b8ba6a359fb6f0d46c2eb8903a8",
+        "structural_population_id": "82982885c348801d798e17ea0058df1f0f143e908dba01f43e5dbf0898152469"
+      }
+    }
+  ]
+}

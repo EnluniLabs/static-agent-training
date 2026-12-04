@@ -1,0 +1,428 @@
+{
+  "run_index": [
+    {
+      "run": "agent-bridge-left-right-gen1000-20261126-201159",
+      "compact_files": 1
+    },
+    {
+      "run": "agent-bridge-single-learning-20261126-202001",
+      "compact_files": 1
+    },
+    {
+      "run": "agent-neo-number-line-fresh-20261124-114753",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-neo-number-line-left-only-20261124-123927",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-baseline-20261122-193448",
+      "compact_files": 1
+    },
+    {
+      "run": "agent-z-baseline-speciation-frozen-rerun-20261123-130143",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-native-baseline-20261122-194739",
+      "compact_files": 1
+    },
+    {
+      "run": "agent-z-plus-2x2-batch-fresh-20261124-103751",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-2x2-number-line-seeded-20261124-110838",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-3x3-batch-fresh-20261124-015837",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-baseline-speciation-frozen-20261123-155535",
+      "compact_files": 3
+    },
+    {
+      "run": "agent-z-plus-long-right-fresh-20261123-225901",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-long-right-vote-fresh-20261123-235310",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-merge-assessment-20261123-232650",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-mixed-vote-fresh-20261123-235432",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-right-only-20261123-181222",
+      "compact_files": 3
+    },
+    {
+      "run": "agent-z-plus-right-only-fresh-20261123-190617",
+      "compact_files": 2
+    },
+    {
+      "run": "agent-z-plus-right-specialists-merge-20261123-232846",
+      "compact_files": 2
+    },
+    {
+      "run": "bounded-feedback-activation-20261204-011153",
+      "compact_files": 66
+    },
+    {
+      "run": "bridge-v4-directional-assessment-20261127-074543",
+      "compact_files": 2
+    },
+    {
+      "run": "bridge-v4-mechanism-analysis",
+      "compact_files": 4
+    },
+    {
+      "run": "bridge-vacant-only-intervention-20261127-080545",
+      "compact_files": 1
+    },
+    {
+      "run": "coherence-fixed-graph-control-20261130-135244",
+      "compact_files": 7
+    },
+    {
+      "run": "coherence-fresh-mapping-pilot-20261202-132452",
+      "compact_files": 50
+    },
+    {
+      "run": "coherence-qualified-composition-20261202-133859",
+      "compact_files": 68
+    },
+    {
+      "run": "d-control-left-right-bridge-pipeline-20261127-164756",
+      "compact_files": 2
+    },
+    {
+      "run": "d-lambda-final-bridge-directional-20261130-134906",
+      "compact_files": 1
+    },
+    {
+      "run": "d-lambda-transition-diagnostic-20261127-165834",
+      "compact_files": 4
+    },
+    {
+      "run": "diagnostics",
+      "compact_files": 2
+    },
+    {
+      "run": "direct-d-lambda-retention-comparison-20261130-135841",
+      "compact_files": 1
+    },
+    {
+      "run": "four-specialists-zplus-batch-20261204-030233",
+      "compact_files": 28
+    },
+    {
+      "run": "independent-native-architecture-pilot-20261203-163910",
+      "compact_files": 50
+    },
+    {
+      "run": "interfaces",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-195417-Agent-Z-baseline-1000-370af4",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-200659-Agent-Z-baseline-1000-agents-63c5d9",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-201219-Agent-Z-vanilla-1000-agents-92f540",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-204438-Agent-Z-exploratory-1000-agents-33866d",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-213200-Agent-Z-exploratory-with-speciation-054763",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-220850-Agent-Z-baseline-with-speciation-c6304f",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261122-231906-Agent-Z-baseline-speciation-and-lifetime-learning-d0ee53",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-125651-NEO-Batch-mixed-direction-random-merge-ca4f30",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-133335-Agent-Z-evolution-b40d8c",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-134235-NEO-combined-spatial-batch-merge-b985bf",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-135037-NEO-four-neighbors-four-partitions-coactivation-e4818f",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-141516-Agent-NEO-evolution-ec94ca",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-150222-NEO-adaptive-emission-lifelong-learning-b7d9a1",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-150254-NEO-adaptive-emission-learning-off-25b3dd",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-154833-Z-Batch-mixed-merging-learning-off-50b02c",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-182859-Z-Batch-left-only-no-merging-01d2b1",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-182859-Z-Batch-right-only-no-merging-9df538",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-190633-Z-neighbors-Batch-left-only-no-merging-eb1d8a",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-190633-Z-neighbors-Batch-right-only-no-merging-17f4cd",
+      "compact_files": 2
+    },
+    {
+      "run": "ui-20261124-202808-Z-categorical-neighbors-left-only-c46a77",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-202808-Z-categorical-neighbors-right-only-f76946",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-223127-Z-evolved-gate-neighbors-left-only-5c91dc",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261124-223127-Z-evolved-gate-neighbors-right-only-a83144",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261125-175627-Z-sampled-gate-efficiency-left-only-92d75f",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261125-175627-Z-sampled-gate-efficiency-right-only-561f63",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261125-184013-Z-reflection-balanced-efficiency-left-only-0d09bd",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261125-184013-Z-reflection-balanced-efficiency-right-only-b64e84",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-201228-Bridge-left-right-generation-1000-specialists-dd352b",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-202047-Bridge-small-population-learning-a04f0b",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-202243-Bridge-evolution-only-frozen-specialists-17a63a",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-203036-Internal-bridge-evolution-frozen-specialists-11b73d",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-203520-Internal-bridge-256-candidates-frozen-specialists-0e708e",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-204700-Separate-embeddings-internal-bridge-256-a26509",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-204856-Bridge-only-input-256-frozen-specialists-e933b1",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261126-205101-Bridge-input-local-coactivation-256-296db4",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261127-080544-Bridge-vacant-slots-only-256-matched-evolution-0fcab1",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261127-081023-Bridge-1000-candidates-restored-activation-2ca073",
+      "compact_files": 3
+    },
+    {
+      "run": "ui-20261127-164756-D-control-left-only-1000-candidates-434d3a",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261127-164756-D-control-right-only-1000-candidates-281724",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-20261127-182342-D-control-bridge-frozen-left-right-1000-candidates-dbcda7",
+      "compact_files": 1
+    },
+    {
+      "run": "ui-sessions",
+      "compact_files": 61
+    },
+    {
+      "run": "validation",
+      "compact_files": 1
+    },
+    {
+      "run": "verification",
+      "compact_files": 1
+    },
+    {
+      "run": "visualizer-preview",
+      "compact_files": 6
+    },
+    {
+      "run": "z-plus-balanced-same-generation-merge-20261125-210437",
+      "compact_files": 5
+    },
+    {
+      "run": "z-plus-best-ever-champion-merge-20261124-222043",
+      "compact_files": 4
+    },
+    {
+      "run": "z-plus-best-ever-merge-lifetime-assessment-20261124-222322",
+      "compact_files": 1
+    },
+    {
+      "run": "z-plus-categorical-merge-top10-20261124-205410",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-categorical-merge-top10-20261124-211107",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-categorical-merge-top10-20261124-212304",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-continuous-lifetime-assessment-20261124-222452",
+      "compact_files": 5
+    },
+    {
+      "run": "z-plus-evolved-gate-continuous-learning-20261125-041540",
+      "compact_files": 5
+    },
+    {
+      "run": "z-plus-evolved-gate-same-generation-merge-20261124-223835",
+      "compact_files": 4
+    },
+    {
+      "run": "z-plus-evolved-gate-same-generation-merge-20261124-224839",
+      "compact_files": 4
+    },
+    {
+      "run": "z-plus-evolved-gate-same-generation-merge-20261125-040708",
+      "compact_files": 4
+    },
+    {
+      "run": "z-plus-five-step-diagnostic-20261124-201822",
+      "compact_files": 1
+    },
+    {
+      "run": "z-plus-generation155-merge-20261124-212936",
+      "compact_files": 2
+    },
+    {
+      "run": "z-plus-left-right-merge-test-20261124-183854",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-left-right-merge-test-20261124-184852",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-left-right-merge-top10-20261124-185220",
+      "compact_files": 8
+    },
+    {
+      "run": "z-plus-left-right-merge-top10-20261124-185802",
+      "compact_files": 9
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-191832",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-192653",
+      "compact_files": 8
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-192938",
+      "compact_files": 8
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-193714",
+      "compact_files": 8
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-194431",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-195731",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-neighbors-merge-top10-20261124-201433",
+      "compact_files": 7
+    },
+    {
+      "run": "z-plus-same-generation-merge-20261124-215024",
+      "compact_files": 2
+    },
+    {
+      "run": "z-plus-same-generation-merge-20261124-215509",
+      "compact_files": 2
+    },
+    {
+      "run": "z-plus-same-generation-merge-20261124-220553",
+      "compact_files": 2
+    },
+    {
+      "run": "z-plus-same-generation-merge-20261124-221526",
+      "compact_files": 2
+    }
+  ],
+  "compact_files": 580,
+  "compact_bytes": 22996890,
+  "archive_release": "https://github.com/EnluniLabs/static-agent-training/releases/tag/research-2026-12-03",
+  "live_campaign": "runs/four-specialists-zplus-batch-20261204-030233"
+}

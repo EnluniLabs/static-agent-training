@@ -1,0 +1,1 @@
+Right-only held-out generation history before this restart used mixed-direction goals by mistake. Future evaluations enforce right_only and min_right_distance. Earlier recorded held-out values remain intact and measure a different task set. Correction made after generation 103.

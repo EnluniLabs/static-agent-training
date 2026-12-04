@@ -1,0 +1,87 @@
+{
+  "sources": {
+    "left": {
+      "run": "runs/ui-20261124-182859-Z-Batch-left-only-no-merging-01d2b1",
+      "generations": [
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225
+      ],
+      "training": [
+        0.518,
+        0.516,
+        0.512,
+        0.506,
+        0.504,
+        0.502,
+        0.502,
+        0.5,
+        0.498,
+        0.498
+      ]
+    },
+    "right": {
+      "run": "runs/ui-20261124-182859-Z-Batch-right-only-no-merging-9df538",
+      "generations": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224,
+        224
+      ],
+      "training": [
+        0.506,
+        0.504,
+        0.504,
+        0.504,
+        0.504,
+        0.502,
+        0.502,
+        0.502,
+        0.502,
+        0.502
+      ]
+    }
+  },
+  "seeds": [
+    81200,
+    81201,
+    81202,
+    81203,
+    81204,
+    81205,
+    81206,
+    81207,
+    81208,
+    81209,
+    81210,
+    81211,
+    81212,
+    81213,
+    81214,
+    81215,
+    81216,
+    81217,
+    81218,
+    81219
+  ],
+  "learning": "off",
+  "backend": "native",
+  "action_policy": "batch",
+  "action_limit": 12,
+  "round_limit": 64,
+  "episodes_per_candidate": 32800,
+  "tasks": "Every distinct ordered start/goal pair in -20..20, repeated over 20 replay seeds"
+}

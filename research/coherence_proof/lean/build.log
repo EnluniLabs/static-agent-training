@@ -1,0 +1,28 @@
+ℹ [5/14] Replayed Coherence.Examples
+info: ././././Coherence/Examples.lean:37:0: 'Coherence.identity_coherent' does not depend on any axioms
+info: ././././Coherence/Examples.lean:38:0: 'Coherence.successor_unique' depends on axioms: [propext]
+info: ././././Coherence/Examples.lean:39:0: 'Coherence.chain_unique' depends on axioms: [propext]
+info: ././././Coherence/Examples.lean:40:0: 'Coherence.chain_meeting' depends on axioms: [propext]
+info: ././././Coherence/Examples.lean:41:0: 'Coherence.repeat_is_periodic' depends on axioms: [propext]
+info: ././././Coherence/Examples.lean:42:0: 'Coherence.constant_readout_cannot_toggle' does not depend on any axioms
+ℹ [6/14] Replayed Coherence.Equivalence
+info: ././././Coherence/Equivalence.lean:81:0: 'Coherence.equivalent_seeds_synchronize' depends on axioms: [propext]
+ℹ [8/14] Replayed Coherence.Simulator
+info: ././././Coherence/Simulator.lean:136:0: 'Coherence.uniform_exact_of_code_compiler' depends on axioms: [propext, Classical.choice]
+info: ././././Coherence/Simulator.lean:137:0: 'Coherence.compiled_transition' depends on axioms: [propext]
+info: ././././Coherence/Simulator.lean:138:0: 'Coherence.coded_trajectory_chain' depends on axioms: [propext]
+info: ././././Coherence/Simulator.lean:139:0: 'Coherence.coded_trajectory_reads' depends on axioms: [propext]
+ℹ [9/14] Replayed Coherence.Complexity
+info: ././././Coherence/Complexity.lean:112:0: 'Coherence.coherent_overhead_eight' depends on axioms: [propext]
+info: ././././Coherence/Complexity.lean:113:0: 'Coherence.compiledState_size' depends on axioms: [propext, Quot.sound]
+ℹ [10/14] Replayed Coherence.LearningLimit
+info: ././././Coherence/LearningLimit.lean:114:0: 'Coherence.LearningLimit.graph_coherent' depends on axioms: [propext]
+info: ././././Coherence/LearningLimit.lean:115:0: 'Coherence.LearningLimit.arbitrary_lookup_represented' depends on axioms: [propext]
+info: ././././Coherence/LearningLimit.lean:116:0: 'Coherence.LearningLimit.no_uniform_exact_learning_from_missing_input' depends on axioms: [propext]
+ℹ [11/14] Replayed Coherence.SharedLearning
+info: ././././Coherence/SharedLearning.lean:43:0: 'Coherence.SharedLearning.shared_pools_every_visit' does not depend on any axioms
+info: ././././Coherence/SharedLearning.lean:44:0: 'Coherence.SharedLearning.untied_uses_only_local_visits' depends on axioms: [propext]
+ℹ [12/14] Replayed Coherence.NeuralControl
+info: ././././Coherence/NeuralControl.lean:82:0: 'Coherence.NeuralControl.successor_matrix_equivalence' depends on axioms: [propext, Quot.sound]
+info: ././././Coherence/NeuralControl.lean:83:0: 'Coherence.NeuralControl.matched_rounds_match_runs' does not depend on any axioms
+Build completed successfully.

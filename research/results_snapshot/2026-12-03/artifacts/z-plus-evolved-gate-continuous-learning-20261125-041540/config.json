@@ -1,0 +1,11 @@
+{
+  "source": "runs/z-plus-evolved-gate-same-generation-merge-20261125-040708",
+  "generation": 1000,
+  "episodes": 32800,
+  "task_order_seed": 81200,
+  "replay_seed": 81200,
+  "learning": "both",
+  "empirical_rate": 0.05,
+  "structural_rate": 0.05,
+  "reset": "Once per candidate; continuous learned state across all episodes"
+}

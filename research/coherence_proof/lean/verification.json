@@ -1,0 +1,378 @@
+{
+  "toolchain": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "build_exit_code": 0,
+  "theorems": [
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "step_overlap"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "successor_unique"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "junction_same_function"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "junction_iff"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "chain_unique"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "chain_meeting"
+    },
+    {
+      "file": "Coherence/Chains.lean",
+      "name": "repeat_is_periodic"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_trans"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_app_left"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_app_right"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_lam"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_packet"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_packet_apply"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_handler_outer"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "count_update"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "coherent_overhead_eight"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "pairTerm_size"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "bitTerm_size"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "encodeWord_size"
+    },
+    {
+      "file": "Coherence/Complexity.lean",
+      "name": "compiledState_size"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "scoped_mono"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "lift_scoped"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "subst_scoped"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "packet_apply"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "packet_normal"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "packet_transition"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "checkNF_sound"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "consTerm_closed"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "encodeWord_checkNF"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "encodeWord_normal"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "pushHandler_normal"
+    },
+    {
+      "file": "Coherence/Construction.lean",
+      "name": "pushHandler_runs"
+    },
+    {
+      "file": "Coherence/EmpiricalErasure.lean",
+      "name": "erase_one_round"
+    },
+    {
+      "file": "Coherence/EmpiricalErasure.lean",
+      "name": "erase_run"
+    },
+    {
+      "file": "Coherence/EmpiricalErasure.lean",
+      "name": "empirical_and_off_same_core"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "steps_app_left"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "steps_app_right"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "steps_lam"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "convertible_common_reduct"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "normalizes_forward"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "convertible_normal_forms"
+    },
+    {
+      "file": "Coherence/Equivalence.lean",
+      "name": "equivalent_seeds_synchronize"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_closed"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_normal"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_beta"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_coherent"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_chain"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "identity_chain_closed"
+    },
+    {
+      "file": "Coherence/Examples.lean",
+      "name": "constant_readout_cannot_toggle"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "false_closed"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "false_normal"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "graph_coherent"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "output_preserved"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "orbit_output"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "arbitrary_lookup_represented"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "indistinguishable_samples"
+    },
+    {
+      "file": "Coherence/LearningLimit.lean",
+      "name": "no_uniform_exact_learning_from_missing_input"
+    },
+    {
+      "file": "Coherence/NeuralControl.lean",
+      "name": "sumFin_select"
+    },
+    {
+      "file": "Coherence/NeuralControl.lean",
+      "name": "matrixApply_oneHot"
+    },
+    {
+      "file": "Coherence/NeuralControl.lean",
+      "name": "successor_matrix_equivalence"
+    },
+    {
+      "file": "Coherence/NeuralControl.lean",
+      "name": "empty_stays_empty"
+    },
+    {
+      "file": "Coherence/NeuralControl.lean",
+      "name": "matched_rounds_match_runs"
+    },
+    {
+      "file": "Coherence/Realization.lean",
+      "name": "bitTerm_injective"
+    },
+    {
+      "file": "Coherence/Realization.lean",
+      "name": "encodeWord_injective"
+    },
+    {
+      "file": "Coherence/Realization.lean",
+      "name": "readout_unique"
+    },
+    {
+      "file": "Coherence/Realization.lean",
+      "name": "realization_has_trajectory"
+    },
+    {
+      "file": "Coherence/SharedLearning.lean",
+      "name": "shared_pools_every_visit"
+    },
+    {
+      "file": "Coherence/SharedLearning.lean",
+      "name": "untied_uses_only_local_visits"
+    },
+    {
+      "file": "Coherence/SharedLearning.lean",
+      "name": "shared_route_irrelevance"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "codedHandler_normal"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "pairTerm_closed"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "packet_steps"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "codedHandler_outer"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "codeUpdate_runs"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "codedHandler_runs"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "compiled_transition"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "coded_trajectory_chain"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "coded_trajectory_reads"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "coded_trajectory_closed"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "environmentStates_step"
+    },
+    {
+      "file": "Coherence/Simulator.lean",
+      "name": "uniform_exact_of_code_compiler"
+    },
+    {
+      "file": "Coherence/Syntax.lean",
+      "name": "steps_trans"
+    },
+    {
+      "file": "Coherence/Syntax.lean",
+      "name": "normal_steps_eq"
+    },
+    {
+      "file": "Coherence/Syntax.lean",
+      "name": "normal_form_unique"
+    }
+  ],
+  "custom_axioms": false,
+  "proof_placeholders": false,
+  "universality_unconditionally_proved_in_Lean": false,
+  "conditional_top_level_theorem": "uniform_exact_of_code_compiler",
+  "open_premises": [
+    "general code compiler correctness",
+    "compiler effectiveness/quotation adequacy"
+  ],
+  "python_tests": 23,
+  "finite_simulation_steps": 30,
+  "hashes": {
+    "Coherence/Chains.lean": "d0d94fd158b43dd78ec9912b89f30453f35fa10b02876f6323089e8e6f8c86e4",
+    "Coherence/Complexity.lean": "a14e7909388057a65c8abc236093ea9e88c78c347f26aa6ad800be3271b6f009",
+    "Coherence/Construction.lean": "07803c14b3f5c6661956052174b3a51817fbd8dc2b05bf9e5239078c0d7d6cc1",
+    "Coherence/EmpiricalErasure.lean": "55749eda1bbb67cf0e6c2acf4dceaa8d98d00a7b6801cd93f85f36ffa5f4e8ca",
+    "Coherence/Equivalence.lean": "6538f08a24c32d1e4c2c71ac6b36eee4db026f3bb18ea8087147fdac9eb5e7a9",
+    "Coherence/Examples.lean": "87a0407ffb86b319b2227995ad316e2d0640e369c24724b3962388adbbec27a6",
+    "Coherence/LearningLimit.lean": "587aa53875ea9a2f8a6073da4503097557098ada52e732bdb04580543e33e808",
+    "Coherence/NeuralControl.lean": "4edff9aa4296afe52a64cc743f0057bb333ede186f9fb2749bc7cc6ddc17db12",
+    "Coherence/Realization.lean": "375d5881c0c8c29d36a82b9a0d03572fe2b61c8d36ab2f03bbfb084ae5ad3c70",
+    "Coherence/SharedLearning.lean": "e6bf287246a17bfab6f385a62fbc27c9136907ea21e7d402e3a51f99a34fb3e3",
+    "Coherence/Simulator.lean": "d631887e44f0b5272142f316b064bd1fbc2b541499d68c4c0c3b43bbfed274b2",
+    "Coherence/Syntax.lean": "b439811eb2a00567f462da91466c7b99519bc9fe650dcdf041e343e7d5a8d545",
+    "Coherence.lean": "552ba05449272ebb927ecde2a5698db4a483f1534ea6dee74dce90d06b55d997"
+  },
+  "learning_limit_verified": true,
+  "learning_advantage_proved": false,
+  "sharing_identities_Lean_verified": true,
+  "sigmoid_learning_rate_Lean_verified": false,
+  "end_to_end_ZPlus_learning_advantage_proved": false,
+  "oracle_neural_control_verified": true,
+  "independent_conventional_architecture_advantage_proved": false,
+  "theorem_count": 84,
+  "verification_scope": "Lean declarations checked; no full production-program refinement or general efficient-learning theorem",
+  "repository_python_tests": 456,
+  "research_python_tests": 52
+}

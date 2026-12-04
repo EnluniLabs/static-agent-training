@@ -1,0 +1,17 @@
+{
+  "left": {
+    "before_frozen": 37.60670731707317,
+    "during_continuous_learning": 0.012195121951219513,
+    "after_frozen": 0.0
+  },
+  "right": {
+    "before_frozen": 27.853658536585368,
+    "during_continuous_learning": 0.0,
+    "after_frozen": 0.0
+  },
+  "merged": {
+    "before_frozen": 11.649390243902438,
+    "during_continuous_learning": 0.012195121951219513,
+    "after_frozen": 0.006097560975609756
+  }
+}

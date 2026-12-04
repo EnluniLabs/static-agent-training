@@ -1,0 +1,87 @@
+{
+  "sources": {
+    "left": {
+      "run": "runs/ui-20261124-190633-Z-neighbors-Batch-left-only-no-merging-eb1d8a",
+      "generations": [
+        123,
+        123,
+        123,
+        123,
+        123,
+        123,
+        123,
+        123,
+        123,
+        123
+      ],
+      "training": [
+        0.55,
+        0.51,
+        0.506,
+        0.506,
+        0.5,
+        0.5,
+        0.5,
+        0.498,
+        0.494,
+        0.494
+      ]
+    },
+    "right": {
+      "run": "runs/ui-20261124-190633-Z-neighbors-Batch-right-only-no-merging-17f4cd",
+      "generations": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ],
+      "training": [
+        0.496,
+        0.494,
+        0.492,
+        0.492,
+        0.492,
+        0.492,
+        0.492,
+        0.49,
+        0.49,
+        0.49
+      ]
+    }
+  },
+  "seeds": [
+    81200,
+    81201,
+    81202,
+    81203,
+    81204,
+    81205,
+    81206,
+    81207,
+    81208,
+    81209,
+    81210,
+    81211,
+    81212,
+    81213,
+    81214,
+    81215,
+    81216,
+    81217,
+    81218,
+    81219
+  ],
+  "learning": "off",
+  "backend": "native",
+  "action_policy": "batch",
+  "action_limit": 12,
+  "round_limit": 64,
+  "episodes_per_candidate": 32800,
+  "tasks": "Every distinct ordered start/goal pair in -20..20, repeated over 20 replay seeds"
+}

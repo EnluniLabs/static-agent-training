@@ -1,0 +1,8 @@
+Agent Z+: number line -20 to 20, baseline, 1000 agents, 1000 generations, 500 learning episodes per agent per generation
+Generation 1/1000 | mean 0.4% | best 2.6% | held-out 11.2% | species 8
+Generation 2/1000 | mean 0.4% | best 3.4% | held-out 9.6% | species 64
+Generation 3/1000 | mean 0.7% | best 2.8% | held-out 11.0% | species 64
+Generation 4/1000 | mean 0.8% | best 3.0% | held-out 7.6% | species 64
+Generation 5/1000 | mean 0.9% | best 3.8% | held-out 11.2% | species 64
+Generation 6/1000 | mean 1.0% | best 4.6% | held-out 12.6% | species 64
+Generation 7/1000 | mean 1.1% | best 4.6% | held-out 14.2% | species 64

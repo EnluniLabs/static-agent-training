@@ -17,7 +17,11 @@ from .structure_profiles import STRUCTURE_PRESETS
 
 
 KINDS = {
+    'agent-d-control-training': ('Agent D stochastic control', 'static_agent_training.experimental.agent_d_control_experiment'),
+    'agent-bridge-training': ('Agent Bridge evolution', 'static_agent_training.experimental.agent_bridge_experiment'),
     'agent-q-training': ('Agent Q evolution', 'static_agent_training.experimental.agent_q_experiment'),
+    'agent-neo-training': ('Agent NEO evolution', 'static_agent_training.experimental.agent_neo_experiment'),
+    'agent-z-plus-training': ('Agent Z+ evolution', 'static_agent_training.experimental.agent_z_plus_experiment'),
     'agent-z-training': ('Agent Z evolution', 'static_agent_training.experimental.agent_z_experiment'),
     'training': ('Baseline evolution', 'static_agent_training.experiment'),
     'sensory-training': ('Fixed-senses evolution', 'static_agent_training.experiment'),
@@ -148,12 +152,87 @@ class SessionManager:
     def command(self, kind, config, directory):
         if kind not in KINDS or not isinstance(config, dict):
             raise ValueError('Choose a supported session type and configuration')
-        if kind in ('agent-z-training','agent-q-training'):
+        if kind == 'agent-d-control-training':
+            allowed={'population','generations','episodes','regions','seed','structure_preset','learning','speciation','notes','parent_a','parent_b','parent_a_index','parent_b_index','initial_population','role','initial_nodes','left_only','right_only','vacant_only','efficiency_bonus'}
+            if set(config)-allowed:raise ValueError('Unsupported D control settings')
+            role=config.get('role','specialist')
+            if role not in ('specialist','bridge') or config.get('learning','off')!='off':raise ValueError('Choose evolution-only D specialist or bridge')
+            args=['--workspace-directory',str(directory),'--backend','native','--role',role,'--learning','off']
+            preset=config.get('structure_preset','baseline')
+            if preset not in ('baseline','exploratory'):raise ValueError('Unknown profile')
+            args+=['--structure-preset',preset]
+            for key,default,lo,hi in [('population',32,1,4096),('generations',50,1,1000000),('episodes',500,1,1000000),('regions',1 if role=='bridge' else 2,1,1 if role=='bridge' else 8),('seed',7,0,2**32-1),('initial_nodes',16,1,2048)]:
+                args+=['--'+key.replace('_','-'),str(integer(config,key,default,lo,hi))]
+            bonus=config.get('efficiency_bonus',0.)
+            if type(bonus) not in (int,float) or not 0<=bonus<=1 or (role=='bridge' and bonus):raise ValueError('Invalid specialist efficiency bonus')
+            args+=['--efficiency-bonus',str(bonus)]
+            from .populations import read_population
+            if config.get('initial_population'):
+                source=self.population_path(config['initial_population']);payload=read_population(source)
+                if payload['schema_version']!='crt-agent-d-control-population-v1' or payload['config'].get('role','specialist')!=role:raise ValueError('Choose matching D control role candidates')
+                args+=['--initial-population',str(source)]
+            elif role=='bridge':
+                for side in ('a','b'):
+                    if not config.get('parent_'+side):raise ValueError('Choose two frozen D control specialists')
+                    source=self.population_path(config['parent_'+side]);payload=read_population(source)
+                    if payload['schema_version']!='crt-agent-d-control-population-v1' or payload['config'].get('role','specialist')!='specialist':raise ValueError('D bridge parents must be D control specialists')
+                    index=integer(config,'parent_'+side+'_index',1,1,len(payload['members']))
+                    args+=['--parent-'+side,str(source),'--parent-'+side+'-index',str(index)]
+            if config.get('left_only') and config.get('right_only'):raise ValueError('Choose one direction restriction')
+            for key in ('speciation','left_only','right_only','vacant_only'):
+                if boolean(config,key,False):args.append('--'+key.replace('_','-'))
+            return KINDS[kind][1],args
+        if kind == 'agent-bridge-training':
+            allowed = {'population', 'generations', 'episodes', 'regions', 'seed',
+                       'structure_preset', 'learning', 'speciation', 'notes',
+                       'parent_a', 'parent_b', 'parent_a_index', 'parent_b_index', 'vacant_only',
+                       'initial_population'}
+            if set(config) - allowed:
+                raise ValueError('Choose supported Agent Bridge session settings')
+            preset = config.get('structure_preset', 'baseline')
+            learning = config.get('learning', 'off')
+            if preset not in ('baseline', 'exploratory') or learning != 'off':
+                raise ValueError('Choose a supported bridge structure profile and learning mode')
+            args = ['--workspace-directory', str(directory), '--backend', 'native',
+                    '--structure-preset', preset, '--learning', learning]
+            for key, default, low, high in (('population', 32, 1, 4096),
+                    ('generations', 50, 1, 1000000), ('episodes', 500, 1, 1000000),
+                    ('regions', 1, 1, 1), ('seed', 7, 0, 2**32 - 1)):
+                args += ['--' + key, str(integer(config, key, default, low, high))]
+            from .populations import read_population
+            if config.get('initial_population'):
+                source = self.population_path(config['initial_population'])
+                payload = read_population(source)
+                if payload['schema_version'] != 'crt-agent-bridge-population-v1':
+                    raise ValueError('Choose saved Agent Bridge candidates')
+                args += ['--initial-population', str(source)]
+            else:
+                for side in ('a', 'b'):
+                    value = config.get('parent_' + side)
+                    if not value:
+                        raise ValueError('Choose both preserved Agent Z+ parent populations')
+                    source = self.population_path(value)
+                    payload = read_population(source)
+                    if payload['schema_version'] != 'crt-agent-z-plus-population-v1':
+                        raise ValueError('Bridge parents must be saved Agent Z+ candidates')
+                    if payload.get('config', {}).get('environment', 'original') != 'original':
+                        raise ValueError('The initial bridge adapter supports number-line parents')
+                    index = integer(config, 'parent_' + side + '_index', 1, 1, len(payload['members']))
+                    args += ['--parent-' + side, str(source), '--parent-' + side + '-index', str(index)]
+            if boolean(config, 'speciation', False):
+                args.append('--speciation')
+            if boolean(config, 'vacant_only', False): args.append('--vacant-only')
+            return KINDS[kind][1], args
+        if kind in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
             family = kind.removesuffix('-training')
             allowed = {'population', 'generations', 'episodes', 'regions', 'seed',
                        'structure_preset', 'learning', 'notes', 'initial_population', 'speciation'}
             if family == 'agent-q':
                 allowed.add('exploration')
+            if family == 'agent-z-plus':
+                allowed.update(('environment', 'action_policy', 'right_only', 'left_only', 'min_right_distance', 'categorical_actions', 'evolved_mode', 'balanced_interface', 'efficiency_bonus', 'merge_rate', 'merge_top_percent'))
+            if family == 'agent-neo':
+                allowed.update(('environment', 'action_policy', 'merge_rate', 'merge_top_percent'))
             if set(config) - allowed:
                 raise ValueError(f'Choose supported {family} session settings')
             preset, learning = config.get('structure_preset', 'baseline'), config.get('learning', 'both')
@@ -163,13 +242,54 @@ class SessionManager:
                     '--structure-preset', preset, '--learning', learning]
             for key, default, low, high in (('population', 32, 1, 4096),
                     ('generations', 50, 1, 1000000), ('episodes', 500, 1, 1000000),
-                    ('regions', 2, 1, 8), ('seed', 7, 0, 2**32 - 1)):
+                    ('regions', 4 if family == 'agent-neo' else 2, 1, 8), ('seed', 7, 0, 2**32 - 1)):
                 args += ['--' + key, str(integer(config, key, default, low, high))]
             if family == 'agent-q':
                 exploration = config.get('exploration', .05)
                 if type(exploration) not in (int,float) or not 0 <= exploration <= 1:
                     raise ValueError('Agent Q exploration must be between zero and one')
                 args += ['--exploration',str(exploration)]
+            if family in ('agent-neo', 'agent-z-plus'):
+                environment = config.get('environment', 'original')
+                if environment not in ('original', 'lights-out-2x2', 'lights-out'):
+                    raise ValueError('Unknown NEO environment')
+                policy = config.get('action_policy', 'batch')
+                if policy not in ('batch', 'vote'):
+                    raise ValueError('Unknown NEO action policy')
+                merge_rate = config.get('merge_rate', 0.)
+                if type(merge_rate) not in (int, float) or not 0 <= merge_rate <= 1:
+                    raise ValueError('NEO merge probability must be between 0 and 1')
+                top = integer(config, 'merge_top_percent', 25, 1, 100)
+                args += ['--environment', environment, '--action-policy', policy,
+                         '--merge-rate', str(merge_rate), '--merge-top-percent', str(top)]
+            if family == 'agent-z-plus':
+                environment = config.get('environment', 'original')
+                policy = config.get('action_policy', 'batch')
+                right_only = boolean(config, 'right_only', False)
+                left_only = boolean(config, 'left_only', False)
+                distance = integer(config, 'min_right_distance', 1, 1, 40)
+                if (environment not in ('original', 'lights-out', 'lights-out-2x2')
+                        or policy not in ('batch', 'vote')
+                        or environment != 'original' and (policy != 'batch' or right_only)
+                        or distance != 1 and not right_only
+                        or left_only and (right_only or environment != 'original')):
+                    raise ValueError('Choose a compatible Agent Z+ environment, action policy and task restriction')
+                args += ['--environment', environment, '--action-policy', policy]
+                if right_only:
+                    args += ['--right-only', '--min-right-distance', str(distance)]
+                if left_only:
+                    args += ['--left-only']
+                bonus = config.get('efficiency_bonus', 0.)
+                if type(bonus) not in (int,float) or not math.isfinite(bonus) or not 0 <= bonus <= 1:
+                    raise ValueError('Efficiency bonus must be between zero and one')
+                if bonus:
+                    args += ['--efficiency-bonus',str(bonus)]
+                if boolean(config, 'balanced_interface', False):
+                    args += ['--balanced-interface']
+                if boolean(config, 'evolved_mode', False):
+                    args += ['--evolved-mode']
+                if boolean(config, 'categorical_actions', False):
+                    args += ['--categorical-actions']
             if boolean(config, 'speciation', False):
                 args.append('--speciation')
             if config.get('initial_population'):
@@ -181,6 +301,11 @@ class SessionManager:
                     raise ValueError(f'Choose a {family} population saved with development seeds')
                 if payload['config']['sensory_partitions'] != integer(config, 'regions', 2, 1, 8):
                     raise ValueError('Agent Z population must use the requested number of regions')
+                source_world = payload['config'].get('environment', 'original')
+                world = config.get('environment', 'original')
+                if source_world != world and not (family == 'agent-z-plus' and source_world == 'original'
+                                                  and world in ('lights-out', 'lights-out-2x2')):
+                    raise ValueError('Choose candidates prepared for this environment')
                 args += ['--initial-population', str(source)]
             return KINDS[kind][1], args
         if kind == 'assessment':
@@ -456,21 +581,23 @@ class SessionManager:
             record = self.get(identifier)
             if record['state'] in ('running', 'stopping'):
                 raise ValueError('This session is still active')
-            if record['state'] == 'completed' and (record['kind'] not in (*TRAINING, 'agent-z-training', 'agent-q-training') or generations is None):
+            if record['state'] == 'completed' and (record['kind'] not in (*TRAINING, 'agent-z-training', 'agent-z-plus-training', 'agent-q-training', 'agent-neo-training','agent-bridge-training','agent-d-control-training') or generations is None):
                 raise ValueError('A completed baseline session needs a larger generation target')
             if any(r['directory'] == record['directory'] and r['state'] in ('running', 'stopping') for r in self.records()):
                 raise ValueError('This run already has an active session')
             kind, directory = record['kind'], Path(record['directory'])
-            if kind in ('agent-z-training','agent-q-training'):
+            if kind in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
                 report = read_json(directory / 'report.json')
                 old = report.get('config', {}).get('generations', 50)
                 target = old if generations is None else integer({'generations': generations}, 'generations', old)
                 if target < old or (record['state'] == 'completed' and target <= old):
                     raise ValueError('Choose a larger generation target to extend completed training')
-                if not (directory / 'checkpoint.json.gz').is_file():
+                if not (directory / 'checkpoint.json.gz').is_file() and not (
+                        kind == 'agent-neo-training' and (directory / 'checkpoint.neo').is_file()):
                     raise ValueError('This session has not saved a resumable checkpoint yet')
-                if backend not in (None, 'native'):
-                    raise ValueError('These sessions use the native CPU')
+                expected_backend = 'native'
+                if backend not in (None, expected_backend):
+                    raise ValueError(f'This session uses the {expected_backend} evaluator')
                 return self.spawn(kind, directory, ['--resume', str(directory), '--generations', str(target)],
                                   name=record['name'], config=dict(record['config'], generations=target),
                                   previous=identifier)
@@ -502,6 +629,24 @@ class SessionManager:
                 raise ValueError('Generation overrides apply only to baseline training')
             args += ['--memory-limit-mb', str(record['config'].get('memory_limit_mb', 4096))]
             return self.spawn(kind, directory, args, name=record['name'], config=record['config'], previous=identifier)
+
+    def stop_run(self, relative):
+        from .catalog import sensory_state
+
+        with self.lock:
+            directory = self.path(relative)
+            owned = next((r for r in self.records() if r['directory'] == str(directory)
+                          and r['state'] in ('running', 'stopping')), None)
+            if owned:
+                return self.stop(owned['id'])
+            report = read_json(directory / 'report.json')
+            family = report.get('schema_version', '').removeprefix('crt-').removesuffix('-run-v1')
+            if family not in ('agent-z', 'agent-z-plus', 'agent-q', 'agent-neo', 'agent-bridge','agent-d-control') or sensory_state(
+                    directory, report, module=KINDS[family + '-training'][1]) != 'running':
+                raise ValueError('No matching training process is running for this session')
+            pid = report['pid']
+            os.kill(pid, signal.SIGINT)
+            return dict(run=relative, state='stopping')
 
     def resume_run(self, relative, generations=None, backend=None):
         """Adopt a saved resumable run, without taking ownership of a live process."""
@@ -539,6 +684,24 @@ class SessionManager:
             else:
                 from .catalog import sensory_state
                 report = read_json(directory / 'report.json')
+                if report.get('schema_version') in ('crt-agent-z-run-v1', 'crt-agent-z-plus-run-v1', 'crt-agent-q-run-v1', 'crt-agent-neo-run-v1','crt-agent-bridge-run-v1','crt-agent-d-control-run-v1'):
+                    family = report['schema_version'].removeprefix('crt-').removesuffix('-run-v1')
+                    kind = family + '-training'
+                    config = report['config']
+                    if sensory_state(directory, report, module=KINDS[kind][1]) == 'running':
+                        raise ValueError('This session is already running outside the workspace')
+                    if not (directory / 'checkpoint.json.gz').is_file() and not (
+                            family == 'agent-neo' and (directory / 'checkpoint.neo').is_file()):
+                        raise ValueError('No saved checkpoint to resume')
+                    old = config['generations']
+                    target = old if generations is None else integer({'generations': generations}, 'generations', old)
+                    if target < old or (report.get('status') == 'completed' and target <= old):
+                        raise ValueError('Choose a larger generation target to extend completed training')
+                    expected_backend = 'native'
+                    if backend not in (None, expected_backend):
+                        raise ValueError(f'This session uses the {expected_backend} evaluator')
+                    return self.spawn(kind, directory, ['--resume', str(directory), '--generations', str(target)],
+                                      name=directory.name, config=dict(config, generations=target), previous='external')
                 if report.get('schema_version') == 'crt-interface-comparison-v1':
                     kind = 'interfaces'
                     config = read_json(directory / 'plan.json')

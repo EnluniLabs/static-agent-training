@@ -1,0 +1,65 @@
+[
+  {
+    "seed": 101,
+    "arm": "z_off",
+    "pairs": 21,
+    "nonterminating_horizon_anchors": 17,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.8450070058673014
+  },
+  {
+    "seed": 101,
+    "arm": "z_both",
+    "pairs": 16,
+    "nonterminating_horizon_anchors": 12,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.6359533051061047
+  },
+  {
+    "seed": 101,
+    "arm": "anonymous_both",
+    "pairs": 32,
+    "nonterminating_horizon_anchors": 26,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.7535743577659849
+  },
+  {
+    "seed": 211,
+    "arm": "z_off",
+    "pairs": 10,
+    "nonterminating_horizon_anchors": 7,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.6626427304003097
+  },
+  {
+    "seed": 211,
+    "arm": "z_both",
+    "pairs": 4,
+    "nonterminating_horizon_anchors": 4,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 1.0
+  },
+  {
+    "seed": 211,
+    "arm": "anonymous_both",
+    "pairs": 32,
+    "nonterminating_horizon_anchors": 10,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.11135851263695822
+  },
+  {
+    "seed": 307,
+    "arm": "z_off",
+    "pairs": 7,
+    "nonterminating_horizon_anchors": 4,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.3816315650922264
+  },
+  {
+    "seed": 307,
+    "arm": "z_both",
+    "pairs": 13,
+    "nonterminating_horizon_anchors": 9,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.5414973547365012
+  },
+  {
+    "seed": 307,
+    "arm": "anonymous_both",
+    "pairs": 32,
+    "nonterminating_horizon_anchors": 26,
+    "mean_probability_both_slots_remain_occupied_64_rounds": 0.7262378668940538
+  }
+]

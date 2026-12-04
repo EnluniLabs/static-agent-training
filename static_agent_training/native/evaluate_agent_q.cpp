@@ -74,7 +74,6 @@ int q_evaluate(int pairs, int regions, int episodes, int round_limit,
                         compatible[combinations++] = probabilities[target];
                     }
                     std::array<double, action_count> policy{};
-                    double total = 0;
                     for (int action = 0; action < action_count; ++action) {
                         const int base = (source * action_count + action) * 8;
                         std::array<double,8> ones{}, zeros{};
@@ -89,7 +88,15 @@ int q_evaluate(int pairs, int regions, int episodes, int round_limit,
                                 mass *= (signals[j] & (128 >> bit)) ? ones[bit] : zeros[bit];
                             policy[action] += mass * compatible[j];
                         }
-                        total += policy[action];
+                    }
+                    const double peak = *std::max_element(policy.begin(), policy.end());
+                    double total = 0;
+                    if (peak > 0) {
+                        for (double& value : policy) {
+                            value /= peak;
+                            value *= value;
+                            total += value;
+                        }
                     }
                     for (double& value : policy)
                         value = total > 0 ? (1 - exploration) * value / total + exploration / action_count

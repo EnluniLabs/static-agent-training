@@ -1,0 +1,1 @@
+{"config":{"backend":"native","environment":"original","episodes":500,"generations":500,"initial_population":null,"learning":"off","min_right_distance":13,"population":1000,"regions":2,"right_only":true,"seed":7,"speciation":true,"structure_preset":"baseline"},"pid":443,"schema_version":"crt-agent-z-plus-run-v1","status":"stopped"}

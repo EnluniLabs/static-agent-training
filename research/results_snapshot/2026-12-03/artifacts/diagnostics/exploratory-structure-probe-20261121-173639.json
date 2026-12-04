@@ -1,0 +1,451 @@
+{
+  "created": "2026-11-21T17:36:39.279177+00:00",
+  "presets": {
+    "baseline": {
+      "initial_pairs": 4,
+      "chain_budget": 64,
+      "seed_term_max_nodes": 31,
+      "seed_term_max_depth": 6,
+      "combinator_probability": 0.5,
+      "development_max_nodes": 256,
+      "development_max_transitions": 1000,
+      "subtree_probability": 0.15,
+      "term_probability": 0.1,
+      "insertion_probability": 0.05,
+      "deletion_probability": 0.05,
+      "new_pair_budget": 64
+    },
+    "exploratory": {
+      "initial_pairs": 16,
+      "chain_budget": 256,
+      "seed_term_max_nodes": 127,
+      "seed_term_max_depth": 10,
+      "combinator_probability": 0.15,
+      "development_max_nodes": 2048,
+      "development_max_transitions": 2000,
+      "subtree_probability": 0.35,
+      "term_probability": 0.2,
+      "insertion_probability": 0.25,
+      "deletion_probability": 0.02,
+      "new_pair_budget": 256
+    },
+    "custom": {}
+  },
+  "fresh_seed_probe": [
+    {
+      "profile": "baseline",
+      "seed": 0,
+      "states": 14,
+      "junctions": 2,
+      "termnodes": 9.125,
+      "stops": {
+        "BUDGET": 3,
+        "SIZE": 1
+      },
+      "serialized_bytes": 120394
+    },
+    {
+      "profile": "baseline",
+      "seed": 1,
+      "states": 13,
+      "junctions": 2,
+      "termnodes": 5.625,
+      "stops": {
+        "BUDGET": 4
+      },
+      "serialized_bytes": 115433
+    },
+    {
+      "profile": "baseline",
+      "seed": 2,
+      "states": 12,
+      "junctions": 1,
+      "termnodes": 5.75,
+      "stops": {
+        "BUDGET": 2,
+        "SIZE": 1
+      },
+      "serialized_bytes": 154658
+    },
+    {
+      "profile": "baseline",
+      "seed": 3,
+      "states": 14,
+      "junctions": 3,
+      "termnodes": 8.0,
+      "stops": {
+        "SIZE": 1,
+        "BUDGET": 3
+      },
+      "serialized_bytes": 147217
+    },
+    {
+      "profile": "baseline",
+      "seed": 4,
+      "states": 20,
+      "junctions": 3,
+      "termnodes": 7.375,
+      "stops": {
+        "BUDGET": 3
+      },
+      "serialized_bytes": 184767
+    },
+    {
+      "profile": "baseline",
+      "seed": 5,
+      "states": 13,
+      "junctions": 3,
+      "termnodes": 7.0,
+      "stops": {
+        "BUDGET": 2
+      },
+      "serialized_bytes": 169226
+    },
+    {
+      "profile": "baseline",
+      "seed": 6,
+      "states": 11,
+      "junctions": 3,
+      "termnodes": 9.0,
+      "stops": {
+        "BUDGET": 3
+      },
+      "serialized_bytes": 155964
+    },
+    {
+      "profile": "baseline",
+      "seed": 7,
+      "states": 19,
+      "junctions": 2,
+      "termnodes": 8.25,
+      "stops": {
+        "SIZE": 2,
+        "BUDGET": 1
+      },
+      "serialized_bytes": 135721
+    },
+    {
+      "profile": "baseline",
+      "seed": 8,
+      "states": 10,
+      "junctions": 0,
+      "termnodes": 7.375,
+      "stops": {
+        "SIZE": 3
+      },
+      "serialized_bytes": 38990
+    },
+    {
+      "profile": "baseline",
+      "seed": 9,
+      "states": 15,
+      "junctions": 1,
+      "termnodes": 7.75,
+      "stops": {
+        "SIZE": 1,
+        "BUDGET": 2
+      },
+      "serialized_bytes": 113601
+    },
+    {
+      "profile": "baseline",
+      "seed": 10,
+      "states": 7,
+      "junctions": 2,
+      "termnodes": 6.375,
+      "stops": {
+        "BUDGET": 2
+      },
+      "serialized_bytes": 182818
+    },
+    {
+      "profile": "baseline",
+      "seed": 11,
+      "states": 14,
+      "junctions": 1,
+      "termnodes": 9.5,
+      "stops": {
+        "BUDGET": 2,
+        "SIZE": 2
+      },
+      "serialized_bytes": 121912
+    },
+    {
+      "profile": "baseline",
+      "seed": 12,
+      "states": 11,
+      "junctions": 0,
+      "termnodes": 10.0,
+      "stops": {
+        "SIZE": 3,
+        "BUDGET": 1
+      },
+      "serialized_bytes": 47384
+    },
+    {
+      "profile": "baseline",
+      "seed": 13,
+      "states": 11,
+      "junctions": 2,
+      "termnodes": 11.125,
+      "stops": {
+        "BUDGET": 3,
+        "SIZE": 1
+      },
+      "serialized_bytes": 84698
+    },
+    {
+      "profile": "baseline",
+      "seed": 14,
+      "states": 17,
+      "junctions": 2,
+      "termnodes": 5.0,
+      "stops": {
+        "SIZE": 1,
+        "BUDGET": 2
+      },
+      "serialized_bytes": 165863
+    },
+    {
+      "profile": "baseline",
+      "seed": 15,
+      "states": 15,
+      "junctions": 2,
+      "termnodes": 8.5,
+      "stops": {
+        "BUDGET": 3
+      },
+      "serialized_bytes": 143052
+    },
+    {
+      "profile": "exploratory",
+      "seed": 0,
+      "states": 55,
+      "junctions": 7,
+      "termnodes": 18.25,
+      "stops": {
+        "BUDGET": 6,
+        "SIZE": 1
+      },
+      "serialized_bytes": 2689419
+    },
+    {
+      "profile": "exploratory",
+      "seed": 1,
+      "states": 50,
+      "junctions": 9,
+      "termnodes": 17.71875,
+      "stops": {
+        "BUDGET": 10,
+        "SIZE": 3
+      },
+      "serialized_bytes": 2052369
+    },
+    {
+      "profile": "exploratory",
+      "seed": 2,
+      "states": 55,
+      "junctions": 8,
+      "termnodes": 15.40625,
+      "stops": {
+        "BUDGET": 8,
+        "SIZE": 2
+      },
+      "serialized_bytes": 2311901
+    },
+    {
+      "profile": "exploratory",
+      "seed": 3,
+      "states": 49,
+      "junctions": 7,
+      "termnodes": 14.34375,
+      "stops": {
+        "SIZE": 1,
+        "BUDGET": 6
+      },
+      "serialized_bytes": 2744362
+    },
+    {
+      "profile": "exploratory",
+      "seed": 4,
+      "states": 50,
+      "junctions": 6,
+      "termnodes": 14.40625,
+      "stops": {
+        "BUDGET": 10,
+        "SIZE": 1
+      },
+      "serialized_bytes": 2302228
+    },
+    {
+      "profile": "exploratory",
+      "seed": 5,
+      "states": 50,
+      "junctions": 6,
+      "termnodes": 10.71875,
+      "stops": {
+        "BUDGET": 7,
+        "SIZE": 2
+      },
+      "serialized_bytes": 2256935
+    },
+    {
+      "profile": "exploratory",
+      "seed": 6,
+      "states": 41,
+      "junctions": 5,
+      "termnodes": 17.375,
+      "stops": {
+        "BUDGET": 3,
+        "SIZE": 3
+      },
+      "serialized_bytes": 2497006
+    },
+    {
+      "profile": "exploratory",
+      "seed": 7,
+      "states": 46,
+      "junctions": 10,
+      "termnodes": 17.96875,
+      "stops": {
+        "BUDGET": 9
+      },
+      "serialized_bytes": 2749292
+    },
+    {
+      "profile": "exploratory",
+      "seed": 8,
+      "states": 54,
+      "junctions": 7,
+      "termnodes": 17.21875,
+      "stops": {
+        "BUDGET": 8,
+        "SIZE": 2
+      },
+      "serialized_bytes": 2368618
+    },
+    {
+      "profile": "exploratory",
+      "seed": 9,
+      "states": 69,
+      "junctions": 9,
+      "termnodes": 16.84375,
+      "stops": {
+        "BUDGET": 7,
+        "SIZE": 3
+      },
+      "serialized_bytes": 2419540
+    },
+    {
+      "profile": "exploratory",
+      "seed": 10,
+      "states": 39,
+      "junctions": 4,
+      "termnodes": 12.875,
+      "stops": {
+        "BUDGET": 8,
+        "SIZE": 1
+      },
+      "serialized_bytes": 2211619
+    },
+    {
+      "profile": "exploratory",
+      "seed": 11,
+      "states": 55,
+      "junctions": 8,
+      "termnodes": 14.375,
+      "stops": {
+        "BUDGET": 7,
+        "SIZE": 1
+      },
+      "serialized_bytes": 2773754
+    },
+    {
+      "profile": "exploratory",
+      "seed": 12,
+      "states": 42,
+      "junctions": 7,
+      "termnodes": 14.625,
+      "stops": {
+        "BUDGET": 5,
+        "SIZE": 1,
+        "DEPTH": 1
+      },
+      "serialized_bytes": 2282703
+    },
+    {
+      "profile": "exploratory",
+      "seed": 13,
+      "states": 53,
+      "junctions": 9,
+      "termnodes": 18.4375,
+      "stops": {
+        "BUDGET": 7,
+        "SIZE": 2
+      },
+      "serialized_bytes": 2248868
+    },
+    {
+      "profile": "exploratory",
+      "seed": 14,
+      "states": 54,
+      "junctions": 10,
+      "termnodes": 16.53125,
+      "stops": {
+        "BUDGET": 9,
+        "SIZE": 1
+      },
+      "serialized_bytes": 2872057
+    },
+    {
+      "profile": "exploratory",
+      "seed": 15,
+      "states": 46,
+      "junctions": 9,
+      "termnodes": 18.5,
+      "stops": {
+        "BUDGET": 7,
+        "SIZE": 2
+      },
+      "serialized_bytes": 2538227
+    }
+  ],
+  "mutation_roundtrips": {
+    "mutation_roundtrips": 40,
+    "max_partial_ast_depth": 133,
+    "max_developed_pairs": 138,
+    "seconds": 11.294
+  },
+  "native_smoke": "runs/agent-x-exploratory-smoke-20261121",
+  "validation": {
+    "native_checkpoint_resume_identical_to_uninterrupted": true,
+    "matched_fresh_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "limitations": [
+    "Bundled preset comparison with different total compute allowances; not a causal ablation.",
+    "Counts describe structural richness, not task mastery or useful reasoning."
+  ],
+  "source_hashes": {
+    "static_agent_training/initialize.py": "ade374bca42e49bff662293631da974502744fc7deb575aaeeb32551a17321bc",
+    "static_agent_training/reduction.py": "1d9e20e14501bf1d5896c100ce744df33e7308199073127b5199160714f0345c",
+    "static_agent_training/engine.py": "e2b1b889f33e39352b77f7b044344bfaff4b8402595f24eb07dbc42877128f40",
+    "static_agent_training/structure_profiles.py": "5a00438443a542dabe92b445516561a478b3a2b192e4a42d5bae9cf4687ab953"
+  }
+}

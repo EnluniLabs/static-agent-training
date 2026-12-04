@@ -134,6 +134,15 @@ class AgentZ:
         return tuple(Chain(region, rng.choices(self.ids, weights=self._embedding(sensory_bits, region))[0])
                      for region in range(self.regions))
 
+    def _next_chains(self, successors, feedback, rng):
+        return tuple(successors)
+
+    def _sample_signal(self, distribution, rng, adapter, pair_index):
+        return signal_from_bits(tuple(int(rng.random() < p) for p in distribution))
+
+    def _interpret_signals(self, sampled, adapter):
+        return adapter.interpret(tuple(sampled))
+
     def step(self, chains, adapter, rng, *, empirical_rate=0.05, structural_rate=0.05,
              threshold=0.1):
         """Sample, obtain shared feedback, calculate every gradient, then apply."""
@@ -147,9 +156,9 @@ class AgentZ:
         sampled, probabilities = [], []
         for chain in chains:
             probabilities.append(self.kernels.probabilities(self.continuation[self.index[chain.pair]]))
-            sampled.append(signal_from_bits(tuple(int(rng.random() < p) for p in probabilities[-1])))
+            sampled.append(self._sample_signal(probabilities[-1], rng, adapter, self.index[chain.pair]))
 
-        feedback = adapter.interpret(tuple(sampled))
+        feedback = self._interpret_signals(sampled, adapter)
         if ((feedback.observation is None) != (not feedback.recipients) or
                 not feedback.recipients <= set(range(len(chains)))):
             raise ValueError('invalid environment feedback')
@@ -183,7 +192,8 @@ class AgentZ:
                             structural[row, column].append(contribution)
             emissions.append(Emission(chain, signal, successor, feedback.observation,
                                       mismatches, compatibility))
+        next_chains = self._next_chains(successors, feedback, rng)
         for weights, updates in ((self.continuation, empirical), (self.embedding, structural)):
             for (row, column), contributions in updates.items():
                 weights[row][column] += math.fsum(sorted(contributions))
-        return tuple(successors), feedback, tuple(emissions)
+        return next_chains, feedback, tuple(emissions)

@@ -1,0 +1,45 @@
+.......23 z_off {'generation': 1, 'mean': 0.16666666666666666, 'best': 0.3333333333333333, 'mean_parameters': 806.3333333333334, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.0}
+23 z_off {'generation': 2, 'mean': 0.05555555555555555, 'best': 0.16666666666666666, 'mean_parameters': 747.3333333333334, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.5}
+23 z_empirical {'generation': 1, 'mean': 0.16666666666666666, 'best': 0.3333333333333333, 'mean_parameters': 806.3333333333334, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.0}
+23 z_empirical {'generation': 2, 'mean': 0.05555555555555555, 'best': 0.16666666666666666, 'mean_parameters': 747.3333333333334, 'max_parameters': 826, 'rejected_developments': 0, 'held_out_frozen': 0.5}
+.....tmpsw6_0_97 7 left {'generation': 1, 'mean': 0.4, 'best': 0.8, 'held_out_progress': 0.0}
+tmpsw6_0_97 7 left {'generation': 2, 'mean': 0.0, 'best': 0.0, 'held_out_progress': 0.0}
+.....lambda 101 bridge {'generation': 1, 'mean': 0.1875, 'best': 0.375, 'held_out_progress': 0.25}
+lambda 101 bridge {'generation': 2, 'mean': 0.28125, 'best': 0.5, 'held_out_progress': 0.25}
+arbitrary_fixed 101 bridge {'generation': 1, 'mean': 0.28125, 'best': 0.5, 'held_out_progress': 0.0}
+arbitrary_fixed 101 bridge {'generation': 2, 'mean': 0.1875, 'best': 0.375, 'held_out_progress': 0.0}
+degree_matched 101 bridge {'generation': 1, 'mean': 0.1875, 'best': 0.25, 'held_out_progress': 0.125}
+degree_matched 101 bridge {'generation': 2, 'mean': 0.15625, 'best': 0.25, 'held_out_progress': 0.125}
+topology_matched 101 bridge {'generation': 1, 'mean': 0.28125, 'best': 0.5, 'held_out_progress': 0.125}
+topology_matched 101 bridge {'generation': 2, 'mean': 0.15625, 'best': 0.375, 'held_out_progress': 0.125}
+.....................101 original__off {'generation': 1, 'mean': 0.1875, 'best': 0.25, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 349, 'rounds': 402, 'tested': 442, 'feedback_rounds': 306, 'feedback_activations': 33, 'chain_emissions': 798}, 'held_out_frozen': 0.25}
+101 original__off {'generation': 2, 'mean': 0.28125, 'best': 0.375, 'mean_parameters': 1047.25, 'max_parameters': 1180, 'costs': {'actions': 304, 'rounds': 346, 'tested': 367, 'feedback_rounds': 250, 'feedback_activations': 37, 'chain_emissions': 679}, 'held_out_frozen': 0.25}
+101 original__both {'generation': 1, 'mean': 0.125, 'best': 0.375, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 348, 'rounds': 418, 'tested': 475, 'feedback_rounds': 327, 'feedback_activations': 25, 'chain_emissions': 830}, 'held_out_frozen': 0.5}
+101 original__both {'generation': 2, 'mean': 0.25, 'best': 0.375, 'mean_parameters': 604.75, 'max_parameters': 649, 'costs': {'actions': 333, 'rounds': 435, 'tested': 532, 'feedback_rounds': 348, 'feedback_activations': 0, 'chain_emissions': 870}, 'held_out_frozen': 0.5}
+101 extra_persistent__off {'generation': 1, 'mean': 0.1875, 'best': 0.25, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 335, 'rounds': 191, 'tested': 410, 'feedback_rounds': 155, 'feedback_activations': 35, 'chain_emissions': 763}, 'held_out_frozen': 0.25}
+101 extra_persistent__off {'generation': 2, 'mean': 0.1875, 'best': 0.375, 'mean_parameters': 1047.25, 'max_parameters': 1180, 'costs': {'actions': 333, 'rounds': 192, 'tested': 409, 'feedback_rounds': 153, 'feedback_activations': 46, 'chain_emissions': 768}, 'held_out_frozen': 0.125}
+101 extra_persistent__both {'generation': 1, 'mean': 0.15625, 'best': 0.25, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 355, 'rounds': 204, 'tested': 434, 'feedback_rounds': 165, 'feedback_activations': 50, 'chain_emissions': 815}, 'held_out_frozen': 0.25}
+101 extra_persistent__both {'generation': 2, 'mean': 0.15625, 'best': 0.375, 'mean_parameters': 1047.25, 'max_parameters': 1180, 'costs': {'actions': 348, 'rounds': 206, 'tested': 454, 'feedback_rounds': 167, 'feedback_activations': 56, 'chain_emissions': 823}, 'held_out_frozen': 0.125}
+101 feedback_refresh__off {'generation': 1, 'mean': 0.21875, 'best': 0.25, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 328, 'rounds': 190, 'tested': 407, 'feedback_rounds': 150, 'feedback_activations': 324, 'chain_emissions': 758}, 'held_out_frozen': 0.25}
+101 feedback_refresh__off {'generation': 2, 'mean': 0.21875, 'best': 0.375, 'mean_parameters': 1047.25, 'max_parameters': 1180, 'costs': {'actions': 331, 'rounds': 199, 'tested': 441, 'feedback_rounds': 162, 'feedback_activations': 348, 'chain_emissions': 794}, 'held_out_frozen': 0.0}
+101 feedback_refresh__both {'generation': 1, 'mean': 0.1875, 'best': 0.375, 'mean_parameters': 870.25, 'max_parameters': 1298, 'costs': {'actions': 350, 'rounds': 207, 'tested': 460, 'feedback_rounds': 170, 'feedback_activations': 359, 'chain_emissions': 827}, 'held_out_frozen': 0.0}
+101 feedback_refresh__both {'generation': 2, 'mean': 0.1875, 'best': 0.375, 'mean_parameters': 1165.25, 'max_parameters': 1298, 'costs': {'actions': 343, 'rounds': 177, 'tested': 336, 'feedback_rounds': 133, 'feedback_activations': 278, 'chain_emissions': 707}, 'held_out_frozen': 0.375}
+101 mlp_actual {'generation': 1, 'mean': 0.25, 'best': 0.375, 'mean_parameters': 919, 'max_parameters': 919, 'costs': {'actions': 338, 'rounds': 351, 'tested': 359, 'feedback_rounds': None, 'feedback_activations': None, 'chain_emissions': None}, 'held_out_frozen': 0.375}
+101 mlp_actual {'generation': 2, 'mean': 0.21875, 'best': 0.375, 'mean_parameters': 919, 'max_parameters': 919, 'costs': {'actions': 330, 'rounds': 336, 'tested': 338, 'feedback_rounds': None, 'feedback_activations': None, 'chain_emissions': None}, 'held_out_frozen': 0.0}
+101 gru_actual {'generation': 1, 'mean': 0.21875, 'best': 0.375, 'mean_parameters': 944, 'max_parameters': 944, 'costs': {'actions': 337, 'rounds': 351, 'tested': 356, 'feedback_rounds': None, 'feedback_activations': None, 'chain_emissions': None}, 'held_out_frozen': 0.125}
+101 gru_actual {'generation': 2, 'mean': 0.25, 'best': 0.375, 'mean_parameters': 944, 'max_parameters': 944, 'costs': {'actions': 318, 'rounds': 306, 'tested': 286, 'feedback_rounds': None, 'feedback_activations': None, 'chain_emissions': None}, 'held_out_frozen': 0.125}
+............left-short {"generation": 1, "mean": 0.4375, "best": 0.75, "held_out": 0.0, "held_out_frozen": 0.0, "repertoire": 16, "mean_repertoire": 14.75, "species_count": 1, "domain": "left-short", "learning": "off", "seconds_this_process": 0.028543497999976353}
+left-short {"generation": 2, "mean": 0.25, "best": 0.5, "held_out": 0.25, "held_out_frozen": 0.25, "repertoire": 16, "mean_repertoire": 16, "species_count": 2, "domain": "left-short", "learning": "off", "seconds_this_process": 0.043263894000006076}
+right-short {"generation": 1, "mean": 0.125, "best": 0.25, "held_out": 0.5, "held_out_frozen": 0.5, "repertoire": 32, "mean_repertoire": 19.25, "species_count": 1, "domain": "right-short", "learning": "off", "seconds_this_process": 0.025483971000028305}
+right-short {"generation": 2, "mean": 0.3125, "best": 0.5, "held_out": 0.75, "held_out_frozen": 0.75, "repertoire": 15, "mean_repertoire": 27.75, "species_count": 1, "domain": "right-short", "learning": "off", "seconds_this_process": 0.040450784000029216}
+left-long {"generation": 1, "mean": 0.0625, "best": 0.25, "held_out": 0.25, "held_out_frozen": 0.25, "repertoire": 17, "mean_repertoire": 13, "species_count": 1, "domain": "left-long", "learning": "off", "seconds_this_process": 0.020900519000008444}
+left-long {"generation": 2, "mean": 0.0625, "best": 0.25, "held_out": 0.0, "held_out_frozen": 0.0, "repertoire": 10, "mean_repertoire": 15, "species_count": 2, "domain": "left-long", "learning": "off", "seconds_this_process": 0.037986677999981566}
+right-long {"generation": 1, "mean": 0.0, "best": 0.0, "held_out": 0.0, "held_out_frozen": 0.0, "repertoire": 13, "mean_repertoire": 17.25, "species_count": 1, "domain": "right-long", "learning": "off", "seconds_this_process": 0.02438951400000633}
+right-long {"generation": 2, "mean": 0.0, "best": 0.0, "held_out": 0.0, "held_out_frozen": 0.0, "repertoire": 13, "mean_repertoire": 12, "species_count": 1, "domain": "right-long", "learning": "off", "seconds_this_process": 0.03480890700001282}
+bridge {"generation": 1, "mean": 0.1875, "best": 0.25, "held_out": 0.25, "held_out_frozen": 0.25, "repertoire": 10, "mean_repertoire": 13.5, "species_count": 1, "domain": "mixed", "learning": "off", "seconds_this_process": 0.045079999999984466}
+bridge {"generation": 2, "mean": 0.1875, "best": 0.5, "held_out": 0.0, "held_out_frozen": 0.0, "repertoire": 13, "mean_repertoire": 12.5, "species_count": 1, "domain": "mixed", "learning": "off", "seconds_this_process": 0.09704752999999755}
+..
+----------------------------------------------------------------------
+Ran 52 tests in 30.578s
+
+OK

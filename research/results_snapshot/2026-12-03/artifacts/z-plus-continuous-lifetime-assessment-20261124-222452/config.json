@@ -1,0 +1,10 @@
+{
+  "source": "runs/z-plus-best-ever-champion-merge-20261124-222043",
+  "episodes": 32800,
+  "task_order_seed": 81200,
+  "replay_seed": 81200,
+  "learning": "both",
+  "empirical_rate": 0.05,
+  "structural_rate": 0.05,
+  "reset": "Only at start of each candidate; all episodes share one learned state and continuous RNG"
+}

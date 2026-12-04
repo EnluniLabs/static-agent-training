@@ -1,0 +1,43 @@
+"""Report observed contrasts, matching failures and limits; no forced coherence verdict."""
+from pathlib import Path
+import json,statistics,random
+
+def bootstrap(values):
+    rng=random.Random(177);means=sorted(statistics.mean(rng.choices(values,k=len(values))) for _ in range(5000))
+    return means[125],means[4874]
+
+def generate(output):
+    output=Path(output);config=json.loads((output/'config.json').read_text());rows=json.loads((output/'results.json').read_text());arms=config['arms'];seeds=config['seeds']
+    lines=['# Coherence controls: fresh-mapping deterministic-substrate pilot','','## Status and scope','','All specialist mappings and bridge mappings were initialized fresh in this experiment. No pretrained specialist was rewired. All arms run through the same native deterministic-transition runtime. This is a fixed-substrate, numerical-evolution pilot, not a full lambda-development-versus-arbitrary structural-mutation campaign.','','## Matched design','',f"Independent ancestries: {seeds}. Each arm trains two directional specialists and a fresh mixed-task bridge with {config['settings']['population']} candidates × {config['settings']['generations']} generations × {config['settings']['episodes']} training episodes. Lifetime learning is off. Each graph family shares node/parameter budgets and initial numerical arrays at matching state indices. Both specialists and bridge hold their substrate fixed during this phase. Half survive by training fitness, then numerical mutations refill the population. There is no crossover. Specialist fitness includes the original0.1 successful-move efficiency bonus; bridge fitness is raw goal success.",'','Arbitrary-fixed controls match node count and outgoing/terminal masks. Degree-matched controls additionally preserve per-node indegrees by shuffling target assignments. Topology-matched controls are isomorphic graphs with initial weight-index assignments independently rearranged relative to adjacency. They are expected to be equivalent in distribution under exchangeable initial mappings; a consistent renaming of graph, mappings and internal addresses passes a separate exact sanity check. Neither node names nor stored lambda syntax is visible to action selection.','','## Competence matching','','For each ancestry and direction, evaluate final specialist candidate populations on a separate calibration set. The target is the lowest arm-specific maximum, and each arm supplies its closest candidate. The tolerance is5percentage points. Selection uses calibration only, never the final assessment. The final test uses fresh tasks over disjoint assessment goals, identical across arms within ancestry. Matching on calibration does not guarantee identical final test competence; all constituent scores are retained.','','| Seed | Arm | Calibration matched? | Left specialist, left tasks | Right specialist, right tasks | Combined mixed | Gain over strongest specialist |','|---:|---|---|---:|---:|---:|---:|']
+    for r in rows:
+        f=lambda x:f'{100*x:.2f}%'
+        lines.append(f"|{r['seed']}|{r['arm']}|{r['all_competence_matched']}|{f(r['scores']['left_specialist']['left_all']['success'])}|{f(r['scores']['right_specialist']['right_all']['success'])}|{f(r['combined_success'])}|{100*r['composition_gain']:+.2f}pp|")
+    lines+=['','## Group means','','| Arm | Combined success | Composition gain | Oracle-reference fraction |','|---|---:|---:|---:|']
+    for arm in arms:
+        rs=[r for r in rows if r['arm']==arm];fractions=[r['oracle_fraction'] for r in rs if r['oracle_fraction'] is not None]
+        lines.append(f"|{arm}|{100*statistics.mean(r['combined_success'] for r in rs):.2f}%|{100*statistics.mean(r['composition_gain'] for r in rs):+.2f}pp|{statistics.mean(fractions):.3f}|")
+    gains={arm:statistics.mean(r['composition_gain'] for r in rows if r['arm']==arm) for arm in arms}
+    if all(v<=0 for v in gains.values()):
+        lines+=['','**Pilot finding:** no arm shows a positive mean gain over its strongest constituent. Combined performance remains low, and lambda has no clear advantage over these controls. Classify this pilot as inconclusive for useful coherent composition; do not call it evidence of unique necessity or treat a weak-training null as definitive disproof.']
+    else:
+        lines+=['','Interpret the paired contrasts together with constituent competence and absolute performance. This pilot alone cannot establish a unique coherence mechanism.']
+    lines+=['','## Paired composition-gain contrasts','','Positive favors lambda. Intervals are percentile bootstrap intervals over independent ancestry-level paired differences, not episodes or related candidates. Three ancestries provide only exploratory uncertainty estimates; these intervals are not a confirmatory significance test, and multiple controls are compared.','','| Contrast | Mean difference | Exploratory95% interval |','|---|---:|---:|']
+    for arm in arms[1:]:
+        diffs=[]
+        for seed in seeds:
+            a=next(r for r in rows if r['seed']==seed and r['arm']=='lambda');b=next(r for r in rows if r['seed']==seed and r['arm']==arm);diffs.append(a['composition_gain']-b['composition_gain'])
+        low,high=bootstrap(diffs);lines.append(f'|lambda − {arm}|{100*statistics.mean(diffs):+.2f}pp|[{100*low:+.2f}, {100*high:+.2f}]pp|')
+    failures=[(r['seed'],r['arm']) for r in rows if not r['all_competence_matched']]
+    lines+=['','## Validation and interpretation','',f'Calibration matching failures: {failures or "none"}. Original artifacts were not used as learned initialization. All transition tables were asserted unchanged throughout numerical evolution. Exact label-renaming checks passed for specialists and bridges. The experiment stores configuration/source hashes, lambda development metadata, every arm graph and statistics, per-generation histories, resumable model/RNG checkpoints, selected parent indices, calibration scores, all final per-candidate metrics and short/long direction breakdowns.','', 'No result can establish that no other anchoring scheme works. This pilot estimates whether the sampled lambda-generated fixed substrates help fresh mappings and composition relative to these deterministic controls. It does not test full structural search operators, unfamiliar physical environments, lifetime learning, a unique explanatory mechanism, or autonomous creation of explanations. Arbitrary and degree-matched controls can change cycle topology; topology-matched controls separate this issue but are theoretically equivalent in distribution under unconstrained mappings. A degenerate small graph can coincide with its controls; inspect changed-edge counts and graph statistics before attributing effects.','', 'Oracle reference is a task-side specialist selector using actual test-side proportions; it is not an absolute upper bound and not a learned policy. The primary gain metric compares combined success with the stronger constituent on the exact same mixed task set/replay seed. It does not by itself isolate graph coherence if final constituent competences differ.','', 'The confirmatory phase should increase independent ancestries and run budgets based on this pilot, retain a preregistered outcome family, include additional transformation environments, and separate fixed-substrate mapping effects from structural-generation/mutation effects. No architecture superiority claim is made solely from the intended hypothesis.','','## Reproduce','','Run `python -m research.coherence_controls.run --output <new-directory>` from the repo virtualenv. The same command resumes matching checkpoints. Inspect `config.json` for the exact pilot budget and source hashes. `results.json` retains unrounded measurements.']
+    (output/'REPORT.md').write_text('\n'.join(lines)+'\n')
+    try:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig,axes=plt.subplots(1,2,figsize=(11,4))
+        for i,arm in enumerate(arms):
+            rs=[r for r in rows if r['arm']==arm];axes[0].scatter([i]*len(rs),[100*r['combined_success'] for r in rs]);axes[1].scatter([i]*len(rs),[100*r['composition_gain'] for r in rs])
+        for ax,title in zip(axes,['Frozen combined success (%)','Gain over strongest constituent (pp)']):ax.set_xticks(range(len(arms)),arms,rotation=25,ha='right');ax.set_title(title);ax.grid(axis='y',alpha=.3)
+        axes[1].axhline(0,color='gray',linewidth=1);fig.tight_layout();fig.savefig(output/'comparison.png',dpi=160);plt.close(fig)
+    except ImportError:(output/'plot-unavailable.txt').write_text('matplotlib unavailable; all plot data are retained in results.json')
+    return output/'REPORT.md'

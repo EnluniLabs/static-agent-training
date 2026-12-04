@@ -1,0 +1,53 @@
+{
+  "selection": {
+    "left": {
+      "generation": 316,
+      "held_out": 0.734,
+      "training": 0.77
+    },
+    "right": {
+      "generation": 439,
+      "held_out": 0.6,
+      "training": 0.576
+    }
+  },
+  "episodes": 32800,
+  "results": {
+    "left": {
+      "mixed": 38.00609756097561,
+      "left": 73.0060975609756,
+      "right": 3.0060975609756095,
+      "pairs": 15,
+      "direction": {
+        "short_left": 88.67149758454106,
+        "long_left": 57.032019704433495,
+        "short_right": 5.942028985507246,
+        "long_right": 0.012315270935960592
+      }
+    },
+    "right": {
+      "mixed": 28.01829268292683,
+      "left": 0.4634146341463415,
+      "right": 55.573170731707314,
+      "pairs": 38,
+      "direction": {
+        "short_left": 0.9178743961352657,
+        "long_left": 0.0,
+        "short_right": 95.65217391304348,
+        "long_right": 14.704433497536947
+      }
+    },
+    "merged": {
+      "mixed": 11.527439024390244,
+      "left": 8.195121951219512,
+      "right": 14.859756097560975,
+      "pairs": 51,
+      "direction": {
+        "short_left": 16.147342995169083,
+        "long_left": 0.08620689655172414,
+        "short_right": 19.758454106280194,
+        "long_right": 9.864532019704434
+      }
+    }
+  }
+}

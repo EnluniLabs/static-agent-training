@@ -1,0 +1,58 @@
+{
+  "generation": 63,
+  "latest_generations": [
+    63,
+    73
+  ],
+  "episodes": 32800,
+  "results": {
+    "left": {
+      "mixed": 20.20731707317073,
+      "left": 39.0,
+      "right": 1.4146341463414633,
+      "pairs": 1,
+      "direction": {
+        "short_left": 49.7463768115942,
+        "long_left": 28.041871921182267,
+        "short_right": 2.8019323671497585,
+        "long_right": 0.0
+      }
+    },
+    "right": {
+      "mixed": 20.359756097560975,
+      "left": 2.6219512195121952,
+      "right": 38.09756097560975,
+      "pairs": 4,
+      "direction": {
+        "short_left": 5.193236714975845,
+        "long_left": 0.0,
+        "short_right": 45.31400966183575,
+        "long_right": 30.738916256157637
+      }
+    },
+    "merged": {
+      "mixed": 18.097560975609756,
+      "left": 17.201219512195124,
+      "right": 18.99390243902439,
+      "pairs": 4,
+      "direction": {
+        "short_left": 32.234299516908216,
+        "long_left": 1.8719211822660098,
+        "short_right": 35.70048309178744,
+        "long_right": 1.958128078817734
+      }
+    },
+    "original": {
+      "mixed": 18.774390243902438,
+      "left": 17.414634146341463,
+      "right": 20.134146341463413,
+      "pairs": 8,
+      "direction": {
+        "short_left": 30.71256038647343,
+        "long_left": 3.854679802955665,
+        "short_right": 35.51932367149758,
+        "long_right": 4.445812807881773
+      }
+    }
+  }
+}

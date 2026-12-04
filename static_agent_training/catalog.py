@@ -60,10 +60,10 @@ def catalog(root, *, processes=None):
         report = read_json(path)
         schema = report.get('schema_version', '')
         progress = None
-        if schema in ('crt-agent-z-run-v1','crt-agent-q-run-v1'):
-            family = schema.split('-')[2]
-            kind = f'agent-{family}-training'
-            state = sensory_state(path.parent, report, module=f'static_agent_training.experimental.agent_{family}_experiment')
+        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-q-run-v1','crt-agent-neo-run-v1','crt-agent-bridge-run-v1','crt-agent-d-control-run-v1'):
+            family = schema.removeprefix('crt-').removesuffix('-run-v1')
+            kind = f'{family}-training'
+            state = sensory_state(path.parent, report, module=f"static_agent_training.experimental.{family.replace('-', '_')}_experiment")
             files = sorted((path.parent / 'summaries').glob('*.json'))
             summary = read_json(files[-1]) if files else {}
             progress = f"{summary.get('generation', 0)}/{report['config']['generations']}"
@@ -102,15 +102,18 @@ def catalog(root, *, processes=None):
             continue
         rows.append(dict(kind=kind, name=path.parent.name, path=str(path.parent.resolve()),
                          state=state, updated=path.stat().st_mtime, progress=progress, summary=summary))
-    from .workspace_agent_z import legacy_result
+    from .workspace_agent_z import legacy_log, legacy_result
     for directory in (root / 'runs').glob('agent-z-*'):
         if (directory / 'report.json').is_file():
             continue
         result = legacy_result(directory)
+        path = directory / 'result.json.gz'
+        if not result:
+            result = legacy_log(directory)
+            path = directory / 'training.log'
         if result:
-            path = directory / 'result.json.gz'
             rows.append(dict(kind='agent-z-training', name=directory.name, path=str(directory.resolve()),
-                             state='completed', updated=path.stat().st_mtime,
+                             state='completed' if result['history'][-1]['generation'] >= result['settings']['generations'] else 'stopped', updated=path.stat().st_mtime,
                              progress=f"{len(result['history'])}/{result['settings']['generations']}",
                              summary=result['history'][-1]))
     return sorted(rows, key=lambda r: r['updated'], reverse=True)

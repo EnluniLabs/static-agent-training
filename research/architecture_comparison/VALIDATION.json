@@ -1,0 +1,26 @@
+{
+  "status": "oracle fixed-graph control verified; independent discovery comparison not run",
+  "native_cpu": true,
+  "backend": "existing full Agent Z+ native evaluator with an index-only sparse recurrent graph",
+  "paired_lifetimes": 16,
+  "episodes_per_lifetime": 6,
+  "modes": [
+    "off",
+    "empirical",
+    "structural",
+    "both"
+  ],
+  "policies": [
+    "batch",
+    "vote"
+  ],
+  "backends": [
+    "python",
+    "native"
+  ],
+  "traces_equal": true,
+  "learned_weights_equal": true,
+  "new_training_runs_started": false,
+  "independent_gru_implemented": false,
+  "architecture_advantage_established": false
+}

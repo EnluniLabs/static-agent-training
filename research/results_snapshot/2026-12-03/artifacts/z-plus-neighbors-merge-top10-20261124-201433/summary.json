@@ -1,0 +1,102 @@
+{
+  "directory": "runs/z-plus-neighbors-merge-top10-20261124-201433",
+  "generations": {
+    "left": 257,
+    "right": 310
+  },
+  "best": "L4+R8",
+  "best_result": {
+    "pairs": 23,
+    "mixed_percent": 38.90243902439025,
+    "buckets": {
+      "short_left": {
+        "successes": 6032,
+        "episodes": 8280,
+        "percent": 72.85024154589372
+      },
+      "long_left": {
+        "successes": 241,
+        "episodes": 8120,
+        "percent": 2.9679802955665027
+      },
+      "short_right": {
+        "successes": 6434,
+        "episodes": 8280,
+        "percent": 77.70531400966183
+      },
+      "long_right": {
+        "successes": 53,
+        "episodes": 8120,
+        "percent": 0.6527093596059114
+      }
+    },
+    "gain_over_better_parent_pp": 13.320121951219516
+  },
+  "best_left_right": [
+    38.25,
+    39.55487804878049
+  ],
+  "balanced": "L8+R9",
+  "balanced_result": {
+    "pairs": 29,
+    "mixed_percent": 37.65548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 5907,
+        "episodes": 8280,
+        "percent": 71.34057971014492
+      },
+      "long_left": {
+        "successes": 277,
+        "episodes": 8120,
+        "percent": 3.4113300492610836
+      },
+      "short_right": {
+        "successes": 6100,
+        "episodes": 8280,
+        "percent": 73.67149758454106
+      },
+      "long_right": {
+        "successes": 67,
+        "episodes": 8120,
+        "percent": 0.8251231527093597
+      }
+    },
+    "gain_over_better_parent_pp": 11.981707317073173
+  },
+  "balanced_left_right": [
+    37.707317073170735,
+    37.603658536585364
+  ],
+  "original_generation": 257,
+  "original": {
+    "pairs": 7,
+    "mixed_percent": 30.079268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 2791,
+        "episodes": 8280,
+        "percent": 33.707729468599034
+      },
+      "long_left": {
+        "successes": 40,
+        "episodes": 8120,
+        "percent": 0.49261083743842365
+      },
+      "short_right": {
+        "successes": 6064,
+        "episodes": 8280,
+        "percent": 73.23671497584542
+      },
+      "long_right": {
+        "successes": 971,
+        "episodes": 8120,
+        "percent": 11.958128078817735
+      }
+    }
+  },
+  "original_left_right": [
+    17.26219512195122,
+    42.896341463414636
+  ]
+}

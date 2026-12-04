@@ -1,0 +1,3222 @@
+{
+  "L1": {
+    "pairs": 9,
+    "mixed_percent": 21.402439024390244,
+    "buckets": {
+      "short_left": {
+        "successes": 4647,
+        "episodes": 8280,
+        "percent": 56.1231884057971
+      },
+      "long_left": {
+        "successes": 2186,
+        "episodes": 8120,
+        "percent": 26.92118226600985
+      },
+      "short_right": {
+        "successes": 187,
+        "episodes": 8280,
+        "percent": 2.258454106280193
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L2": {
+    "pairs": 8,
+    "mixed_percent": 21.00609756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 4535,
+        "episodes": 8280,
+        "percent": 54.770531400966185
+      },
+      "long_left": {
+        "successes": 2067,
+        "episodes": 8120,
+        "percent": 25.45566502463054
+      },
+      "short_right": {
+        "successes": 288,
+        "episodes": 8280,
+        "percent": 3.4782608695652173
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L3": {
+    "pairs": 10,
+    "mixed_percent": 20.579268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 4188,
+        "episodes": 8280,
+        "percent": 50.57971014492754
+      },
+      "long_left": {
+        "successes": 2253,
+        "episodes": 8120,
+        "percent": 27.746305418719214
+      },
+      "short_right": {
+        "successes": 309,
+        "episodes": 8280,
+        "percent": 3.7318840579710146
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L4": {
+    "pairs": 10,
+    "mixed_percent": 20.579268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 4188,
+        "episodes": 8280,
+        "percent": 50.57971014492754
+      },
+      "long_left": {
+        "successes": 2253,
+        "episodes": 8120,
+        "percent": 27.746305418719214
+      },
+      "short_right": {
+        "successes": 309,
+        "episodes": 8280,
+        "percent": 3.7318840579710146
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L5": {
+    "pairs": 5,
+    "mixed_percent": 20.972560975609756,
+    "buckets": {
+      "short_left": {
+        "successes": 4555,
+        "episodes": 8280,
+        "percent": 55.01207729468599
+      },
+      "long_left": {
+        "successes": 1974,
+        "episodes": 8120,
+        "percent": 24.310344827586206
+      },
+      "short_right": {
+        "successes": 349,
+        "episodes": 8280,
+        "percent": 4.214975845410628
+      },
+      "long_right": {
+        "successes": 1,
+        "episodes": 8120,
+        "percent": 0.012315270935960592
+      }
+    }
+  },
+  "L6": {
+    "pairs": 17,
+    "mixed_percent": 21.079268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 4471,
+        "episodes": 8280,
+        "percent": 53.9975845410628
+      },
+      "long_left": {
+        "successes": 2224,
+        "episodes": 8120,
+        "percent": 27.389162561576356
+      },
+      "short_right": {
+        "successes": 219,
+        "episodes": 8280,
+        "percent": 2.6449275362318843
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L7": {
+    "pairs": 8,
+    "mixed_percent": 21.240853658536587,
+    "buckets": {
+      "short_left": {
+        "successes": 4644,
+        "episodes": 8280,
+        "percent": 56.08695652173913
+      },
+      "long_left": {
+        "successes": 2006,
+        "episodes": 8120,
+        "percent": 24.704433497536947
+      },
+      "short_right": {
+        "successes": 315,
+        "episodes": 8280,
+        "percent": 3.8043478260869565
+      },
+      "long_right": {
+        "successes": 2,
+        "episodes": 8120,
+        "percent": 0.024630541871921183
+      }
+    }
+  },
+  "L8": {
+    "pairs": 5,
+    "mixed_percent": 20.896341463414632,
+    "buckets": {
+      "short_left": {
+        "successes": 4429,
+        "episodes": 8280,
+        "percent": 53.490338164251206
+      },
+      "long_left": {
+        "successes": 2211,
+        "episodes": 8120,
+        "percent": 27.22906403940887
+      },
+      "short_right": {
+        "successes": 214,
+        "episodes": 8280,
+        "percent": 2.5845410628019323
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L9": {
+    "pairs": 7,
+    "mixed_percent": 21.13109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 4289,
+        "episodes": 8280,
+        "percent": 51.79951690821256
+      },
+      "long_left": {
+        "successes": 2385,
+        "episodes": 8120,
+        "percent": 29.37192118226601
+      },
+      "short_right": {
+        "successes": 257,
+        "episodes": 8280,
+        "percent": 3.103864734299517
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "L10": {
+    "pairs": 7,
+    "mixed_percent": 21.13109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 4289,
+        "episodes": 8280,
+        "percent": 51.79951690821256
+      },
+      "long_left": {
+        "successes": 2385,
+        "episodes": 8120,
+        "percent": 29.37192118226601
+      },
+      "short_right": {
+        "successes": 257,
+        "episodes": 8280,
+        "percent": 3.103864734299517
+      },
+      "long_right": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      }
+    }
+  },
+  "R1": {
+    "pairs": 4,
+    "mixed_percent": 24.38109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 141,
+        "episodes": 8280,
+        "percent": 1.7028985507246377
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 7057,
+        "episodes": 8280,
+        "percent": 85.22946859903382
+      },
+      "long_right": {
+        "successes": 799,
+        "episodes": 8120,
+        "percent": 9.839901477832512
+      }
+    }
+  },
+  "R2": {
+    "pairs": 4,
+    "mixed_percent": 24.195121951219512,
+    "buckets": {
+      "short_left": {
+        "successes": 110,
+        "episodes": 8280,
+        "percent": 1.328502415458937
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 7055,
+        "episodes": 8280,
+        "percent": 85.20531400966183
+      },
+      "long_right": {
+        "successes": 771,
+        "episodes": 8120,
+        "percent": 9.495073891625616
+      }
+    }
+  },
+  "R3": {
+    "pairs": 4,
+    "mixed_percent": 24.521341463414632,
+    "buckets": {
+      "short_left": {
+        "successes": 115,
+        "episodes": 8280,
+        "percent": 1.3888888888888888
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 7248,
+        "episodes": 8280,
+        "percent": 87.53623188405797
+      },
+      "long_right": {
+        "successes": 680,
+        "episodes": 8120,
+        "percent": 8.374384236453203
+      }
+    }
+  },
+  "R4": {
+    "pairs": 4,
+    "mixed_percent": 24.46951219512195,
+    "buckets": {
+      "short_left": {
+        "successes": 136,
+        "episodes": 8280,
+        "percent": 1.642512077294686
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 7171,
+        "episodes": 8280,
+        "percent": 86.60628019323671
+      },
+      "long_right": {
+        "successes": 719,
+        "episodes": 8120,
+        "percent": 8.854679802955665
+      }
+    }
+  },
+  "R5": {
+    "pairs": 13,
+    "mixed_percent": 23.978658536585368,
+    "buckets": {
+      "short_left": {
+        "successes": 239,
+        "episodes": 8280,
+        "percent": 2.8864734299516908
+      },
+      "long_left": {
+        "successes": 1,
+        "episodes": 8120,
+        "percent": 0.012315270935960592
+      },
+      "short_right": {
+        "successes": 6801,
+        "episodes": 8280,
+        "percent": 82.1376811594203
+      },
+      "long_right": {
+        "successes": 824,
+        "episodes": 8120,
+        "percent": 10.147783251231527
+      }
+    }
+  },
+  "R6": {
+    "pairs": 4,
+    "mixed_percent": 24.13109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 107,
+        "episodes": 8280,
+        "percent": 1.2922705314009661
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 7056,
+        "episodes": 8280,
+        "percent": 85.21739130434783
+      },
+      "long_right": {
+        "successes": 752,
+        "episodes": 8120,
+        "percent": 9.261083743842365
+      }
+    }
+  },
+  "R7": {
+    "pairs": 4,
+    "mixed_percent": 24.152439024390244,
+    "buckets": {
+      "short_left": {
+        "successes": 161,
+        "episodes": 8280,
+        "percent": 1.9444444444444444
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 6955,
+        "episodes": 8280,
+        "percent": 83.9975845410628
+      },
+      "long_right": {
+        "successes": 806,
+        "episodes": 8120,
+        "percent": 9.926108374384237
+      }
+    }
+  },
+  "R8": {
+    "pairs": 7,
+    "mixed_percent": 23.298780487804876,
+    "buckets": {
+      "short_left": {
+        "successes": 133,
+        "episodes": 8280,
+        "percent": 1.606280193236715
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 6247,
+        "episodes": 8280,
+        "percent": 75.44685990338164
+      },
+      "long_right": {
+        "successes": 1262,
+        "episodes": 8120,
+        "percent": 15.541871921182265
+      }
+    }
+  },
+  "R9": {
+    "pairs": 7,
+    "mixed_percent": 23.298780487804876,
+    "buckets": {
+      "short_left": {
+        "successes": 133,
+        "episodes": 8280,
+        "percent": 1.606280193236715
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 6247,
+        "episodes": 8280,
+        "percent": 75.44685990338164
+      },
+      "long_right": {
+        "successes": 1262,
+        "episodes": 8120,
+        "percent": 15.541871921182265
+      }
+    }
+  },
+  "R10": {
+    "pairs": 8,
+    "mixed_percent": 23.591463414634145,
+    "buckets": {
+      "short_left": {
+        "successes": 209,
+        "episodes": 8280,
+        "percent": 2.524154589371981
+      },
+      "long_left": {
+        "successes": 0,
+        "episodes": 8120,
+        "percent": 0.0
+      },
+      "short_right": {
+        "successes": 6545,
+        "episodes": 8280,
+        "percent": 79.04589371980677
+      },
+      "long_right": {
+        "successes": 984,
+        "episodes": 8120,
+        "percent": 12.118226600985222
+      }
+    }
+  },
+  "L1+R1": {
+    "pairs": 13,
+    "mixed_percent": 18.40548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 2391,
+        "episodes": 8280,
+        "percent": 28.8768115942029
+      },
+      "long_left": {
+        "successes": 546,
+        "episodes": 8120,
+        "percent": 6.724137931034483
+      },
+      "short_right": {
+        "successes": 2925,
+        "episodes": 8280,
+        "percent": 35.32608695652174
+      },
+      "long_right": {
+        "successes": 175,
+        "episodes": 8120,
+        "percent": 2.1551724137931036
+      }
+    },
+    "gain_over_better_parent_pp": -5.975609756097562
+  },
+  "L1+R2": {
+    "pairs": 13,
+    "mixed_percent": 20.9359756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 3430,
+        "episodes": 8280,
+        "percent": 41.42512077294686
+      },
+      "long_left": {
+        "successes": 1120,
+        "episodes": 8120,
+        "percent": 13.793103448275861
+      },
+      "short_right": {
+        "successes": 2207,
+        "episodes": 8280,
+        "percent": 26.654589371980677
+      },
+      "long_right": {
+        "successes": 110,
+        "episodes": 8120,
+        "percent": 1.354679802955665
+      }
+    },
+    "gain_over_better_parent_pp": -3.2591463414634134
+  },
+  "L1+R3": {
+    "pairs": 13,
+    "mixed_percent": 18.426829268292682,
+    "buckets": {
+      "short_left": {
+        "successes": 2458,
+        "episodes": 8280,
+        "percent": 29.685990338164252
+      },
+      "long_left": {
+        "successes": 638,
+        "episodes": 8120,
+        "percent": 7.857142857142857
+      },
+      "short_right": {
+        "successes": 2830,
+        "episodes": 8280,
+        "percent": 34.17874396135266
+      },
+      "long_right": {
+        "successes": 118,
+        "episodes": 8120,
+        "percent": 1.4532019704433496
+      }
+    },
+    "gain_over_better_parent_pp": -6.0945121951219505
+  },
+  "L1+R4": {
+    "pairs": 13,
+    "mixed_percent": 18.365853658536587,
+    "buckets": {
+      "short_left": {
+        "successes": 3151,
+        "episodes": 8280,
+        "percent": 38.05555555555556
+      },
+      "long_left": {
+        "successes": 767,
+        "episodes": 8120,
+        "percent": 9.445812807881774
+      },
+      "short_right": {
+        "successes": 1997,
+        "episodes": 8280,
+        "percent": 24.118357487922705
+      },
+      "long_right": {
+        "successes": 109,
+        "episodes": 8120,
+        "percent": 1.3423645320197044
+      }
+    },
+    "gain_over_better_parent_pp": -6.103658536585364
+  },
+  "L1+R5": {
+    "pairs": 22,
+    "mixed_percent": 21.128048780487806,
+    "buckets": {
+      "short_left": {
+        "successes": 2195,
+        "episodes": 8280,
+        "percent": 26.50966183574879
+      },
+      "long_left": {
+        "successes": 287,
+        "episodes": 8120,
+        "percent": 3.5344827586206895
+      },
+      "short_right": {
+        "successes": 4085,
+        "episodes": 8280,
+        "percent": 49.33574879227053
+      },
+      "long_right": {
+        "successes": 363,
+        "episodes": 8120,
+        "percent": 4.470443349753695
+      }
+    },
+    "gain_over_better_parent_pp": -2.850609756097562
+  },
+  "L1+R6": {
+    "pairs": 13,
+    "mixed_percent": 21.942073170731707,
+    "buckets": {
+      "short_left": {
+        "successes": 3548,
+        "episodes": 8280,
+        "percent": 42.85024154589372
+      },
+      "long_left": {
+        "successes": 1277,
+        "episodes": 8120,
+        "percent": 15.726600985221674
+      },
+      "short_right": {
+        "successes": 2246,
+        "episodes": 8280,
+        "percent": 27.1256038647343
+      },
+      "long_right": {
+        "successes": 126,
+        "episodes": 8120,
+        "percent": 1.5517241379310345
+      }
+    },
+    "gain_over_better_parent_pp": -2.1890243902439046
+  },
+  "L1+R7": {
+    "pairs": 13,
+    "mixed_percent": 18.9359756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 3044,
+        "episodes": 8280,
+        "percent": 36.76328502415459
+      },
+      "long_left": {
+        "successes": 952,
+        "episodes": 8120,
+        "percent": 11.724137931034482
+      },
+      "short_right": {
+        "successes": 2090,
+        "episodes": 8280,
+        "percent": 25.241545893719806
+      },
+      "long_right": {
+        "successes": 125,
+        "episodes": 8120,
+        "percent": 1.5394088669950738
+      }
+    },
+    "gain_over_better_parent_pp": -5.216463414634145
+  },
+  "L1+R8": {
+    "pairs": 14,
+    "mixed_percent": 17.35670731707317,
+    "buckets": {
+      "short_left": {
+        "successes": 2933,
+        "episodes": 8280,
+        "percent": 35.42270531400966
+      },
+      "long_left": {
+        "successes": 263,
+        "episodes": 8120,
+        "percent": 3.2389162561576357
+      },
+      "short_right": {
+        "successes": 2401,
+        "episodes": 8280,
+        "percent": 28.997584541062803
+      },
+      "long_right": {
+        "successes": 96,
+        "episodes": 8120,
+        "percent": 1.1822660098522169
+      }
+    },
+    "gain_over_better_parent_pp": -5.942073170731707
+  },
+  "L1+R9": {
+    "pairs": 14,
+    "mixed_percent": 17.35670731707317,
+    "buckets": {
+      "short_left": {
+        "successes": 2933,
+        "episodes": 8280,
+        "percent": 35.42270531400966
+      },
+      "long_left": {
+        "successes": 263,
+        "episodes": 8120,
+        "percent": 3.2389162561576357
+      },
+      "short_right": {
+        "successes": 2401,
+        "episodes": 8280,
+        "percent": 28.997584541062803
+      },
+      "long_right": {
+        "successes": 96,
+        "episodes": 8120,
+        "percent": 1.1822660098522169
+      }
+    },
+    "gain_over_better_parent_pp": -5.942073170731707
+  },
+  "L1+R10": {
+    "pairs": 17,
+    "mixed_percent": 21.01829268292683,
+    "buckets": {
+      "short_left": {
+        "successes": 2638,
+        "episodes": 8280,
+        "percent": 31.85990338164251
+      },
+      "long_left": {
+        "successes": 389,
+        "episodes": 8120,
+        "percent": 4.79064039408867
+      },
+      "short_right": {
+        "successes": 3503,
+        "episodes": 8280,
+        "percent": 42.306763285024154
+      },
+      "long_right": {
+        "successes": 364,
+        "episodes": 8120,
+        "percent": 4.482758620689655
+      }
+    },
+    "gain_over_better_parent_pp": -2.5731707317073145
+  },
+  "L2+R1": {
+    "pairs": 12,
+    "mixed_percent": 19.71951219512195,
+    "buckets": {
+      "short_left": {
+        "successes": 3053,
+        "episodes": 8280,
+        "percent": 36.871980676328505
+      },
+      "long_left": {
+        "successes": 991,
+        "episodes": 8120,
+        "percent": 12.204433497536947
+      },
+      "short_right": {
+        "successes": 2320,
+        "episodes": 8280,
+        "percent": 28.019323671497585
+      },
+      "long_right": {
+        "successes": 104,
+        "episodes": 8120,
+        "percent": 1.2807881773399015
+      }
+    },
+    "gain_over_better_parent_pp": -4.661585365853661
+  },
+  "L2+R2": {
+    "pairs": 12,
+    "mixed_percent": 21.634146341463413,
+    "buckets": {
+      "short_left": {
+        "successes": 3945,
+        "episodes": 8280,
+        "percent": 47.64492753623188
+      },
+      "long_left": {
+        "successes": 1481,
+        "episodes": 8120,
+        "percent": 18.238916256157637
+      },
+      "short_right": {
+        "successes": 1609,
+        "episodes": 8280,
+        "percent": 19.432367149758456
+      },
+      "long_right": {
+        "successes": 61,
+        "episodes": 8120,
+        "percent": 0.7512315270935961
+      }
+    },
+    "gain_over_better_parent_pp": -2.560975609756099
+  },
+  "L2+R3": {
+    "pairs": 12,
+    "mixed_percent": 20.628048780487806,
+    "buckets": {
+      "short_left": {
+        "successes": 3233,
+        "episodes": 8280,
+        "percent": 39.04589371980676
+      },
+      "long_left": {
+        "successes": 1200,
+        "episodes": 8120,
+        "percent": 14.77832512315271
+      },
+      "short_right": {
+        "successes": 2241,
+        "episodes": 8280,
+        "percent": 27.065217391304348
+      },
+      "long_right": {
+        "successes": 92,
+        "episodes": 8120,
+        "percent": 1.1330049261083743
+      }
+    },
+    "gain_over_better_parent_pp": -3.893292682926827
+  },
+  "L2+R4": {
+    "pairs": 12,
+    "mixed_percent": 19.725609756097562,
+    "buckets": {
+      "short_left": {
+        "successes": 3630,
+        "episodes": 8280,
+        "percent": 43.84057971014493
+      },
+      "long_left": {
+        "successes": 1272,
+        "episodes": 8120,
+        "percent": 15.665024630541872
+      },
+      "short_right": {
+        "successes": 1513,
+        "episodes": 8280,
+        "percent": 18.27294685990338
+      },
+      "long_right": {
+        "successes": 55,
+        "episodes": 8120,
+        "percent": 0.6773399014778325
+      }
+    },
+    "gain_over_better_parent_pp": -4.743902439024389
+  },
+  "L2+R5": {
+    "pairs": 21,
+    "mixed_percent": 21.375,
+    "buckets": {
+      "short_left": {
+        "successes": 2748,
+        "episodes": 8280,
+        "percent": 33.18840579710145
+      },
+      "long_left": {
+        "successes": 687,
+        "episodes": 8120,
+        "percent": 8.460591133004925
+      },
+      "short_right": {
+        "successes": 3303,
+        "episodes": 8280,
+        "percent": 39.891304347826086
+      },
+      "long_right": {
+        "successes": 273,
+        "episodes": 8120,
+        "percent": 3.3620689655172415
+      }
+    },
+    "gain_over_better_parent_pp": -2.6036585365853675
+  },
+  "L2+R6": {
+    "pairs": 12,
+    "mixed_percent": 22.16768292682927,
+    "buckets": {
+      "short_left": {
+        "successes": 3870,
+        "episodes": 8280,
+        "percent": 46.73913043478261
+      },
+      "long_left": {
+        "successes": 1561,
+        "episodes": 8120,
+        "percent": 19.224137931034484
+      },
+      "short_right": {
+        "successes": 1783,
+        "episodes": 8280,
+        "percent": 21.533816425120772
+      },
+      "long_right": {
+        "successes": 57,
+        "episodes": 8120,
+        "percent": 0.7019704433497537
+      }
+    },
+    "gain_over_better_parent_pp": -1.9634146341463428
+  },
+  "L2+R7": {
+    "pairs": 12,
+    "mixed_percent": 20.850609756097562,
+    "buckets": {
+      "short_left": {
+        "successes": 3675,
+        "episodes": 8280,
+        "percent": 44.38405797101449
+      },
+      "long_left": {
+        "successes": 1423,
+        "episodes": 8120,
+        "percent": 17.52463054187192
+      },
+      "short_right": {
+        "successes": 1679,
+        "episodes": 8280,
+        "percent": 20.27777777777778
+      },
+      "long_right": {
+        "successes": 62,
+        "episodes": 8120,
+        "percent": 0.7635467980295566
+      }
+    },
+    "gain_over_better_parent_pp": -3.301829268292682
+  },
+  "L2+R8": {
+    "pairs": 13,
+    "mixed_percent": 18.182926829268293,
+    "buckets": {
+      "short_left": {
+        "successes": 3043,
+        "episodes": 8280,
+        "percent": 36.7512077294686
+      },
+      "long_left": {
+        "successes": 330,
+        "episodes": 8120,
+        "percent": 4.064039408866995
+      },
+      "short_right": {
+        "successes": 2475,
+        "episodes": 8280,
+        "percent": 29.891304347826086
+      },
+      "long_right": {
+        "successes": 116,
+        "episodes": 8120,
+        "percent": 1.4285714285714286
+      }
+    },
+    "gain_over_better_parent_pp": -5.115853658536583
+  },
+  "L2+R9": {
+    "pairs": 13,
+    "mixed_percent": 18.182926829268293,
+    "buckets": {
+      "short_left": {
+        "successes": 3043,
+        "episodes": 8280,
+        "percent": 36.7512077294686
+      },
+      "long_left": {
+        "successes": 330,
+        "episodes": 8120,
+        "percent": 4.064039408866995
+      },
+      "short_right": {
+        "successes": 2475,
+        "episodes": 8280,
+        "percent": 29.891304347826086
+      },
+      "long_right": {
+        "successes": 116,
+        "episodes": 8120,
+        "percent": 1.4285714285714286
+      }
+    },
+    "gain_over_better_parent_pp": -5.115853658536583
+  },
+  "L2+R10": {
+    "pairs": 16,
+    "mixed_percent": 20.76219512195122,
+    "buckets": {
+      "short_left": {
+        "successes": 3176,
+        "episodes": 8280,
+        "percent": 38.35748792270532
+      },
+      "long_left": {
+        "successes": 776,
+        "episodes": 8120,
+        "percent": 9.556650246305418
+      },
+      "short_right": {
+        "successes": 2650,
+        "episodes": 8280,
+        "percent": 32.00483091787439
+      },
+      "long_right": {
+        "successes": 208,
+        "episodes": 8120,
+        "percent": 2.561576354679803
+      }
+    },
+    "gain_over_better_parent_pp": -2.829268292682926
+  },
+  "L3+R1": {
+    "pairs": 14,
+    "mixed_percent": 19.70731707317073,
+    "buckets": {
+      "short_left": {
+        "successes": 1681,
+        "episodes": 8280,
+        "percent": 20.301932367149757
+      },
+      "long_left": {
+        "successes": 517,
+        "episodes": 8120,
+        "percent": 6.3669950738916254
+      },
+      "short_right": {
+        "successes": 3926,
+        "episodes": 8280,
+        "percent": 47.41545893719807
+      },
+      "long_right": {
+        "successes": 340,
+        "episodes": 8120,
+        "percent": 4.187192118226601
+      }
+    },
+    "gain_over_better_parent_pp": -4.67378048780488
+  },
+  "L3+R2": {
+    "pairs": 14,
+    "mixed_percent": 21.384146341463413,
+    "buckets": {
+      "short_left": {
+        "successes": 2700,
+        "episodes": 8280,
+        "percent": 32.608695652173914
+      },
+      "long_left": {
+        "successes": 974,
+        "episodes": 8120,
+        "percent": 11.995073891625616
+      },
+      "short_right": {
+        "successes": 3099,
+        "episodes": 8280,
+        "percent": 37.427536231884055
+      },
+      "long_right": {
+        "successes": 241,
+        "episodes": 8120,
+        "percent": 2.9679802955665027
+      }
+    },
+    "gain_over_better_parent_pp": -2.810975609756099
+  },
+  "L3+R3": {
+    "pairs": 14,
+    "mixed_percent": 19.40548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 1795,
+        "episodes": 8280,
+        "percent": 21.67874396135266
+      },
+      "long_left": {
+        "successes": 571,
+        "episodes": 8120,
+        "percent": 7.032019704433497
+      },
+      "short_right": {
+        "successes": 3717,
+        "episodes": 8280,
+        "percent": 44.891304347826086
+      },
+      "long_right": {
+        "successes": 282,
+        "episodes": 8120,
+        "percent": 3.4729064039408866
+      }
+    },
+    "gain_over_better_parent_pp": -5.115853658536583
+  },
+  "L3+R4": {
+    "pairs": 14,
+    "mixed_percent": 19.274390243902438,
+    "buckets": {
+      "short_left": {
+        "successes": 2519,
+        "episodes": 8280,
+        "percent": 30.42270531400966
+      },
+      "long_left": {
+        "successes": 699,
+        "episodes": 8120,
+        "percent": 8.608374384236454
+      },
+      "short_right": {
+        "successes": 2876,
+        "episodes": 8280,
+        "percent": 34.734299516908216
+      },
+      "long_right": {
+        "successes": 228,
+        "episodes": 8120,
+        "percent": 2.8078817733990147
+      }
+    },
+    "gain_over_better_parent_pp": -5.195121951219512
+  },
+  "L3+R5": {
+    "pairs": 23,
+    "mixed_percent": 21.90548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 1394,
+        "episodes": 8280,
+        "percent": 16.835748792270532
+      },
+      "long_left": {
+        "successes": 247,
+        "episodes": 8120,
+        "percent": 3.041871921182266
+      },
+      "short_right": {
+        "successes": 4961,
+        "episodes": 8280,
+        "percent": 59.91545893719807
+      },
+      "long_right": {
+        "successes": 583,
+        "episodes": 8120,
+        "percent": 7.179802955665025
+      }
+    },
+    "gain_over_better_parent_pp": -2.073170731707318
+  },
+  "L3+R6": {
+    "pairs": 14,
+    "mixed_percent": 21.426829268292682,
+    "buckets": {
+      "short_left": {
+        "successes": 2703,
+        "episodes": 8280,
+        "percent": 32.64492753623188
+      },
+      "long_left": {
+        "successes": 1113,
+        "episodes": 8120,
+        "percent": 13.706896551724139
+      },
+      "short_right": {
+        "successes": 3002,
+        "episodes": 8280,
+        "percent": 36.256038647343
+      },
+      "long_right": {
+        "successes": 210,
+        "episodes": 8120,
+        "percent": 2.586206896551724
+      }
+    },
+    "gain_over_better_parent_pp": -2.7042682926829293
+  },
+  "L3+R7": {
+    "pairs": 14,
+    "mixed_percent": 19.48780487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 2283,
+        "episodes": 8280,
+        "percent": 27.57246376811594
+      },
+      "long_left": {
+        "successes": 884,
+        "episodes": 8120,
+        "percent": 10.886699507389162
+      },
+      "short_right": {
+        "successes": 2993,
+        "episodes": 8280,
+        "percent": 36.14734299516908
+      },
+      "long_right": {
+        "successes": 232,
+        "episodes": 8120,
+        "percent": 2.857142857142857
+      }
+    },
+    "gain_over_better_parent_pp": -4.664634146341463
+  },
+  "L3+R8": {
+    "pairs": 15,
+    "mixed_percent": 17.533536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 2435,
+        "episodes": 8280,
+        "percent": 29.408212560386474
+      },
+      "long_left": {
+        "successes": 157,
+        "episodes": 8120,
+        "percent": 1.9334975369458127
+      },
+      "short_right": {
+        "successes": 2998,
+        "episodes": 8280,
+        "percent": 36.207729468599034
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.765243902439021
+  },
+  "L3+R9": {
+    "pairs": 15,
+    "mixed_percent": 17.533536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 2435,
+        "episodes": 8280,
+        "percent": 29.408212560386474
+      },
+      "long_left": {
+        "successes": 157,
+        "episodes": 8120,
+        "percent": 1.9334975369458127
+      },
+      "short_right": {
+        "successes": 2998,
+        "episodes": 8280,
+        "percent": 36.207729468599034
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.765243902439021
+  },
+  "L3+R10": {
+    "pairs": 18,
+    "mixed_percent": 21.01829268292683,
+    "buckets": {
+      "short_left": {
+        "successes": 1710,
+        "episodes": 8280,
+        "percent": 20.652173913043477
+      },
+      "long_left": {
+        "successes": 335,
+        "episodes": 8120,
+        "percent": 4.125615763546798
+      },
+      "short_right": {
+        "successes": 4270,
+        "episodes": 8280,
+        "percent": 51.570048309178745
+      },
+      "long_right": {
+        "successes": 579,
+        "episodes": 8120,
+        "percent": 7.130541871921182
+      }
+    },
+    "gain_over_better_parent_pp": -2.5731707317073145
+  },
+  "L4+R1": {
+    "pairs": 14,
+    "mixed_percent": 19.70731707317073,
+    "buckets": {
+      "short_left": {
+        "successes": 1681,
+        "episodes": 8280,
+        "percent": 20.301932367149757
+      },
+      "long_left": {
+        "successes": 517,
+        "episodes": 8120,
+        "percent": 6.3669950738916254
+      },
+      "short_right": {
+        "successes": 3926,
+        "episodes": 8280,
+        "percent": 47.41545893719807
+      },
+      "long_right": {
+        "successes": 340,
+        "episodes": 8120,
+        "percent": 4.187192118226601
+      }
+    },
+    "gain_over_better_parent_pp": -4.67378048780488
+  },
+  "L4+R2": {
+    "pairs": 14,
+    "mixed_percent": 21.384146341463413,
+    "buckets": {
+      "short_left": {
+        "successes": 2700,
+        "episodes": 8280,
+        "percent": 32.608695652173914
+      },
+      "long_left": {
+        "successes": 974,
+        "episodes": 8120,
+        "percent": 11.995073891625616
+      },
+      "short_right": {
+        "successes": 3099,
+        "episodes": 8280,
+        "percent": 37.427536231884055
+      },
+      "long_right": {
+        "successes": 241,
+        "episodes": 8120,
+        "percent": 2.9679802955665027
+      }
+    },
+    "gain_over_better_parent_pp": -2.810975609756099
+  },
+  "L4+R3": {
+    "pairs": 14,
+    "mixed_percent": 19.40548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 1795,
+        "episodes": 8280,
+        "percent": 21.67874396135266
+      },
+      "long_left": {
+        "successes": 571,
+        "episodes": 8120,
+        "percent": 7.032019704433497
+      },
+      "short_right": {
+        "successes": 3717,
+        "episodes": 8280,
+        "percent": 44.891304347826086
+      },
+      "long_right": {
+        "successes": 282,
+        "episodes": 8120,
+        "percent": 3.4729064039408866
+      }
+    },
+    "gain_over_better_parent_pp": -5.115853658536583
+  },
+  "L4+R4": {
+    "pairs": 14,
+    "mixed_percent": 19.274390243902438,
+    "buckets": {
+      "short_left": {
+        "successes": 2519,
+        "episodes": 8280,
+        "percent": 30.42270531400966
+      },
+      "long_left": {
+        "successes": 699,
+        "episodes": 8120,
+        "percent": 8.608374384236454
+      },
+      "short_right": {
+        "successes": 2876,
+        "episodes": 8280,
+        "percent": 34.734299516908216
+      },
+      "long_right": {
+        "successes": 228,
+        "episodes": 8120,
+        "percent": 2.8078817733990147
+      }
+    },
+    "gain_over_better_parent_pp": -5.195121951219512
+  },
+  "L4+R5": {
+    "pairs": 23,
+    "mixed_percent": 21.90548780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 1394,
+        "episodes": 8280,
+        "percent": 16.835748792270532
+      },
+      "long_left": {
+        "successes": 247,
+        "episodes": 8120,
+        "percent": 3.041871921182266
+      },
+      "short_right": {
+        "successes": 4961,
+        "episodes": 8280,
+        "percent": 59.91545893719807
+      },
+      "long_right": {
+        "successes": 583,
+        "episodes": 8120,
+        "percent": 7.179802955665025
+      }
+    },
+    "gain_over_better_parent_pp": -2.073170731707318
+  },
+  "L4+R6": {
+    "pairs": 14,
+    "mixed_percent": 21.426829268292682,
+    "buckets": {
+      "short_left": {
+        "successes": 2703,
+        "episodes": 8280,
+        "percent": 32.64492753623188
+      },
+      "long_left": {
+        "successes": 1113,
+        "episodes": 8120,
+        "percent": 13.706896551724139
+      },
+      "short_right": {
+        "successes": 3002,
+        "episodes": 8280,
+        "percent": 36.256038647343
+      },
+      "long_right": {
+        "successes": 210,
+        "episodes": 8120,
+        "percent": 2.586206896551724
+      }
+    },
+    "gain_over_better_parent_pp": -2.7042682926829293
+  },
+  "L4+R7": {
+    "pairs": 14,
+    "mixed_percent": 19.48780487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 2283,
+        "episodes": 8280,
+        "percent": 27.57246376811594
+      },
+      "long_left": {
+        "successes": 884,
+        "episodes": 8120,
+        "percent": 10.886699507389162
+      },
+      "short_right": {
+        "successes": 2993,
+        "episodes": 8280,
+        "percent": 36.14734299516908
+      },
+      "long_right": {
+        "successes": 232,
+        "episodes": 8120,
+        "percent": 2.857142857142857
+      }
+    },
+    "gain_over_better_parent_pp": -4.664634146341463
+  },
+  "L4+R8": {
+    "pairs": 15,
+    "mixed_percent": 17.533536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 2435,
+        "episodes": 8280,
+        "percent": 29.408212560386474
+      },
+      "long_left": {
+        "successes": 157,
+        "episodes": 8120,
+        "percent": 1.9334975369458127
+      },
+      "short_right": {
+        "successes": 2998,
+        "episodes": 8280,
+        "percent": 36.207729468599034
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.765243902439021
+  },
+  "L4+R9": {
+    "pairs": 15,
+    "mixed_percent": 17.533536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 2435,
+        "episodes": 8280,
+        "percent": 29.408212560386474
+      },
+      "long_left": {
+        "successes": 157,
+        "episodes": 8120,
+        "percent": 1.9334975369458127
+      },
+      "short_right": {
+        "successes": 2998,
+        "episodes": 8280,
+        "percent": 36.207729468599034
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.765243902439021
+  },
+  "L4+R10": {
+    "pairs": 18,
+    "mixed_percent": 21.01829268292683,
+    "buckets": {
+      "short_left": {
+        "successes": 1710,
+        "episodes": 8280,
+        "percent": 20.652173913043477
+      },
+      "long_left": {
+        "successes": 335,
+        "episodes": 8120,
+        "percent": 4.125615763546798
+      },
+      "short_right": {
+        "successes": 4270,
+        "episodes": 8280,
+        "percent": 51.570048309178745
+      },
+      "long_right": {
+        "successes": 579,
+        "episodes": 8120,
+        "percent": 7.130541871921182
+      }
+    },
+    "gain_over_better_parent_pp": -2.5731707317073145
+  },
+  "L5+R1": {
+    "pairs": 9,
+    "mixed_percent": 20.591463414634145,
+    "buckets": {
+      "short_left": {
+        "successes": 3052,
+        "episodes": 8280,
+        "percent": 36.85990338164251
+      },
+      "long_left": {
+        "successes": 846,
+        "episodes": 8120,
+        "percent": 10.41871921182266
+      },
+      "short_right": {
+        "successes": 2691,
+        "episodes": 8280,
+        "percent": 32.5
+      },
+      "long_right": {
+        "successes": 165,
+        "episodes": 8120,
+        "percent": 2.0320197044334973
+      }
+    },
+    "gain_over_better_parent_pp": -3.7896341463414664
+  },
+  "L5+R2": {
+    "pairs": 9,
+    "mixed_percent": 22.466463414634145,
+    "buckets": {
+      "short_left": {
+        "successes": 3966,
+        "episodes": 8280,
+        "percent": 47.89855072463768
+      },
+      "long_left": {
+        "successes": 1355,
+        "episodes": 8120,
+        "percent": 16.6871921182266
+      },
+      "short_right": {
+        "successes": 1925,
+        "episodes": 8280,
+        "percent": 23.2487922705314
+      },
+      "long_right": {
+        "successes": 123,
+        "episodes": 8120,
+        "percent": 1.5147783251231528
+      }
+    },
+    "gain_over_better_parent_pp": -1.7286585365853675
+  },
+  "L5+R3": {
+    "pairs": 9,
+    "mixed_percent": 20.899390243902438,
+    "buckets": {
+      "short_left": {
+        "successes": 3198,
+        "episodes": 8280,
+        "percent": 38.6231884057971
+      },
+      "long_left": {
+        "successes": 911,
+        "episodes": 8120,
+        "percent": 11.219211822660098
+      },
+      "short_right": {
+        "successes": 2625,
+        "episodes": 8280,
+        "percent": 31.702898550724637
+      },
+      "long_right": {
+        "successes": 121,
+        "episodes": 8120,
+        "percent": 1.4901477832512315
+      }
+    },
+    "gain_over_better_parent_pp": -3.6219512195121943
+  },
+  "L5+R4": {
+    "pairs": 9,
+    "mixed_percent": 20.076219512195124,
+    "buckets": {
+      "short_left": {
+        "successes": 3706,
+        "episodes": 8280,
+        "percent": 44.75845410628019
+      },
+      "long_left": {
+        "successes": 1030,
+        "episodes": 8120,
+        "percent": 12.68472906403941
+      },
+      "short_right": {
+        "successes": 1768,
+        "episodes": 8280,
+        "percent": 21.352657004830917
+      },
+      "long_right": {
+        "successes": 81,
+        "episodes": 8120,
+        "percent": 0.9975369458128078
+      }
+    },
+    "gain_over_better_parent_pp": -4.393292682926827
+  },
+  "L5+R5": {
+    "pairs": 18,
+    "mixed_percent": 23.0,
+    "buckets": {
+      "short_left": {
+        "successes": 2854,
+        "episodes": 8280,
+        "percent": 34.468599033816425
+      },
+      "long_left": {
+        "successes": 582,
+        "episodes": 8120,
+        "percent": 7.167487684729064
+      },
+      "short_right": {
+        "successes": 3790,
+        "episodes": 8280,
+        "percent": 45.772946859903385
+      },
+      "long_right": {
+        "successes": 318,
+        "episodes": 8120,
+        "percent": 3.916256157635468
+      }
+    },
+    "gain_over_better_parent_pp": -0.9786585365853675
+  },
+  "L5+R6": {
+    "pairs": 9,
+    "mixed_percent": 23.615853658536587,
+    "buckets": {
+      "short_left": {
+        "successes": 4014,
+        "episodes": 8280,
+        "percent": 48.47826086956522
+      },
+      "long_left": {
+        "successes": 1461,
+        "episodes": 8120,
+        "percent": 17.992610837438423
+      },
+      "short_right": {
+        "successes": 2142,
+        "episodes": 8280,
+        "percent": 25.869565217391305
+      },
+      "long_right": {
+        "successes": 129,
+        "episodes": 8120,
+        "percent": 1.5886699507389161
+      }
+    },
+    "gain_over_better_parent_pp": -0.5152439024390247
+  },
+  "L5+R7": {
+    "pairs": 9,
+    "mixed_percent": 21.03048780487805,
+    "buckets": {
+      "short_left": {
+        "successes": 3702,
+        "episodes": 8280,
+        "percent": 44.710144927536234
+      },
+      "long_left": {
+        "successes": 1156,
+        "episodes": 8120,
+        "percent": 14.236453201970443
+      },
+      "short_right": {
+        "successes": 1931,
+        "episodes": 8280,
+        "percent": 23.32125603864734
+      },
+      "long_right": {
+        "successes": 109,
+        "episodes": 8120,
+        "percent": 1.3423645320197044
+      }
+    },
+    "gain_over_better_parent_pp": -3.1219512195121943
+  },
+  "L5+R8": {
+    "pairs": 10,
+    "mixed_percent": 17.140243902439025,
+    "buckets": {
+      "short_left": {
+        "successes": 2821,
+        "episodes": 8280,
+        "percent": 34.070048309178745
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2398,
+        "episodes": 8280,
+        "percent": 28.96135265700483
+      },
+      "long_right": {
+        "successes": 118,
+        "episodes": 8120,
+        "percent": 1.4532019704433496
+      }
+    },
+    "gain_over_better_parent_pp": -6.158536585365852
+  },
+  "L5+R9": {
+    "pairs": 10,
+    "mixed_percent": 17.140243902439025,
+    "buckets": {
+      "short_left": {
+        "successes": 2821,
+        "episodes": 8280,
+        "percent": 34.070048309178745
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2398,
+        "episodes": 8280,
+        "percent": 28.96135265700483
+      },
+      "long_right": {
+        "successes": 118,
+        "episodes": 8120,
+        "percent": 1.4532019704433496
+      }
+    },
+    "gain_over_better_parent_pp": -6.158536585365852
+  },
+  "L5+R10": {
+    "pairs": 13,
+    "mixed_percent": 23.01219512195122,
+    "buckets": {
+      "short_left": {
+        "successes": 3260,
+        "episodes": 8280,
+        "percent": 39.371980676328505
+      },
+      "long_left": {
+        "successes": 650,
+        "episodes": 8120,
+        "percent": 8.004926108374384
+      },
+      "short_right": {
+        "successes": 3327,
+        "episodes": 8280,
+        "percent": 40.18115942028985
+      },
+      "long_right": {
+        "successes": 311,
+        "episodes": 8120,
+        "percent": 3.8300492610837438
+      }
+    },
+    "gain_over_better_parent_pp": -0.5792682926829258
+  },
+  "L6+R1": {
+    "pairs": 21,
+    "mixed_percent": 18.6890243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 2697,
+        "episodes": 8280,
+        "percent": 32.572463768115945
+      },
+      "long_left": {
+        "successes": 1123,
+        "episodes": 8120,
+        "percent": 13.830049261083744
+      },
+      "short_right": {
+        "successes": 2203,
+        "episodes": 8280,
+        "percent": 26.606280193236714
+      },
+      "long_right": {
+        "successes": 107,
+        "episodes": 8120,
+        "percent": 1.3177339901477831
+      }
+    },
+    "gain_over_better_parent_pp": -5.69207317073171
+  },
+  "L6+R2": {
+    "pairs": 21,
+    "mixed_percent": 21.789634146341463,
+    "buckets": {
+      "short_left": {
+        "successes": 3838,
+        "episodes": 8280,
+        "percent": 46.35265700483092
+      },
+      "long_left": {
+        "successes": 1675,
+        "episodes": 8120,
+        "percent": 20.62807881773399
+      },
+      "short_right": {
+        "successes": 1566,
+        "episodes": 8280,
+        "percent": 18.91304347826087
+      },
+      "long_right": {
+        "successes": 68,
+        "episodes": 8120,
+        "percent": 0.8374384236453202
+      }
+    },
+    "gain_over_better_parent_pp": -2.4054878048780495
+  },
+  "L6+R3": {
+    "pairs": 21,
+    "mixed_percent": 19.11280487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 2986,
+        "episodes": 8280,
+        "percent": 36.06280193236715
+      },
+      "long_left": {
+        "successes": 1224,
+        "episodes": 8120,
+        "percent": 15.073891625615763
+      },
+      "short_right": {
+        "successes": 1984,
+        "episodes": 8280,
+        "percent": 23.96135265700483
+      },
+      "long_right": {
+        "successes": 75,
+        "episodes": 8120,
+        "percent": 0.9236453201970444
+      }
+    },
+    "gain_over_better_parent_pp": -5.408536585365852
+  },
+  "L6+R4": {
+    "pairs": 21,
+    "mixed_percent": 19.204268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 3419,
+        "episodes": 8280,
+        "percent": 41.292270531400966
+      },
+      "long_left": {
+        "successes": 1325,
+        "episodes": 8120,
+        "percent": 16.317733990147783
+      },
+      "short_right": {
+        "successes": 1507,
+        "episodes": 8280,
+        "percent": 18.20048309178744
+      },
+      "long_right": {
+        "successes": 48,
+        "episodes": 8120,
+        "percent": 0.5911330049261084
+      }
+    },
+    "gain_over_better_parent_pp": -5.265243902439025
+  },
+  "L6+R5": {
+    "pairs": 30,
+    "mixed_percent": 22.003048780487806,
+    "buckets": {
+      "short_left": {
+        "successes": 2993,
+        "episodes": 8280,
+        "percent": 36.14734299516908
+      },
+      "long_left": {
+        "successes": 791,
+        "episodes": 8120,
+        "percent": 9.741379310344827
+      },
+      "short_right": {
+        "successes": 3141,
+        "episodes": 8280,
+        "percent": 37.93478260869565
+      },
+      "long_right": {
+        "successes": 292,
+        "episodes": 8120,
+        "percent": 3.5960591133004924
+      }
+    },
+    "gain_over_better_parent_pp": -1.9756097560975618
+  },
+  "L6+R6": {
+    "pairs": 21,
+    "mixed_percent": 22.3140243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 3949,
+        "episodes": 8280,
+        "percent": 47.693236714975846
+      },
+      "long_left": {
+        "successes": 1687,
+        "episodes": 8120,
+        "percent": 20.775862068965516
+      },
+      "short_right": {
+        "successes": 1612,
+        "episodes": 8280,
+        "percent": 19.468599033816425
+      },
+      "long_right": {
+        "successes": 71,
+        "episodes": 8120,
+        "percent": 0.874384236453202
+      }
+    },
+    "gain_over_better_parent_pp": -1.8170731707317103
+  },
+  "L6+R7": {
+    "pairs": 21,
+    "mixed_percent": 19.70731707317073,
+    "buckets": {
+      "short_left": {
+        "successes": 3447,
+        "episodes": 8280,
+        "percent": 41.630434782608695
+      },
+      "long_left": {
+        "successes": 1468,
+        "episodes": 8120,
+        "percent": 18.07881773399015
+      },
+      "short_right": {
+        "successes": 1481,
+        "episodes": 8280,
+        "percent": 17.886473429951693
+      },
+      "long_right": {
+        "successes": 68,
+        "episodes": 8120,
+        "percent": 0.8374384236453202
+      }
+    },
+    "gain_over_better_parent_pp": -4.445121951219512
+  },
+  "L6+R8": {
+    "pairs": 22,
+    "mixed_percent": 16.91768292682927,
+    "buckets": {
+      "short_left": {
+        "successes": 2961,
+        "episodes": 8280,
+        "percent": 35.76086956521739
+      },
+      "long_left": {
+        "successes": 282,
+        "episodes": 8120,
+        "percent": 3.4729064039408866
+      },
+      "short_right": {
+        "successes": 2228,
+        "episodes": 8280,
+        "percent": 26.908212560386474
+      },
+      "long_right": {
+        "successes": 78,
+        "episodes": 8120,
+        "percent": 0.9605911330049262
+      }
+    },
+    "gain_over_better_parent_pp": -6.381097560975608
+  },
+  "L6+R9": {
+    "pairs": 22,
+    "mixed_percent": 16.91768292682927,
+    "buckets": {
+      "short_left": {
+        "successes": 2961,
+        "episodes": 8280,
+        "percent": 35.76086956521739
+      },
+      "long_left": {
+        "successes": 282,
+        "episodes": 8120,
+        "percent": 3.4729064039408866
+      },
+      "short_right": {
+        "successes": 2228,
+        "episodes": 8280,
+        "percent": 26.908212560386474
+      },
+      "long_right": {
+        "successes": 78,
+        "episodes": 8120,
+        "percent": 0.9605911330049262
+      }
+    },
+    "gain_over_better_parent_pp": -6.381097560975608
+  },
+  "L6+R10": {
+    "pairs": 25,
+    "mixed_percent": 21.448170731707318,
+    "buckets": {
+      "short_left": {
+        "successes": 3236,
+        "episodes": 8280,
+        "percent": 39.08212560386473
+      },
+      "long_left": {
+        "successes": 1005,
+        "episodes": 8120,
+        "percent": 12.376847290640393
+      },
+      "short_right": {
+        "successes": 2555,
+        "episodes": 8280,
+        "percent": 30.857487922705314
+      },
+      "long_right": {
+        "successes": 239,
+        "episodes": 8120,
+        "percent": 2.9433497536945814
+      }
+    },
+    "gain_over_better_parent_pp": -2.143292682926827
+  },
+  "L7+R1": {
+    "pairs": 12,
+    "mixed_percent": 20.152439024390244,
+    "buckets": {
+      "short_left": {
+        "successes": 2220,
+        "episodes": 8280,
+        "percent": 26.81159420289855
+      },
+      "long_left": {
+        "successes": 499,
+        "episodes": 8120,
+        "percent": 6.145320197044335
+      },
+      "short_right": {
+        "successes": 3565,
+        "episodes": 8280,
+        "percent": 43.05555555555556
+      },
+      "long_right": {
+        "successes": 326,
+        "episodes": 8120,
+        "percent": 4.014778325123153
+      }
+    },
+    "gain_over_better_parent_pp": -4.2286585365853675
+  },
+  "L7+R2": {
+    "pairs": 12,
+    "mixed_percent": 22.8140243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 3483,
+        "episodes": 8280,
+        "percent": 42.06521739130435
+      },
+      "long_left": {
+        "successes": 953,
+        "episodes": 8120,
+        "percent": 11.736453201970443
+      },
+      "short_right": {
+        "successes": 2825,
+        "episodes": 8280,
+        "percent": 34.11835748792271
+      },
+      "long_right": {
+        "successes": 222,
+        "episodes": 8120,
+        "percent": 2.7339901477832513
+      }
+    },
+    "gain_over_better_parent_pp": -1.3810975609756113
+  },
+  "L7+R3": {
+    "pairs": 12,
+    "mixed_percent": 20.045731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 2369,
+        "episodes": 8280,
+        "percent": 28.61111111111111
+      },
+      "long_left": {
+        "successes": 536,
+        "episodes": 8120,
+        "percent": 6.600985221674877
+      },
+      "short_right": {
+        "successes": 3393,
+        "episodes": 8280,
+        "percent": 40.97826086956522
+      },
+      "long_right": {
+        "successes": 277,
+        "episodes": 8120,
+        "percent": 3.4113300492610836
+      }
+    },
+    "gain_over_better_parent_pp": -4.475609756097558
+  },
+  "L7+R4": {
+    "pairs": 12,
+    "mixed_percent": 20.98780487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 3213,
+        "episodes": 8280,
+        "percent": 38.80434782608695
+      },
+      "long_left": {
+        "successes": 706,
+        "episodes": 8120,
+        "percent": 8.694581280788178
+      },
+      "short_right": {
+        "successes": 2746,
+        "episodes": 8280,
+        "percent": 33.16425120772947
+      },
+      "long_right": {
+        "successes": 219,
+        "episodes": 8120,
+        "percent": 2.6970443349753697
+      }
+    },
+    "gain_over_better_parent_pp": -3.4817073170731696
+  },
+  "L7+R5": {
+    "pairs": 21,
+    "mixed_percent": 22.454268292682926,
+    "buckets": {
+      "short_left": {
+        "successes": 1875,
+        "episodes": 8280,
+        "percent": 22.644927536231883
+      },
+      "long_left": {
+        "successes": 229,
+        "episodes": 8120,
+        "percent": 2.8201970443349755
+      },
+      "short_right": {
+        "successes": 4695,
+        "episodes": 8280,
+        "percent": 56.70289855072464
+      },
+      "long_right": {
+        "successes": 566,
+        "episodes": 8120,
+        "percent": 6.970443349753695
+      }
+    },
+    "gain_over_better_parent_pp": -1.5243902439024417
+  },
+  "L7+R6": {
+    "pairs": 12,
+    "mixed_percent": 22.48780487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 3473,
+        "episodes": 8280,
+        "percent": 41.94444444444444
+      },
+      "long_left": {
+        "successes": 1046,
+        "episodes": 8120,
+        "percent": 12.881773399014778
+      },
+      "short_right": {
+        "successes": 2647,
+        "episodes": 8280,
+        "percent": 31.968599033816425
+      },
+      "long_right": {
+        "successes": 210,
+        "episodes": 8120,
+        "percent": 2.586206896551724
+      }
+    },
+    "gain_over_better_parent_pp": -1.6432926829268304
+  },
+  "L7+R7": {
+    "pairs": 12,
+    "mixed_percent": 20.548780487804876,
+    "buckets": {
+      "short_left": {
+        "successes": 2982,
+        "episodes": 8280,
+        "percent": 36.01449275362319
+      },
+      "long_left": {
+        "successes": 851,
+        "episodes": 8120,
+        "percent": 10.480295566502463
+      },
+      "short_right": {
+        "successes": 2690,
+        "episodes": 8280,
+        "percent": 32.48792270531401
+      },
+      "long_right": {
+        "successes": 217,
+        "episodes": 8120,
+        "percent": 2.6724137931034484
+      }
+    },
+    "gain_over_better_parent_pp": -3.6036585365853675
+  },
+  "L7+R8": {
+    "pairs": 13,
+    "mixed_percent": 17.765243902439025,
+    "buckets": {
+      "short_left": {
+        "successes": 2711,
+        "episodes": 8280,
+        "percent": 32.74154589371981
+      },
+      "long_left": {
+        "successes": 203,
+        "episodes": 8120,
+        "percent": 2.5
+      },
+      "short_right": {
+        "successes": 2752,
+        "episodes": 8280,
+        "percent": 33.23671497584541
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.533536585365852
+  },
+  "L7+R9": {
+    "pairs": 13,
+    "mixed_percent": 17.765243902439025,
+    "buckets": {
+      "short_left": {
+        "successes": 2711,
+        "episodes": 8280,
+        "percent": 32.74154589371981
+      },
+      "long_left": {
+        "successes": 203,
+        "episodes": 8120,
+        "percent": 2.5
+      },
+      "short_right": {
+        "successes": 2752,
+        "episodes": 8280,
+        "percent": 33.23671497584541
+      },
+      "long_right": {
+        "successes": 161,
+        "episodes": 8120,
+        "percent": 1.9827586206896552
+      }
+    },
+    "gain_over_better_parent_pp": -5.533536585365852
+  },
+  "L7+R10": {
+    "pairs": 16,
+    "mixed_percent": 22.399390243902438,
+    "buckets": {
+      "short_left": {
+        "successes": 2308,
+        "episodes": 8280,
+        "percent": 27.8743961352657
+      },
+      "long_left": {
+        "successes": 379,
+        "episodes": 8120,
+        "percent": 4.667487684729064
+      },
+      "short_right": {
+        "successes": 4129,
+        "episodes": 8280,
+        "percent": 49.867149758454104
+      },
+      "long_right": {
+        "successes": 531,
+        "episodes": 8120,
+        "percent": 6.539408866995074
+      }
+    },
+    "gain_over_better_parent_pp": -1.1920731707317067
+  },
+  "L8+R1": {
+    "pairs": 9,
+    "mixed_percent": 19.228658536585368,
+    "buckets": {
+      "short_left": {
+        "successes": 1614,
+        "episodes": 8280,
+        "percent": 19.492753623188406
+      },
+      "long_left": {
+        "successes": 469,
+        "episodes": 8120,
+        "percent": 5.775862068965517
+      },
+      "short_right": {
+        "successes": 3922,
+        "episodes": 8280,
+        "percent": 47.367149758454104
+      },
+      "long_right": {
+        "successes": 302,
+        "episodes": 8120,
+        "percent": 3.7192118226600983
+      }
+    },
+    "gain_over_better_parent_pp": -5.152439024390244
+  },
+  "L8+R2": {
+    "pairs": 9,
+    "mixed_percent": 20.692073170731707,
+    "buckets": {
+      "short_left": {
+        "successes": 2596,
+        "episodes": 8280,
+        "percent": 31.352657004830917
+      },
+      "long_left": {
+        "successes": 989,
+        "episodes": 8120,
+        "percent": 12.179802955665025
+      },
+      "short_right": {
+        "successes": 2956,
+        "episodes": 8280,
+        "percent": 35.70048309178744
+      },
+      "long_right": {
+        "successes": 246,
+        "episodes": 8120,
+        "percent": 3.0295566502463056
+      }
+    },
+    "gain_over_better_parent_pp": -3.5030487804878057
+  },
+  "L8+R3": {
+    "pairs": 9,
+    "mixed_percent": 18.95731707317073,
+    "buckets": {
+      "short_left": {
+        "successes": 1717,
+        "episodes": 8280,
+        "percent": 20.73671497584541
+      },
+      "long_left": {
+        "successes": 612,
+        "episodes": 8120,
+        "percent": 7.536945812807882
+      },
+      "short_right": {
+        "successes": 3662,
+        "episodes": 8280,
+        "percent": 44.227053140096615
+      },
+      "long_right": {
+        "successes": 227,
+        "episodes": 8120,
+        "percent": 2.7955665024630543
+      }
+    },
+    "gain_over_better_parent_pp": -5.564024390243901
+  },
+  "L8+R4": {
+    "pairs": 9,
+    "mixed_percent": 19.021341463414632,
+    "buckets": {
+      "short_left": {
+        "successes": 2477,
+        "episodes": 8280,
+        "percent": 29.915458937198068
+      },
+      "long_left": {
+        "successes": 729,
+        "episodes": 8120,
+        "percent": 8.97783251231527
+      },
+      "short_right": {
+        "successes": 2849,
+        "episodes": 8280,
+        "percent": 34.408212560386474
+      },
+      "long_right": {
+        "successes": 184,
+        "episodes": 8120,
+        "percent": 2.2660098522167487
+      }
+    },
+    "gain_over_better_parent_pp": -5.448170731707318
+  },
+  "L8+R5": {
+    "pairs": 18,
+    "mixed_percent": 21.83231707317073,
+    "buckets": {
+      "short_left": {
+        "successes": 1373,
+        "episodes": 8280,
+        "percent": 16.582125603864736
+      },
+      "long_left": {
+        "successes": 248,
+        "episodes": 8120,
+        "percent": 3.0541871921182264
+      },
+      "short_right": {
+        "successes": 4969,
+        "episodes": 8280,
+        "percent": 60.01207729468599
+      },
+      "long_right": {
+        "successes": 571,
+        "episodes": 8120,
+        "percent": 7.032019704433497
+      }
+    },
+    "gain_over_better_parent_pp": -2.146341463414636
+  },
+  "L8+R6": {
+    "pairs": 9,
+    "mixed_percent": 20.679878048780488,
+    "buckets": {
+      "short_left": {
+        "successes": 2562,
+        "episodes": 8280,
+        "percent": 30.942028985507246
+      },
+      "long_left": {
+        "successes": 1128,
+        "episodes": 8120,
+        "percent": 13.891625615763546
+      },
+      "short_right": {
+        "successes": 2887,
+        "episodes": 8280,
+        "percent": 34.867149758454104
+      },
+      "long_right": {
+        "successes": 206,
+        "episodes": 8120,
+        "percent": 2.5369458128078817
+      }
+    },
+    "gain_over_better_parent_pp": -3.4512195121951237
+  },
+  "L8+R7": {
+    "pairs": 9,
+    "mixed_percent": 18.75,
+    "buckets": {
+      "short_left": {
+        "successes": 2167,
+        "episodes": 8280,
+        "percent": 26.17149758454106
+      },
+      "long_left": {
+        "successes": 824,
+        "episodes": 8120,
+        "percent": 10.147783251231527
+      },
+      "short_right": {
+        "successes": 2936,
+        "episodes": 8280,
+        "percent": 35.45893719806763
+      },
+      "long_right": {
+        "successes": 223,
+        "episodes": 8120,
+        "percent": 2.7463054187192117
+      }
+    },
+    "gain_over_better_parent_pp": -5.402439024390244
+  },
+  "L8+R8": {
+    "pairs": 10,
+    "mixed_percent": 17.3109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 2852,
+        "episodes": 8280,
+        "percent": 34.44444444444444
+      },
+      "long_left": {
+        "successes": 234,
+        "episodes": 8120,
+        "percent": 2.8817733990147785
+      },
+      "short_right": {
+        "successes": 2494,
+        "episodes": 8280,
+        "percent": 30.120772946859905
+      },
+      "long_right": {
+        "successes": 98,
+        "episodes": 8120,
+        "percent": 1.206896551724138
+      }
+    },
+    "gain_over_better_parent_pp": -5.987804878048777
+  },
+  "L8+R9": {
+    "pairs": 10,
+    "mixed_percent": 17.3109756097561,
+    "buckets": {
+      "short_left": {
+        "successes": 2852,
+        "episodes": 8280,
+        "percent": 34.44444444444444
+      },
+      "long_left": {
+        "successes": 234,
+        "episodes": 8120,
+        "percent": 2.8817733990147785
+      },
+      "short_right": {
+        "successes": 2494,
+        "episodes": 8280,
+        "percent": 30.120772946859905
+      },
+      "long_right": {
+        "successes": 98,
+        "episodes": 8120,
+        "percent": 1.206896551724138
+      }
+    },
+    "gain_over_better_parent_pp": -5.987804878048777
+  },
+  "L8+R10": {
+    "pairs": 13,
+    "mixed_percent": 20.902439024390244,
+    "buckets": {
+      "short_left": {
+        "successes": 1699,
+        "episodes": 8280,
+        "percent": 20.519323671497585
+      },
+      "long_left": {
+        "successes": 351,
+        "episodes": 8120,
+        "percent": 4.322660098522167
+      },
+      "short_right": {
+        "successes": 4221,
+        "episodes": 8280,
+        "percent": 50.97826086956522
+      },
+      "long_right": {
+        "successes": 585,
+        "episodes": 8120,
+        "percent": 7.204433497536946
+      }
+    },
+    "gain_over_better_parent_pp": -2.689024390243901
+  },
+  "L9+R1": {
+    "pairs": 11,
+    "mixed_percent": 20.48170731707317,
+    "buckets": {
+      "short_left": {
+        "successes": 2421,
+        "episodes": 8280,
+        "percent": 29.23913043478261
+      },
+      "long_left": {
+        "successes": 486,
+        "episodes": 8120,
+        "percent": 5.985221674876847
+      },
+      "short_right": {
+        "successes": 3525,
+        "episodes": 8280,
+        "percent": 42.572463768115945
+      },
+      "long_right": {
+        "successes": 286,
+        "episodes": 8120,
+        "percent": 3.522167487684729
+      }
+    },
+    "gain_over_better_parent_pp": -3.8993902439024417
+  },
+  "L9+R2": {
+    "pairs": 11,
+    "mixed_percent": 22.411585365853657,
+    "buckets": {
+      "short_left": {
+        "successes": 3329,
+        "episodes": 8280,
+        "percent": 40.20531400966183
+      },
+      "long_left": {
+        "successes": 1058,
+        "episodes": 8120,
+        "percent": 13.029556650246306
+      },
+      "short_right": {
+        "successes": 2713,
+        "episodes": 8280,
+        "percent": 32.765700483091784
+      },
+      "long_right": {
+        "successes": 251,
+        "episodes": 8120,
+        "percent": 3.0911330049261085
+      }
+    },
+    "gain_over_better_parent_pp": -1.7835365853658551
+  },
+  "L9+R3": {
+    "pairs": 11,
+    "mixed_percent": 20.246951219512194,
+    "buckets": {
+      "short_left": {
+        "successes": 2511,
+        "episodes": 8280,
+        "percent": 30.32608695652174
+      },
+      "long_left": {
+        "successes": 565,
+        "episodes": 8120,
+        "percent": 6.958128078817734
+      },
+      "short_right": {
+        "successes": 3344,
+        "episodes": 8280,
+        "percent": 40.38647342995169
+      },
+      "long_right": {
+        "successes": 221,
+        "episodes": 8120,
+        "percent": 2.7216748768472905
+      }
+    },
+    "gain_over_better_parent_pp": -4.274390243902438
+  },
+  "L9+R4": {
+    "pairs": 11,
+    "mixed_percent": 20.698170731707318,
+    "buckets": {
+      "short_left": {
+        "successes": 3367,
+        "episodes": 8280,
+        "percent": 40.66425120772947
+      },
+      "long_left": {
+        "successes": 721,
+        "episodes": 8120,
+        "percent": 8.879310344827585
+      },
+      "short_right": {
+        "successes": 2531,
+        "episodes": 8280,
+        "percent": 30.567632850241544
+      },
+      "long_right": {
+        "successes": 170,
+        "episodes": 8120,
+        "percent": 2.0935960591133007
+      }
+    },
+    "gain_over_better_parent_pp": -3.7713414634146325
+  },
+  "L9+R5": {
+    "pairs": 20,
+    "mixed_percent": 22.908536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 1991,
+        "episodes": 8280,
+        "percent": 24.045893719806763
+      },
+      "long_left": {
+        "successes": 284,
+        "episodes": 8120,
+        "percent": 3.497536945812808
+      },
+      "short_right": {
+        "successes": 4702,
+        "episodes": 8280,
+        "percent": 56.78743961352657
+      },
+      "long_right": {
+        "successes": 537,
+        "episodes": 8120,
+        "percent": 6.613300492610837
+      }
+    },
+    "gain_over_better_parent_pp": -1.0701219512195124
+  },
+  "L9+R6": {
+    "pairs": 11,
+    "mixed_percent": 22.826219512195124,
+    "buckets": {
+      "short_left": {
+        "successes": 3363,
+        "episodes": 8280,
+        "percent": 40.61594202898551
+      },
+      "long_left": {
+        "successes": 1170,
+        "episodes": 8120,
+        "percent": 14.408866995073891
+      },
+      "short_right": {
+        "successes": 2734,
+        "episodes": 8280,
+        "percent": 33.01932367149758
+      },
+      "long_right": {
+        "successes": 220,
+        "episodes": 8120,
+        "percent": 2.70935960591133
+      }
+    },
+    "gain_over_better_parent_pp": -1.3048780487804876
+  },
+  "L9+R7": {
+    "pairs": 11,
+    "mixed_percent": 21.0640243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 3152,
+        "episodes": 8280,
+        "percent": 38.067632850241544
+      },
+      "long_left": {
+        "successes": 890,
+        "episodes": 8120,
+        "percent": 10.960591133004925
+      },
+      "short_right": {
+        "successes": 2654,
+        "episodes": 8280,
+        "percent": 32.05314009661836
+      },
+      "long_right": {
+        "successes": 213,
+        "episodes": 8120,
+        "percent": 2.623152709359606
+      }
+    },
+    "gain_over_better_parent_pp": -3.0884146341463428
+  },
+  "L9+R8": {
+    "pairs": 12,
+    "mixed_percent": 18.420731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 2978,
+        "episodes": 8280,
+        "percent": 35.966183574879224
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2656,
+        "episodes": 8280,
+        "percent": 32.07729468599034
+      },
+      "long_right": {
+        "successes": 123,
+        "episodes": 8120,
+        "percent": 1.5147783251231528
+      }
+    },
+    "gain_over_better_parent_pp": -4.878048780487802
+  },
+  "L9+R9": {
+    "pairs": 12,
+    "mixed_percent": 18.420731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 2978,
+        "episodes": 8280,
+        "percent": 35.966183574879224
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2656,
+        "episodes": 8280,
+        "percent": 32.07729468599034
+      },
+      "long_right": {
+        "successes": 123,
+        "episodes": 8120,
+        "percent": 1.5147783251231528
+      }
+    },
+    "gain_over_better_parent_pp": -4.878048780487802
+  },
+  "L9+R10": {
+    "pairs": 15,
+    "mixed_percent": 22.61280487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 2394,
+        "episodes": 8280,
+        "percent": 28.91304347826087
+      },
+      "long_left": {
+        "successes": 379,
+        "episodes": 8120,
+        "percent": 4.667487684729064
+      },
+      "short_right": {
+        "successes": 4087,
+        "episodes": 8280,
+        "percent": 49.35990338164251
+      },
+      "long_right": {
+        "successes": 557,
+        "episodes": 8120,
+        "percent": 6.859605911330049
+      }
+    },
+    "gain_over_better_parent_pp": -0.978658536585364
+  },
+  "L10+R1": {
+    "pairs": 11,
+    "mixed_percent": 20.48170731707317,
+    "buckets": {
+      "short_left": {
+        "successes": 2421,
+        "episodes": 8280,
+        "percent": 29.23913043478261
+      },
+      "long_left": {
+        "successes": 486,
+        "episodes": 8120,
+        "percent": 5.985221674876847
+      },
+      "short_right": {
+        "successes": 3525,
+        "episodes": 8280,
+        "percent": 42.572463768115945
+      },
+      "long_right": {
+        "successes": 286,
+        "episodes": 8120,
+        "percent": 3.522167487684729
+      }
+    },
+    "gain_over_better_parent_pp": -3.8993902439024417
+  },
+  "L10+R2": {
+    "pairs": 11,
+    "mixed_percent": 22.411585365853657,
+    "buckets": {
+      "short_left": {
+        "successes": 3329,
+        "episodes": 8280,
+        "percent": 40.20531400966183
+      },
+      "long_left": {
+        "successes": 1058,
+        "episodes": 8120,
+        "percent": 13.029556650246306
+      },
+      "short_right": {
+        "successes": 2713,
+        "episodes": 8280,
+        "percent": 32.765700483091784
+      },
+      "long_right": {
+        "successes": 251,
+        "episodes": 8120,
+        "percent": 3.0911330049261085
+      }
+    },
+    "gain_over_better_parent_pp": -1.7835365853658551
+  },
+  "L10+R3": {
+    "pairs": 11,
+    "mixed_percent": 20.246951219512194,
+    "buckets": {
+      "short_left": {
+        "successes": 2511,
+        "episodes": 8280,
+        "percent": 30.32608695652174
+      },
+      "long_left": {
+        "successes": 565,
+        "episodes": 8120,
+        "percent": 6.958128078817734
+      },
+      "short_right": {
+        "successes": 3344,
+        "episodes": 8280,
+        "percent": 40.38647342995169
+      },
+      "long_right": {
+        "successes": 221,
+        "episodes": 8120,
+        "percent": 2.7216748768472905
+      }
+    },
+    "gain_over_better_parent_pp": -4.274390243902438
+  },
+  "L10+R4": {
+    "pairs": 11,
+    "mixed_percent": 20.698170731707318,
+    "buckets": {
+      "short_left": {
+        "successes": 3367,
+        "episodes": 8280,
+        "percent": 40.66425120772947
+      },
+      "long_left": {
+        "successes": 721,
+        "episodes": 8120,
+        "percent": 8.879310344827585
+      },
+      "short_right": {
+        "successes": 2531,
+        "episodes": 8280,
+        "percent": 30.567632850241544
+      },
+      "long_right": {
+        "successes": 170,
+        "episodes": 8120,
+        "percent": 2.0935960591133007
+      }
+    },
+    "gain_over_better_parent_pp": -3.7713414634146325
+  },
+  "L10+R5": {
+    "pairs": 20,
+    "mixed_percent": 22.908536585365855,
+    "buckets": {
+      "short_left": {
+        "successes": 1991,
+        "episodes": 8280,
+        "percent": 24.045893719806763
+      },
+      "long_left": {
+        "successes": 284,
+        "episodes": 8120,
+        "percent": 3.497536945812808
+      },
+      "short_right": {
+        "successes": 4702,
+        "episodes": 8280,
+        "percent": 56.78743961352657
+      },
+      "long_right": {
+        "successes": 537,
+        "episodes": 8120,
+        "percent": 6.613300492610837
+      }
+    },
+    "gain_over_better_parent_pp": -1.0701219512195124
+  },
+  "L10+R6": {
+    "pairs": 11,
+    "mixed_percent": 22.826219512195124,
+    "buckets": {
+      "short_left": {
+        "successes": 3363,
+        "episodes": 8280,
+        "percent": 40.61594202898551
+      },
+      "long_left": {
+        "successes": 1170,
+        "episodes": 8120,
+        "percent": 14.408866995073891
+      },
+      "short_right": {
+        "successes": 2734,
+        "episodes": 8280,
+        "percent": 33.01932367149758
+      },
+      "long_right": {
+        "successes": 220,
+        "episodes": 8120,
+        "percent": 2.70935960591133
+      }
+    },
+    "gain_over_better_parent_pp": -1.3048780487804876
+  },
+  "L10+R7": {
+    "pairs": 11,
+    "mixed_percent": 21.0640243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 3152,
+        "episodes": 8280,
+        "percent": 38.067632850241544
+      },
+      "long_left": {
+        "successes": 890,
+        "episodes": 8120,
+        "percent": 10.960591133004925
+      },
+      "short_right": {
+        "successes": 2654,
+        "episodes": 8280,
+        "percent": 32.05314009661836
+      },
+      "long_right": {
+        "successes": 213,
+        "episodes": 8120,
+        "percent": 2.623152709359606
+      }
+    },
+    "gain_over_better_parent_pp": -3.0884146341463428
+  },
+  "L10+R8": {
+    "pairs": 12,
+    "mixed_percent": 18.420731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 2978,
+        "episodes": 8280,
+        "percent": 35.966183574879224
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2656,
+        "episodes": 8280,
+        "percent": 32.07729468599034
+      },
+      "long_right": {
+        "successes": 123,
+        "episodes": 8120,
+        "percent": 1.5147783251231528
+      }
+    },
+    "gain_over_better_parent_pp": -4.878048780487802
+  },
+  "L10+R9": {
+    "pairs": 12,
+    "mixed_percent": 18.420731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 2978,
+        "episodes": 8280,
+        "percent": 35.966183574879224
+      },
+      "long_left": {
+        "successes": 285,
+        "episodes": 8120,
+        "percent": 3.5098522167487687
+      },
+      "short_right": {
+        "successes": 2656,
+        "episodes": 8280,
+        "percent": 32.07729468599034
+      },
+      "long_right": {
+        "successes": 123,
+        "episodes": 8120,
+        "percent": 1.5147783251231528
+      }
+    },
+    "gain_over_better_parent_pp": -4.878048780487802
+  },
+  "L10+R10": {
+    "pairs": 15,
+    "mixed_percent": 22.61280487804878,
+    "buckets": {
+      "short_left": {
+        "successes": 2394,
+        "episodes": 8280,
+        "percent": 28.91304347826087
+      },
+      "long_left": {
+        "successes": 379,
+        "episodes": 8120,
+        "percent": 4.667487684729064
+      },
+      "short_right": {
+        "successes": 4087,
+        "episodes": 8280,
+        "percent": 49.35990338164251
+      },
+      "long_right": {
+        "successes": 557,
+        "episodes": 8120,
+        "percent": 6.859605911330049
+      }
+    },
+    "gain_over_better_parent_pp": -0.978658536585364
+  }
+}

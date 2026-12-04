@@ -1,0 +1,10 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.4",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "concurrent_existing_experiment": true,
+  "isolated_runtime_benchmark": false,
+  "observed_wall_seconds": 204.2599368095398,
+  "training_episodes": 11059200
+}

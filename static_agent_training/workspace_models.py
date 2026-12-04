@@ -41,7 +41,7 @@ class WorkspaceModels:
         self.lifetime_lock = threading.RLock()
 
     def snapshots(self, relative, model):
-        if model in ('agent-z','agent-q'):
+        if model in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control'):
             from .workspace_agent_z import snapshots
             return snapshots(self.sessions.path(relative), self.root,model)
         if model not in ('baseline', 'senses'):
@@ -109,7 +109,7 @@ class WorkspaceModels:
     def load(self, identifier):
         if not isinstance(identifier, str):
             raise ValueError('Choose a saved model snapshot')
-        if identifier.startswith(('z-snapshot:','q-snapshot:')):
+        if identifier.startswith(('z-snapshot:','plus-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
             from .workspace_agent_z import load
             return load(identifier, self.root)
         if identifier.startswith('candidate:'):
@@ -153,13 +153,15 @@ class WorkspaceModels:
         identifier = data.get('snapshot')
         key = self.lifetime_key(data)
         with self.lifetime_lock:
-            if isinstance(identifier, str) and identifier.startswith(('z-snapshot:','q-snapshot:')):
+            if isinstance(identifier, str) and identifier.startswith(('z-snapshot:','plus-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
                 from .workspace_agent_z import build, graph
                 session = self.lifetimes.get(key)
+                _, snapshot, _ = self.load(identifier)
+                policy = snapshot.get('playback_world', {}).get('action_policy')
                 if session and session['snapshot'] == identifier:
-                    return dict(graph(session['model']), source='Current playground lifetime',
+                    return dict(graph(session['model'], action_policy=policy), source='Current playground lifetime',
                                 attempts=session['attempts'])
-                return dict(graph(build(self.load(identifier)[1])), source='Saved snapshot', attempts=0)
+                return dict(graph(build(snapshot), action_policy=policy), source='Saved snapshot', attempts=0)
             session = self.lifetimes.get(key)
             if session is not None and session['snapshot'] == identifier:
                 model = session['model']
@@ -350,11 +352,28 @@ class WorkspaceModels:
 
         policy = data.get('policy', 'animal')
         start, goal, seed = (data[k] for k in ('start', 'goal', 'seed'))
-        if data.get('world', 'original') != 'original' or not all(-20 <= x <= 20 for x in (start, goal)):
-            raise ValueError(f'{family} uses the −20 to 20 number line')
+        saved_world = snapshot.get('playback_world', {})
+        environment = saved_world.get('environment', 'original')
+        action_policy = saved_world.get('action_policy', 'batch')
+        puzzle = environment in ('lights-out', 'lights-out-2x2')
+        if data.get('world', 'original') != environment:
+            raise ValueError('Choose the environment recorded for this snapshot')
+        if puzzle:
+            from .lights_out import solutions, StimulusLightsOut, random_success
+            if start == 0 or start not in solutions(environment) or goal != 0:
+                raise ValueError('Choose a nonzero solvable board and goal 0')
+            random_moves = StimulusLightsOut(environment=environment).moves
+            lower, upper = 0, (511 if environment == 'lights-out' else 15)
+            baseline = random_success(start, environment=environment)
+        else:
+            if not all(-20 <= x <= 20 for x in (start, goal)):
+                raise ValueError(f'{family} uses the −20 to 20 number line')
+            random_moves = MOVES
+            lower, upper = -20, 20
+            baseline = bounded_random(start, goal, lower=lower, upper=upper)
         if policy not in ('animal', 'random'):
             raise ValueError('Unknown policy')
-        mode = data.get('learning_mode','both') if family=='agent-q' else 'both'
+        mode = data.get('learning_mode','both')
         if mode not in ('both','off','empirical','structural'):
             raise ValueError('Unknown learning mode')
         learn = data.get('learning', False) and policy == 'animal' and mode!='off'
@@ -377,22 +396,25 @@ class WorkspaceModels:
                 for step in range(12):
                     if position == goal:
                         break
-                    position = max(-20, min(20, position + rng.choice(MOVES)))
+                    move = rng.choice(random_moves)
+                    position = position ^ move if puzzle else max(lower, min(upper, position + move))
                     frames.append(dict(position=position, actions=step + 1, label='Random move', done=False))
                 frames[-1].update(done=True, success=position == goal,
                                   reason='target' if position == goal else 'action_limit')
             else:
                 frames, empirical, structural = attempt(
-                    session['model'] if session else build(snapshot), start, goal, seed, learn, mode)
+                    session['model'] if session else build(snapshot), start, goal, seed, learn, mode,
+                    environment=environment, action_policy=action_policy)
             if session is not None:
                 session['attempts'] += 1
                 session['empirical_updates'] += empirical
                 session['conflicts'] += structural
             return dict(start=start, goal=goal, seed=seed, policy=policy, model=family, frames=frames,
-                        lower=-20, upper=20, environment='original', boundary_mode='clamp',
-                        action_policy='external signal interpretation',
-                        sensory_interface='universal-byte', sensory_partitions=snapshot['regions'],
-                        random_expected_success=bounded_random(start, goal, lower=-20, upper=20),
+                        lower=lower, upper=upper, environment=environment, boundary_mode='clamp',
+                        action_policy=action_policy if family in ('agent-z-plus', 'agent-neo') else 'external signal interpretation',
+                        sensory_interface='opaque-symbol' if family == 'agent-neo' else 'universal-byte',
+                        sensory_partitions=snapshot['regions'],
+                        random_expected_success=baseline,
                         learning=dict(enabled=learn, attempts=session['attempts'] if session else 0,
                                       empirical_updates=empirical, structural_corrections=structural,
                                       total_empirical_updates=session['empirical_updates'] if session else 0,
@@ -405,7 +427,7 @@ class WorkspaceModels:
         if type(data.get('learning', False)) is not bool:
             raise ValueError('Learning must be a boolean')
         kind, snapshot, _ = self.load(data.get('snapshot'))
-        if kind in ('agent-z','agent-q'):
+        if kind in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control'):
             return self.z_attempt(data, snapshot,kind)
         saved_environment = snapshot.get('playback_world',snapshot).get('environment','original')
         world_name = data.get('world', saved_environment)

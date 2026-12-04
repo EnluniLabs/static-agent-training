@@ -23,8 +23,13 @@ Inspect and organize (no experiments launched):
   help                      Show this command map
 
 Run tools (only when explicitly invoked):
+  agent-d-control [options]  Evolve stochastic D specialists or bridges
   agent-d [options]         Run Agent D evolution
+  agent-z-plus-merge A B --output FILE  Merge two Z+ candidate sets
+  agent-neo [options]       Run or assess Agent NEO
+  agent-z-plus [options]    Run or assess Agent Z+
   agent-q [options]         Run or assess Agent Q
+  agent-bridge [options]    Build, train or assess a relational bridge
   agent-z [options]         Run or assess Agent Z
   train [--model senses]     Evolutionary training for either model
   resume [RUN] [options]     Resume evolutionary training
@@ -92,7 +97,10 @@ def main(root, argv=None):
         return
     command, args = args[0], args[1:]
     try:
-        if command in ('agent-d', 'agent-z', 'agent-q'):
+        if command == 'agent-z-plus-merge':
+            execute('static_agent_training.experimental.agent_z_plus_merge', args)
+            return
+        if command in ('agent-d-control', 'agent-d', 'agent-z', 'agent-z-plus', 'agent-q', 'agent-neo', 'agent-bridge'):
             execute('static_agent_training.experimental.' + command.replace('-', '_') + '_experiment', args)
             return
         if command == 'runs':

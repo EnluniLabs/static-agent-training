@@ -1,0 +1,65 @@
+............................Generation 1/2 | mean 10.0% | best 60.0% | held-out 0.0% | frozen 20.0% | species 2
+Generation 2/2 | mean 15.0% | best 40.0% | held-out 0.0% | frozen 0.0% | species 3
+.....................................................................seed 19 | Arm A · agreement | fresh held-out 100.00%
+seed 19 | Arm B · vote | fresh held-out 100.00%
+seed 19 | Arm A · agreement | fresh held-out 100.00%
+seed 19 | Arm B · vote | fresh held-out 100.00%
+.agreement: 2 frozen candidates; mean success 0.00%
+vote: 2 frozen candidates; mean success 0.00%
+..seed 19 | old categorical | fresh held-out 0.00%
+seed 19 | fixed senses | fresh held-out 0.00%
+.......................................................................seed 19 | learning off | fresh held-out 0.00%
+seed 19 | learning on | fresh held-out 0.00%
+seed 19 | learning off | fresh held-out 0.00%
+seed 19 | learning on | fresh held-out 0.00%
+.seed 11 | control | fresh held-out 20.00%
+seed 11 | speciation | fresh held-out 20.00%
+seed 12 | control | fresh held-out 0.00%
+seed 12 | speciation | fresh held-out 0.00%
+seed 11 | control | fresh held-out 20.00%
+seed 11 | speciation | fresh held-out 20.00%
+seed 12 | control | fresh held-out 0.00%
+seed 12 | speciation | fresh held-out 0.00%
+....................................0 · 2026-12-04 04:48:45 UTC: 2 animals; frozen assessment 20.00%
+1 · 2026-12-04 04:48:45 UTC: 2 animals; frozen assessment 20.00%
+...............categorical original: 2 frozen candidates; mean success 0.00%
+senses original: 2 frozen candidates; mean success 21.43%
+categorical original: 2 frozen candidates; mean success 0.00%
+senses original: 2 frozen candidates; mean success 21.43%
+.senses original: 2 frozen candidates; mean success 16.67%
+..senses original: 2 frozen candidates; mean success 10.00%
+................seed 19 | inheritance off | fresh held-out 0.00%
+seed 19 | inheritance on | fresh held-out 0.00%
+seed 19 | inheritance off | fresh held-out 0.00%
+seed 19 | inheritance on | fresh held-out 0.00%
+..................full · 2026-12-04 04:48:51 UTC: 2 frozen candidates; mean success 40.00%
+full · 2026-12-04 04:48:51 UTC: 2 frozen candidates; mean success 0.00%
+....full · 2026-12-04 04:48:52 UTC: 2 frozen candidates; mean success 0.00%
+full · 2026-12-04 04:48:53 UTC: 2 frozen candidates; mean success 0.00%
+....full · 2026-12-04 04:48:53 UTC: 2 frozen candidates; mean success 50.00%
+full · 2026-12-04 04:48:54 UTC: 2 frozen candidates; mean success 0.00%
+..........seed 48 | animal 1/2 | evaluating both models
+seed 48 | animal 1 | old 0.00% | senses 12.50%
+seed 48 | animal 2/2 | evaluating both models
+seed 48 | animal 2 | old 12.50% | senses 0.00%
+.................................................................seed 19 | old categorical | fresh held-out 0.00%
+seed 19 | fixed senses | fresh held-out 0.00%
+seed 19 | old categorical | fresh held-out 0.00%
+seed 19 | fixed senses | fresh held-out 0.00%
+................................seed 48 | Arm A · Fresh population | fresh held-out 20.00%
+seed 48 | Arm B · Candidates 11 | fresh held-out 40.00%
+seed 48 | Arm A · Fresh population | fresh held-out 20.00%
+seed 48 | Arm B · Candidates 11 | fresh held-out 40.00%
+.seed 48 | Arm A · Candidates 11 | fresh held-out 40.00%
+seed 48 | Arm B · Fresh population | fresh held-out 10.00%
+..seed 48 | Arm A · Fresh population | fresh held-out 10.00%
+seed 48 | Arm B · Fresh population | fresh held-out 0.00%
+.seed 48 | Arm A · Candidates 11 | fresh held-out 40.00%
+seed 48 | Arm B · Candidates 12 | fresh held-out 20.00%
+..........................................................seed 48 | animal 1/1 | evaluating both models
+seed 48 | animal 1 | old 0.00% | senses 0.00%
+...................
+----------------------------------------------------------------------
+Ran 456 tests in 75.402s
+
+OK

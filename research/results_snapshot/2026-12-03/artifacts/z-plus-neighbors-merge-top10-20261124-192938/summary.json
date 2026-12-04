@@ -1,0 +1,39 @@
+{
+  "directory": "runs/z-plus-neighbors-merge-top10-20261124-192938",
+  "generations": {
+    "left": 64,
+    "right": 73
+  },
+  "balanced": "L5+R7",
+  "result": {
+    "pairs": 22,
+    "mixed_percent": 19.445121951219512,
+    "buckets": {
+      "short_left": {
+        "successes": 2369,
+        "episodes": 8280,
+        "percent": 28.61111111111111
+      },
+      "long_left": {
+        "successes": 748,
+        "episodes": 8120,
+        "percent": 9.211822660098521
+      },
+      "short_right": {
+        "successes": 2858,
+        "episodes": 8280,
+        "percent": 34.51690821256039
+      },
+      "long_right": {
+        "successes": 403,
+        "episodes": 8120,
+        "percent": 4.963054187192118
+      }
+    },
+    "gain_over_better_parent_pp": -3.100609756097562
+  },
+  "left_right": [
+    19.00609756097561,
+    19.884146341463413
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "pid": 16738,
+  "directory": "/home/enluni/projects/static-agent-training/runs/interfaces/old-vs-senses-20261102-185017",
+  "log": "/home/enluni/projects/static-agent-training/runs/interfaces/old-vs-senses-20261102-185017.log",
+  "command": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.model_comparison",
+    "--population",
+    "16",
+    "--seeds",
+    "48",
+    "49",
+    "50",
+    "--episodes",
+    "100",
+    "--assessment-episodes",
+    "2000",
+    "--receptors",
+    "256",
+    "--output",
+    "/home/enluni/projects/static-agent-training/runs/interfaces/old-vs-senses-20261102-185017"
+  ]
+}

@@ -1,0 +1,20 @@
+Agent Z: number line -20 to 20, baseline, 32 agents, 50 generations, 500 learning episodes per agent per generation
+Generation 1/50 | mean 4.5% | best 9.0% | held-out 6.0%
+Generation 2/50 | mean 6.2% | best 7.8% | held-out 7.0%
+Generation 3/50 | mean 7.2% | best 9.6% | held-out 5.2%
+Generation 4/50 | mean 6.4% | best 8.6% | held-out 5.8%
+Generation 5/50 | mean 6.8% | best 9.2% | held-out 5.0%
+Generation 6/50 | mean 6.0% | best 8.0% | held-out 7.6%
+Generation 7/50 | mean 5.3% | best 7.4% | held-out 7.8%
+Generation 8/50 | mean 6.1% | best 8.6% | held-out 6.8%
+Generation 9/50 | mean 5.7% | best 7.6% | held-out 6.8%
+Generation 10/50 | mean 5.4% | best 7.0% | held-out 7.4%
+Generation 11/50 | mean 6.2% | best 8.4% | held-out 4.6%
+Generation 12/50 | mean 6.0% | best 8.2% | held-out 5.4%
+Generation 13/50 | mean 7.5% | best 10.4% | held-out 6.6%
+Generation 14/50 | mean 6.8% | best 8.6% | held-out 5.6%
+Generation 15/50 | mean 6.7% | best 10.2% | held-out 5.4%
+Generation 16/50 | mean 6.3% | best 9.2% | held-out 6.0%
+Generation 17/50 | mean 6.5% | best 8.8% | held-out 8.0%
+Generation 18/50 | mean 6.5% | best 8.8% | held-out 7.2%
+Generation 19/50 | mean 6.9% | best 8.6% | held-out 6.0%

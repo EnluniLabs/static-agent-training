@@ -57,7 +57,7 @@ class Workspace:
                                      state=job['state'], updated=job['created'], progress=None, summary=None, session=job))
                     known.add(job['directory'])
             for row in rows:
-                if row['kind'] in ('agent-z-training','agent-q-training'):
+                if row['kind'] in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
                     row['model_family'] = row['kind'].removesuffix('-training')
                 if row['kind'] == 'sensory-training':
                     saved = read_json(Path(row['path']) / 'config.json').get('config', {})
@@ -90,14 +90,14 @@ class Workspace:
                     continue
         report = read_json(directory / 'report.json')
         schema = report.get('schema_version', '')
-        from .workspace_agent_z import legacy_result
-        legacy = legacy_result(directory) if not report else {}
-        if schema in ('crt-agent-z-run-v1','crt-agent-q-run-v1') or legacy:
-            result['kind'] = 'agent-q-training' if schema == 'crt-agent-q-run-v1' else 'agent-z-training'
+        from .workspace_agent_z import legacy_log, legacy_result
+        legacy = (legacy_result(directory) or legacy_log(directory)) if not report else {}
+        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-q-run-v1','crt-agent-neo-run-v1','crt-agent-bridge-run-v1','crt-agent-d-control-run-v1') or legacy:
+            result['kind'] = schema.removeprefix('crt-').removesuffix('-run-v1') + '-training' if not legacy else 'agent-z-training'
             result['config'] = report.get('config', legacy.get('settings', {}))
             columns = [['mean', 'Mean training'], ['held_out', 'Champion held-out'],
                        ['best', 'Best training']]
-            if result['config'].get('learning') != 'off':
+            if schema != 'crt-agent-bridge-run-v1' and result['config'].get('learning') != 'off':
                 columns.insert(2, ['held_out_frozen', 'Champion frozen'])
             result['chart'] = dict(x='Generation', series=columns)
             history = legacy.get('history') or [read_json(path) for path in sorted((directory / 'summaries').glob('*.json'))]
@@ -198,7 +198,7 @@ class Workspace:
             import uuid
             directory = self.sessions.path(data.get('run'))
             output = self.root/'runs/populations'/(datetime.now().strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:8]+'.json.gz')
-            if self.detail(data.get('run')).get('kind') in ('agent-z-training','agent-q-training'):
+            if self.detail(data.get('run')).get('kind') in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
                 from .workspace_agent_z import save_population as save_z_population
                 result = save_z_population(directory, output, count=data.get('count', 10),
                                            name=data.get('name') or directory.name)
@@ -210,6 +210,8 @@ class Workspace:
             result = self.sessions.launch(data)
         elif route == '/api/stop':
             result = self.sessions.stop(data.get('id'))
+        elif route == '/api/stop-run':
+            result = self.sessions.stop_run(data.get('run'))
         elif route == '/api/resume':
             result = self.sessions.resume(data.get('id'), data.get('generations'))
         elif route == '/api/resume-run':

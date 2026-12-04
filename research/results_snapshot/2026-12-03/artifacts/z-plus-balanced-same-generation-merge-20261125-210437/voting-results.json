@@ -1,0 +1,16 @@
+{
+  "generation": 934,
+  "pairs": 30,
+  "mixed": 24.036585365853657,
+  "left": 39.26219512195122,
+  "right": 8.810975609756097,
+  "direction": {
+    "short_left": 63.309178743961354,
+    "long_left": 14.741379310344827,
+    "short_right": 0.9057971014492754,
+    "long_right": 16.87192118226601
+  },
+  "episodes": 32800,
+  "learning": "off",
+  "action_policy": "vote"
+}

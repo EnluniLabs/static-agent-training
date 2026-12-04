@@ -1,0 +1,1455 @@
+{
+  "created": "2026-11-20T21:57:38.887549+00:00",
+  "scope": "Read-only saved champion replay and matched fresh development; no training configuration changed",
+  "budget_audit": {
+    "saved_champions": [
+      {
+        "run": "ui-20261105-195512-ArgMax_1-1-9bc733",
+        "generation": 400,
+        "seeds": 8,
+        "budget_sum": 512,
+        "current": {
+          "states": 29,
+          "edges": 27,
+          "junctions": 5,
+          "max_indegree": 3,
+          "self_loops": 1,
+          "longest_unique_walk": 10,
+          "merge_events": 3,
+          "cycle_events": 259,
+          "stops": {
+            "SIZE": 1,
+            "BUDGET": 4
+          },
+          "remaining": 105
+        },
+        "four_times_budget": {
+          "states": 29,
+          "edges": 27,
+          "junctions": 5,
+          "max_indegree": 3,
+          "self_loops": 1,
+          "longest_unique_walk": 10,
+          "merge_events": 3,
+          "cycle_events": 1155,
+          "stops": {
+            "SIZE": 1,
+            "BUDGET": 4
+          },
+          "remaining": 489
+        }
+      },
+      {
+        "run": "ui-20261105-195647-ArgMax_1-1_LO-d2d3a1",
+        "generation": 150,
+        "seeds": 11,
+        "budget_sum": 704,
+        "current": {
+          "states": 29,
+          "edges": 28,
+          "junctions": 6,
+          "max_indegree": 4,
+          "self_loops": 1,
+          "longest_unique_walk": 6,
+          "merge_events": 6,
+          "cycle_events": 479,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          },
+          "remaining": 102
+        },
+        "four_times_budget": {
+          "states": 29,
+          "edges": 28,
+          "junctions": 6,
+          "max_indegree": 4,
+          "self_loops": 1,
+          "longest_unique_walk": 6,
+          "merge_events": 6,
+          "cycle_events": 1802,
+          "stops": {
+            "DEPTH": 1,
+            "SIZE": 1,
+            "BUDGET": 3
+          },
+          "remaining": 745
+        }
+      },
+      {
+        "run": "ui-20261105-200823-ArgMax_1-1_LO_n_S-ea6c4f",
+        "generation": 400,
+        "seeds": 9,
+        "budget_sum": 576,
+        "current": {
+          "states": 25,
+          "edges": 24,
+          "junctions": 6,
+          "max_indegree": 4,
+          "self_loops": 1,
+          "longest_unique_walk": 5,
+          "merge_events": 4,
+          "cycle_events": 376,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          },
+          "remaining": 87
+        },
+        "four_times_budget": {
+          "states": 25,
+          "edges": 24,
+          "junctions": 6,
+          "max_indegree": 4,
+          "self_loops": 1,
+          "longest_unique_walk": 5,
+          "merge_events": 4,
+          "cycle_events": 1656,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          },
+          "remaining": 471
+        }
+      },
+      {
+        "run": "ui-20261105-202112-ArgMax_1-1_LO_3x3-ca011d",
+        "generation": 400,
+        "seeds": 8,
+        "budget_sum": 512,
+        "current": {
+          "states": 26,
+          "edges": 24,
+          "junctions": 3,
+          "max_indegree": 5,
+          "self_loops": 0,
+          "longest_unique_walk": 7,
+          "merge_events": 3,
+          "cycle_events": 324,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          },
+          "remaining": 38
+        },
+        "four_times_budget": {
+          "states": 26,
+          "edges": 24,
+          "junctions": 3,
+          "max_indegree": 5,
+          "self_loops": 0,
+          "longest_unique_walk": 7,
+          "merge_events": 3,
+          "cycle_events": 1405,
+          "stops": {
+            "BUDGET": 3,
+            "DEPTH": 1,
+            "SIZE": 1
+          },
+          "remaining": 237
+        }
+      },
+      {
+        "run": "ui-20261120-154249-session-cc725e",
+        "generation": 406,
+        "seeds": 4,
+        "budget_sum": 256,
+        "current": {
+          "states": 20,
+          "edges": 20,
+          "junctions": 4,
+          "max_indegree": 2,
+          "self_loops": 1,
+          "longest_unique_walk": 7,
+          "merge_events": 0,
+          "cycle_events": 221,
+          "stops": {
+            "BUDGET": 4
+          },
+          "remaining": 0
+        },
+        "four_times_budget": {
+          "states": 20,
+          "edges": 20,
+          "junctions": 4,
+          "max_indegree": 2,
+          "self_loops": 1,
+          "longest_unique_walk": 7,
+          "merge_events": 0,
+          "cycle_events": 989,
+          "stops": {
+            "BUDGET": 4
+          },
+          "remaining": 0
+        }
+      }
+    ],
+    "fresh_runs": [
+      {
+        "seed": 0,
+        "budget": 64,
+        "states": 14,
+        "edges": 12,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 5,
+        "merge_events": 0,
+        "cycle_events": 117,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        },
+        "remaining": 14
+      },
+      {
+        "seed": 0,
+        "budget": 256,
+        "states": 14,
+        "edges": 12,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 5,
+        "merge_events": 0,
+        "cycle_events": 501,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        },
+        "remaining": 365
+      },
+      {
+        "seed": 1,
+        "budget": 64,
+        "states": 13,
+        "edges": 12,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 121,
+        "stops": {
+          "BUDGET": 4
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 1,
+        "budget": 256,
+        "states": 13,
+        "edges": 12,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 518,
+        "stops": {
+          "BUDGET": 4
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 2,
+        "budget": 64,
+        "states": 12,
+        "edges": 11,
+        "junctions": 1,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 7,
+        "merge_events": 1,
+        "cycle_events": 184,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 1
+        },
+        "remaining": 40
+      },
+      {
+        "seed": 2,
+        "budget": 256,
+        "states": 12,
+        "edges": 11,
+        "junctions": 1,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 7,
+        "merge_events": 1,
+        "cycle_events": 760,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 1
+        },
+        "remaining": 232
+      },
+      {
+        "seed": 3,
+        "budget": 64,
+        "states": 14,
+        "edges": 13,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 158,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 3
+        },
+        "remaining": 29
+      },
+      {
+        "seed": 3,
+        "budget": 256,
+        "states": 14,
+        "edges": 13,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 686,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 3
+        },
+        "remaining": 221
+      },
+      {
+        "seed": 4,
+        "budget": 64,
+        "states": 20,
+        "edges": 20,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 11,
+        "merge_events": 1,
+        "cycle_events": 209,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 4,
+        "budget": 256,
+        "states": 20,
+        "edges": 20,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 11,
+        "merge_events": 1,
+        "cycle_events": 913,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 5,
+        "budget": 64,
+        "states": 13,
+        "edges": 13,
+        "junctions": 3,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 6,
+        "merge_events": 2,
+        "cycle_events": 202,
+        "stops": {
+          "BUDGET": 2
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 5,
+        "budget": 256,
+        "states": 13,
+        "edges": 13,
+        "junctions": 3,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 6,
+        "merge_events": 2,
+        "cycle_events": 906,
+        "stops": {
+          "BUDGET": 2
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 6,
+        "budget": 64,
+        "states": 11,
+        "edges": 10,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 178,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 6,
+        "budget": 256,
+        "states": 11,
+        "edges": 10,
+        "junctions": 3,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 754,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 7,
+        "budget": 64,
+        "states": 19,
+        "edges": 17,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 7,
+        "merge_events": 1,
+        "cycle_events": 113,
+        "stops": {
+          "SIZE": 2,
+          "BUDGET": 1
+        },
+        "remaining": 65
+      },
+      {
+        "seed": 7,
+        "budget": 256,
+        "states": 19,
+        "edges": 17,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 7,
+        "merge_events": 1,
+        "cycle_events": 497,
+        "stops": {
+          "SIZE": 2,
+          "BUDGET": 1
+        },
+        "remaining": 449
+      },
+      {
+        "seed": 8,
+        "budget": 64,
+        "states": 10,
+        "edges": 7,
+        "junctions": 0,
+        "max_indegree": 1,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 0,
+        "stops": {
+          "SIZE": 3
+        },
+        "remaining": 184
+      },
+      {
+        "seed": 8,
+        "budget": 256,
+        "states": 10,
+        "edges": 7,
+        "junctions": 0,
+        "max_indegree": 1,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 0,
+        "stops": {
+          "SIZE": 3
+        },
+        "remaining": 952
+      },
+      {
+        "seed": 9,
+        "budget": 64,
+        "states": 15,
+        "edges": 13,
+        "junctions": 1,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 112,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        },
+        "remaining": 45
+      },
+      {
+        "seed": 9,
+        "budget": 256,
+        "states": 15,
+        "edges": 13,
+        "junctions": 1,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 496,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        },
+        "remaining": 237
+      },
+      {
+        "seed": 10,
+        "budget": 64,
+        "states": 7,
+        "edges": 7,
+        "junctions": 2,
+        "max_indegree": 3,
+        "self_loops": 1,
+        "longest_unique_walk": 4,
+        "merge_events": 2,
+        "cycle_events": 239,
+        "stops": {
+          "BUDGET": 2
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 10,
+        "budget": 256,
+        "states": 7,
+        "edges": 7,
+        "junctions": 2,
+        "max_indegree": 3,
+        "self_loops": 1,
+        "longest_unique_walk": 4,
+        "merge_events": 2,
+        "cycle_events": 1007,
+        "stops": {
+          "BUDGET": 2
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 11,
+        "budget": 64,
+        "states": 14,
+        "edges": 12,
+        "junctions": 1,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 6,
+        "merge_events": 0,
+        "cycle_events": 118,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        },
+        "remaining": 62
+      },
+      {
+        "seed": 11,
+        "budget": 256,
+        "states": 14,
+        "edges": 12,
+        "junctions": 1,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 6,
+        "merge_events": 0,
+        "cycle_events": 502,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        },
+        "remaining": 446
+      },
+      {
+        "seed": 12,
+        "budget": 64,
+        "states": 11,
+        "edges": 7,
+        "junctions": 0,
+        "max_indegree": 1,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 0,
+        "stops": {
+          "SIZE": 3,
+          "BUDGET": 1
+        },
+        "remaining": 98
+      },
+      {
+        "seed": 12,
+        "budget": 256,
+        "states": 11,
+        "edges": 7,
+        "junctions": 0,
+        "max_indegree": 1,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 0,
+        "stops": {
+          "SIZE": 3,
+          "BUDGET": 1
+        },
+        "remaining": 674
+      },
+      {
+        "seed": 13,
+        "budget": 64,
+        "states": 11,
+        "edges": 9,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 71,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        },
+        "remaining": 47
+      },
+      {
+        "seed": 13,
+        "budget": 256,
+        "states": 11,
+        "edges": 9,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 0,
+        "longest_unique_walk": 4,
+        "merge_events": 0,
+        "cycle_events": 318,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        },
+        "remaining": 239
+      },
+      {
+        "seed": 14,
+        "budget": 64,
+        "states": 17,
+        "edges": 16,
+        "junctions": 2,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 175,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        },
+        "remaining": 38
+      },
+      {
+        "seed": 14,
+        "budget": 256,
+        "states": 17,
+        "edges": 16,
+        "junctions": 2,
+        "max_indegree": 3,
+        "self_loops": 0,
+        "longest_unique_walk": 5,
+        "merge_events": 1,
+        "cycle_events": 751,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        },
+        "remaining": 230
+      },
+      {
+        "seed": 15,
+        "budget": 64,
+        "states": 15,
+        "edges": 14,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 9,
+        "merge_events": 1,
+        "cycle_events": 164,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      },
+      {
+        "seed": 15,
+        "budget": 256,
+        "states": 15,
+        "edges": 14,
+        "junctions": 2,
+        "max_indegree": 2,
+        "self_loops": 1,
+        "longest_unique_walk": 9,
+        "merge_events": 1,
+        "cycle_events": 740,
+        "stops": {
+          "BUDGET": 3
+        },
+        "remaining": 0
+      }
+    ],
+    "summary": {
+      "64": {
+        "states": 13.5,
+        "edges": 12.0625,
+        "junctions": 1.8125,
+        "self_loops": 0.375,
+        "longest_unique_walk": 5.6875
+      },
+      "256": {
+        "states": 13.5,
+        "edges": 12.0625,
+        "junctions": 1.8125,
+        "self_loops": 0.375,
+        "longest_unique_walk": 5.6875
+      }
+    }
+  },
+  "limits_audit": {
+    "summary": {
+      "baseline": {
+        "states": 13.5,
+        "edges": 12.0625,
+        "junctions": 1.8125,
+        "merges": 0.75
+      },
+      "larger_node_limit": {
+        "states": 13.5625,
+        "edges": 12.125,
+        "junctions": 1.8125,
+        "merges": 0.75
+      },
+      "more_seeds_same_total_budget": {
+        "states": 43.25,
+        "edges": 38.5625,
+        "junctions": 5.6875,
+        "merges": 7.4375
+      }
+    },
+    "fresh": [
+      {
+        "label": "baseline",
+        "seed": 0,
+        "states": 14,
+        "edges": 12,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 0,
+        "states": 46,
+        "edges": 41,
+        "junctions": 7,
+        "merges": 7,
+        "stops": {
+          "BUDGET": 9
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 0,
+        "states": 14,
+        "edges": 12,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 1,
+        "states": 13,
+        "edges": 12,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 4
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 1,
+        "states": 47,
+        "edges": 42,
+        "junctions": 7,
+        "merges": 5,
+        "stops": {
+          "BUDGET": 10,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 1,
+        "states": 13,
+        "edges": 12,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 4
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 2,
+        "states": 12,
+        "edges": 11,
+        "junctions": 1,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 2,
+        "states": 34,
+        "edges": 28,
+        "junctions": 6,
+        "merges": 8,
+        "stops": {
+          "BUDGET": 7,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 2,
+        "states": 12,
+        "edges": 11,
+        "junctions": 1,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 3,
+        "states": 14,
+        "edges": 13,
+        "junctions": 3,
+        "merges": 0,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 3,
+        "states": 45,
+        "edges": 41,
+        "junctions": 7,
+        "merges": 7,
+        "stops": {
+          "BUDGET": 9
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 3,
+        "states": 14,
+        "edges": 13,
+        "junctions": 3,
+        "merges": 0,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 4,
+        "states": 20,
+        "edges": 20,
+        "junctions": 3,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 4,
+        "states": 42,
+        "edges": 40,
+        "junctions": 5,
+        "merges": 10,
+        "stops": {
+          "BUDGET": 5,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 4,
+        "states": 20,
+        "edges": 20,
+        "junctions": 3,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 5,
+        "states": 13,
+        "edges": 13,
+        "junctions": 3,
+        "merges": 2,
+        "stops": {
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 5,
+        "states": 45,
+        "edges": 39,
+        "junctions": 4,
+        "merges": 6,
+        "stops": {
+          "BUDGET": 10
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 5,
+        "states": 13,
+        "edges": 13,
+        "junctions": 3,
+        "merges": 2,
+        "stops": {
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 6,
+        "states": 11,
+        "edges": 10,
+        "junctions": 3,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 6,
+        "states": 40,
+        "edges": 36,
+        "junctions": 7,
+        "merges": 6,
+        "stops": {
+          "BUDGET": 10
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 6,
+        "states": 11,
+        "edges": 10,
+        "junctions": 3,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 7,
+        "states": 19,
+        "edges": 17,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "SIZE": 2,
+          "BUDGET": 1
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 7,
+        "states": 51,
+        "edges": 46,
+        "junctions": 8,
+        "merges": 8,
+        "stops": {
+          "BUDGET": 7,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 7,
+        "states": 19,
+        "edges": 17,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "SIZE": 2,
+          "BUDGET": 1
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 8,
+        "states": 10,
+        "edges": 7,
+        "junctions": 0,
+        "merges": 1,
+        "stops": {
+          "SIZE": 3
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 8,
+        "states": 49,
+        "edges": 43,
+        "junctions": 6,
+        "merges": 6,
+        "stops": {
+          "SIZE": 2,
+          "BUDGET": 8
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 8,
+        "states": 11,
+        "edges": 8,
+        "junctions": 0,
+        "merges": 1,
+        "stops": {
+          "SIZE": 3
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 9,
+        "states": 15,
+        "edges": 13,
+        "junctions": 1,
+        "merges": 1,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 9,
+        "states": 41,
+        "edges": 36,
+        "junctions": 5,
+        "merges": 8,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 7
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 9,
+        "states": 15,
+        "edges": 13,
+        "junctions": 1,
+        "merges": 1,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 10,
+        "states": 7,
+        "edges": 7,
+        "junctions": 2,
+        "merges": 2,
+        "stops": {
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 10,
+        "states": 35,
+        "edges": 32,
+        "junctions": 4,
+        "merges": 10,
+        "stops": {
+          "BUDGET": 5,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 10,
+        "states": 7,
+        "edges": 7,
+        "junctions": 2,
+        "merges": 2,
+        "stops": {
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 11,
+        "states": 14,
+        "edges": 12,
+        "junctions": 1,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 11,
+        "states": 40,
+        "edges": 36,
+        "junctions": 6,
+        "merges": 9,
+        "stops": {
+          "BUDGET": 7
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 11,
+        "states": 14,
+        "edges": 12,
+        "junctions": 1,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 12,
+        "states": 11,
+        "edges": 7,
+        "junctions": 0,
+        "merges": 0,
+        "stops": {
+          "SIZE": 3,
+          "BUDGET": 1
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 12,
+        "states": 49,
+        "edges": 43,
+        "junctions": 4,
+        "merges": 7,
+        "stops": {
+          "BUDGET": 8,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 12,
+        "states": 11,
+        "edges": 7,
+        "junctions": 0,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 2,
+          "SIZE": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 13,
+        "states": 11,
+        "edges": 9,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 13,
+        "states": 39,
+        "edges": 33,
+        "junctions": 4,
+        "merges": 7,
+        "stops": {
+          "BUDGET": 9
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 13,
+        "states": 11,
+        "edges": 9,
+        "junctions": 2,
+        "merges": 0,
+        "stops": {
+          "BUDGET": 3,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 14,
+        "states": 17,
+        "edges": 16,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 14,
+        "states": 46,
+        "edges": 43,
+        "junctions": 6,
+        "merges": 7,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 8
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 14,
+        "states": 17,
+        "edges": 16,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "SIZE": 1,
+          "BUDGET": 2
+        }
+      },
+      {
+        "label": "baseline",
+        "seed": 15,
+        "states": 15,
+        "edges": 14,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      },
+      {
+        "label": "more_seeds_same_total_budget",
+        "seed": 15,
+        "states": 43,
+        "edges": 38,
+        "junctions": 5,
+        "merges": 8,
+        "stops": {
+          "BUDGET": 7,
+          "SIZE": 1
+        }
+      },
+      {
+        "label": "larger_node_limit",
+        "seed": 15,
+        "states": 15,
+        "edges": 14,
+        "junctions": 2,
+        "merges": 1,
+        "stops": {
+          "BUDGET": 3
+        }
+      }
+    ],
+    "saved": [
+      {
+        "run": "ui-20261105-195512-ArgMax_1-1-9bc733",
+        "baseline": {
+          "states": 29,
+          "edges": 27,
+          "junctions": 5,
+          "merges": 3,
+          "stops": {
+            "SIZE": 1,
+            "BUDGET": 4
+          }
+        },
+        "node_limit_512": {
+          "states": 29,
+          "edges": 27,
+          "junctions": 5,
+          "merges": 3,
+          "stops": {
+            "SIZE": 1,
+            "BUDGET": 4
+          }
+        }
+      },
+      {
+        "run": "ui-20261105-200823-ArgMax_1-1_LO_n_S-ea6c4f",
+        "baseline": {
+          "states": 25,
+          "edges": 24,
+          "junctions": 6,
+          "merges": 4,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          }
+        },
+        "node_limit_512": {
+          "states": 25,
+          "edges": 24,
+          "junctions": 6,
+          "merges": 4,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          }
+        }
+      },
+      {
+        "run": "ui-20261105-202112-ArgMax_1-1_LO_3x3-ca011d",
+        "baseline": {
+          "states": 26,
+          "edges": 24,
+          "junctions": 3,
+          "merges": 3,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          }
+        },
+        "node_limit_512": {
+          "states": 26,
+          "edges": 24,
+          "junctions": 3,
+          "merges": 3,
+          "stops": {
+            "BUDGET": 4,
+            "SIZE": 1
+          }
+        }
+      },
+      {
+        "run": "ui-20261120-154249-session-cc725e",
+        "baseline": {
+          "states": 19,
+          "edges": 19,
+          "junctions": 4,
+          "merges": 0,
+          "stops": {
+            "BUDGET": 4
+          }
+        },
+        "node_limit_512": {
+          "states": 19,
+          "edges": 19,
+          "junctions": 4,
+          "merges": 0,
+          "stops": {
+            "BUDGET": 4
+          }
+        }
+      }
+    ]
+  },
+  "settings": {
+    "fresh_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "generator": {
+      "max_depth": 6,
+      "max_nodes": 31,
+      "combinator_probability": 0.5
+    },
+    "baseline": {
+      "initial_pairs": 4,
+      "budget_per_pair": 64,
+      "max_nodes": 256,
+      "max_transitions": 1000
+    },
+    "more_seeds": {
+      "initial_pairs": 16,
+      "budget_per_pair": 16,
+      "max_nodes": 256,
+      "max_transitions": 1000
+    }
+  },
+  "source_hashes": {
+    "static_agent_training/engine.py": "e2b1b889f33e39352b77f7b044344bfaff4b8402595f24eb07dbc42877128f40",
+    "static_agent_training/initialize.py": "593a3b327f7eca8fee6aaa277eaf5528eb63d7538557dd1a5cd9a1439312e6c4"
+  },
+  "limitations": [
+    "Small diagnostic sample; not a fitness benchmark.",
+    "junctions counts states with multiple distinct predecessor states; merge events also include duplicate seed arrivals.",
+    "Saved champions may reflect selection and are not independent random repertoires.",
+    "Latest run continued independently; different probes may reference different completed generations."
+  ]
+}

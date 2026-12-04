@@ -33,14 +33,18 @@ def read_population(path):
     with gzip.open(path, 'rt') if path.suffix == '.gz' else path.open() as handle:
         value = json.load(handle)
     schema = value.get('schema_version')
-    if schema not in ('crt-population-v1', 'crt-agent-z-population-v1', 'crt-agent-q-population-v1') or not value.get('members'):
+    if schema not in ('crt-population-v1', 'crt-agent-z-population-v1', 'crt-agent-z-plus-population-v1', 'crt-agent-q-population-v1', 'crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1') or not value.get('members'):
         raise ValueError('Choose a nonempty saved top-performer population')
-    if schema in ('crt-agent-z-population-v1','crt-agent-q-population-v1'):
+    if schema in ('crt-agent-z-population-v1','crt-agent-z-plus-population-v1','crt-agent-q-population-v1','crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
         from .experimental.agent_z import AgentZ
         from .experimental.agent_q import AgentQ
-        model = AgentQ if schema=='crt-agent-q-population-v1' else AgentZ
+        from .experimental.agent_z_plus import AgentZPlus
+        from .experimental.agent_neo import AgentNEO
+        from .experimental.agent_bridge import AgentBridge
+        from .workspace_agent_d_control import model_class
+        model = model_class(value['members'][0]['individual']) if schema=='crt-agent-d-control-population-v1' else AgentBridge if schema == 'crt-agent-bridge-population-v1' else AgentNEO if schema == 'crt-agent-neo-population-v1' else AgentZPlus if schema == 'crt-agent-z-plus-population-v1' else AgentQ if schema=='crt-agent-q-population-v1' else AgentZ
         for row in value['members']:
-            model.from_data(row['individual'])
+            (__import__('static_agent_training.experimental.agent_internal_bridge',fromlist=['AgentInternalBridge']).AgentInternalBridge if row['individual'].get('schema_version')=='crt-agent-internal-bridge-local-v4' else model).from_data(row['individual'])
     else:
         for row in value['members']:
             Species.from_data(row['individual'])
@@ -120,10 +124,10 @@ def _population_summary(filename, device, inode, modified, changed, size):
         model=config.get('model','categorical'),agent_y=config.get('agent_y',False),
         receptors=config.get('receptors',256),sensory_interface=config.get('sensory_interface','legacy-bytes'),
         retina_width=config.get('retina_width',16),retina_height=config.get('retina_height',16),
-        sensory_partitions=config.get('sensory_partitions',1),action_policy=config.get('action_policy','agreement'),
+        sensory_partitions=config.get('sensory_partitions',1),action_policy=config.get('action_policy','batch' if config.get('model') == 'agent-z-plus' else 'agreement'),
         environment=config.get('environment','original'),source_type=data['source_type'],
         **({'can_seed': all('seeds' in member and 'budgets' in member for member in data['members'])}
-           if config.get('model') in ('agent-z','agent-q') else {}))
+           if config.get('model') in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control') else {}))
 
 
 def list_populations(root):
@@ -133,8 +137,13 @@ def list_populations(root):
     with _population_summary_lock:
         for path in sorted((root/'runs/populations').glob('*.json.gz')):
             stat = path.stat()
-            summary = _population_summary(str(path),stat.st_dev,stat.st_ino,
-                stat.st_mtime_ns,stat.st_ctime_ns,stat.st_size)
+            try:
+                summary = _population_summary(str(path),stat.st_dev,stat.st_ino,
+                    stat.st_mtime_ns,stat.st_ctime_ns,stat.st_size)
+            except ValueError:
+                # Unsupported historical candidate schemas must not prevent the
+                # entire session library from loading. Files remain untouched.
+                continue
             rows.append(dict(summary,id=path.relative_to(root/'runs').as_posix()))
     return rows
 

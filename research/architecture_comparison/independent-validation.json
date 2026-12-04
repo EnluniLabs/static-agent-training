@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "cells": 18,
+  "ancestries": 3,
+  "training_episodes": 11059200,
+  "backend": "full native CPU",
+  "native_gradient_checks": true,
+  "native_reference_parity": true,
+  "frozen_assessment_immutable": true,
+  "checkpoint_resume_smoke_pass": true,
+  "targeted_tests": 57,
+  "full_repository_suite_run": false,
+  "positive_architecture_advantage_proved": false
+}

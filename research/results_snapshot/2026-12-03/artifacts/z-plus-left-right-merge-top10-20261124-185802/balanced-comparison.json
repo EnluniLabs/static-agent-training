@@ -1,0 +1,72 @@
+{
+  "directory": "runs/z-plus-left-right-merge-top10-20261124-185802",
+  "source_generations": {
+    "left": 287,
+    "right": 310
+  },
+  "balanced_merge": "L7+R10",
+  "merge": {
+    "pairs": 20,
+    "mixed_percent": 22.545731707317074,
+    "buckets": {
+      "short_left": {
+        "successes": 3253,
+        "episodes": 8280,
+        "percent": 39.28743961352657
+      },
+      "long_left": {
+        "successes": 95,
+        "episodes": 8120,
+        "percent": 1.1699507389162562
+      },
+      "short_right": {
+        "successes": 4023,
+        "episodes": 8280,
+        "percent": 48.58695652173913
+      },
+      "long_right": {
+        "successes": 24,
+        "episodes": 8120,
+        "percent": 0.2955665024630542
+      }
+    },
+    "gain_over_better_parent_pp": -2.6981707317073145
+  },
+  "merge_left_right": [
+    20.414634146341463,
+    24.676829268292682
+  ],
+  "best_scoring_merge": "L8+R10",
+  "best_score": 28.423780487804876,
+  "original_generation": 287,
+  "original": {
+    "pairs": 11,
+    "mixed_percent": 37.39329268292683,
+    "buckets": {
+      "short_left": {
+        "successes": 4562,
+        "episodes": 8280,
+        "percent": 55.09661835748792
+      },
+      "long_left": {
+        "successes": 641,
+        "episodes": 8120,
+        "percent": 7.894088669950739
+      },
+      "short_right": {
+        "successes": 6576,
+        "episodes": 8280,
+        "percent": 79.42028985507247
+      },
+      "long_right": {
+        "successes": 486,
+        "episodes": 8120,
+        "percent": 5.985221674876847
+      }
+    }
+  },
+  "original_left_right": [
+    31.725609756097562,
+    43.0609756097561
+  ]
+}

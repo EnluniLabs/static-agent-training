@@ -1,0 +1,71 @@
+{
+  "directory": "runs/z-plus-neighbors-merge-top10-20261124-192653",
+  "generations": {
+    "left": 55,
+    "right": 61
+  },
+  "best": "L9+R7",
+  "best_result": {
+    "pairs": 24,
+    "mixed_percent": 22.48170731707317,
+    "buckets": {
+      "short_left": {
+        "successes": 2188,
+        "episodes": 8280,
+        "percent": 26.42512077294686
+      },
+      "long_left": {
+        "successes": 659,
+        "episodes": 8120,
+        "percent": 8.11576354679803
+      },
+      "short_right": {
+        "successes": 3279,
+        "episodes": 8280,
+        "percent": 39.60144927536232
+      },
+      "long_right": {
+        "successes": 1248,
+        "episodes": 8120,
+        "percent": 15.369458128078819
+      }
+    },
+    "gain_over_better_parent_pp": 1.439024390243901
+  },
+  "best_left_right": [
+    17.359756097560975,
+    27.603658536585368
+  ],
+  "balanced": "L10+R10",
+  "balanced_result": {
+    "pairs": 14,
+    "mixed_percent": 21.36890243902439,
+    "buckets": {
+      "short_left": {
+        "successes": 2797,
+        "episodes": 8280,
+        "percent": 33.78019323671498
+      },
+      "long_left": {
+        "successes": 682,
+        "episodes": 8120,
+        "percent": 8.399014778325123
+      },
+      "short_right": {
+        "successes": 2843,
+        "episodes": 8280,
+        "percent": 34.33574879227053
+      },
+      "long_right": {
+        "successes": 687,
+        "episodes": 8120,
+        "percent": 8.460591133004925
+      }
+    },
+    "gain_over_better_parent_pp": 0.3780487804878021
+  },
+  "balanced_left_right": [
+    21.213414634146343,
+    21.524390243902438
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model": "current balanced evolved-mode Agent Z+; batch reference case",
+  "scope": "specification only; no agent behavior changed",
+  "files": {
+    "static_agent_training/experimental/agent_z.py": "39fe7c35e4e485ae782c887fc56ea1f3f942341355327d45cfca33e09fd62ecf",
+    "static_agent_training/experimental/agent_z_plus.py": "16d421d3dbf2ee8ffaf3b9dd0bba3acac251f84f913fd5f81a34387dc8f1f967",
+    "static_agent_training/experimental/agent_z_experiment.py": "43d942ce9ca6127b9f21b0d7f4129a0653cdd81728624ca3285726ad70dc9311",
+    "static_agent_training/experimental/agent_z_environment.py": "d31bdd1ff9c56834fa846122db1ba5134a24842c1a57f6e128ae2377ac2b4549",
+    "static_agent_training/experimental/agent_z_kernels.py": "20725c435bb560fc2d30ade336b8d34bf886d7d52c79662dee01e85d69777315",
+    "static_agent_training/native/evaluate_agent_z.cpp": "39625be3c293f2b8d60257a6f99912056e88b3745863101dd1b9e24541737d9e",
+    "static_agent_training/agent_z_speciation.py": "2171708e74150fd8a41e86bd5afc13c6f57e10e97b56e4d1837f71e12dbbe2aa",
+    "static_agent_training/environment.py": "3e23e38374b3af25ae7bcff4c0a078651b486dc30b0878eabc8805983dd319fc"
+  }
+}

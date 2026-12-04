@@ -29,9 +29,10 @@ def validate_inputs(paths, environment, boundary_mode="clamp"):
         path = Path(path).resolve()
         data = read_population(path)
         source = data['config']
-        if data['schema_version'] in ('crt-agent-z-population-v1','crt-agent-q-population-v1'):
-            if environment != 'original' or boundary_mode != 'clamp':
-                raise ValueError('Agent Z and Q assessments require Original [−20, 20] with clamped walls')
+        if data['schema_version'] in ('crt-agent-z-population-v1','crt-agent-z-plus-population-v1','crt-agent-q-population-v1','crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
+            expected = source.get('environment', 'original') if source.get('model') in ('agent-z-plus','agent-neo') else 'original'
+            if environment != expected or boundary_mode != 'clamp':
+                raise ValueError('Choose the saved population environment with clamped walls')
             sources.append((path, data, TrainingConfig(varying_goals=True)))
             continue
         config = TrainingConfig(model=source.get('model','categorical'),**sensory_apparatus(source),
@@ -88,33 +89,72 @@ def run_assessment(paths, output, *, environment='original', episodes=200, seed=
             # Evaluate a retained copy, so the exact bytes used remain available.
             payload=path.read_bytes();snapshot.write_bytes(payload)
             data=read_population(snapshot)
-            if data['schema_version'] not in ('crt-agent-z-population-v1','crt-agent-q-population-v1'):
+            if data['schema_version'] not in ('crt-agent-z-population-v1','crt-agent-z-plus-population-v1','crt-agent-q-population-v1','crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
                 validate_compatibility(data,cfg)
             digest=hashlib.sha256(payload).hexdigest()
             frozen.append((path,snapshot,data,cfg,digest))
         report['progress']['total_animals']=sum(len(data['members']) for _,_,data,_,_ in frozen)
         for path,snapshot,data,cfg,digest in frozen:
-            if data['schema_version'] in ('crt-agent-z-population-v1','crt-agent-q-population-v1'):
+            if data['schema_version'] in ('crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
+                if data['schema_version']=='crt-agent-d-control-population-v1':
+                    from .workspace_agent_d_control import build as build_bridge,evaluate_frozen as bridge_frozen
+                else:
+                    from .workspace_agent_bridge import build as build_bridge, evaluate_frozen as bridge_frozen
+                from .serialization import dumps
+                population = dict(name=data['name'], source=str(path), snapshot=str(snapshot),
+                                  sha256=digest, model=data['config']['model'], count=len(data['members']),
+                                  completed=0, individuals=[])
+                report['populations'].append(population)
+                for i, member in enumerate(data['members']):
+                    agent = build_bridge(member['individual'])
+                    result = bridge_frozen(agent, tasks, seed=derive(seed, 'frozen-population-animal', i))
+                    identity = hashlib.sha256(dumps(member['individual'], sort_keys=True).encode()).hexdigest()
+                    population['individuals'].append(dict(index=i, genotype_id=identity,
+                        source_generation=member.get('generation'), assessment=dict(
+                            fitness=result['successes'] / episodes, rounds=result['rounds'],
+                            actions=result['actions'], tested=result.get('tested',0),
+                            prediction_accuracy=None, modal_representation_agreement=result.get('correct',0) / result.get('tested',0) if result.get('tested',0) else None, mean_empirical_error=result.get('mean_empirical_error',0.), mean_compatibility=result.get('mean_compatibility',0.),
+                            empirical_updates=0, conflicts=0)))
+                    population['completed'] += 1
+                    scores = [row['assessment']['fitness'] for row in population['individuals']]
+                    population.update(mean_success=statistics.mean(scores),
+                                      best_success=max(scores), worst_success=min(scores))
+                    report['progress']['completed_animals'] += 1
+                    save()
+                if hashlib.sha256(snapshot.read_bytes()).hexdigest() != digest:
+                    raise AssertionError('Assessment input snapshot changed')
+                print(f"{population['name']}: {population['completed']} frozen bridge candidates; "
+                      f"mean success {population['mean_success']:.2%}", flush=True)
+                continue
+            if data['schema_version'] in ('crt-agent-z-population-v1','crt-agent-z-plus-population-v1','crt-agent-q-population-v1','crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
                 from .experimental.agent_z import AgentZ
+                from .experimental.agent_z_plus import AgentZPlus
                 from .experimental.agent_z_kernels import NativeKernels
                 from .serialization import dumps
                 from .experimental.agent_q import AgentQ
                 from .experimental.agent_q_accelerated import NativeQ
+                from .experimental.agent_neo import AgentNEO
+                from .experimental.agent_neo_accelerated import evaluate as evaluate_neo
+                neo = data['schema_version'] == 'crt-agent-neo-population-v1'
                 q = data['schema_version']=='crt-agent-q-population-v1'
-                kernels, cls = (NativeQ(),AgentQ) if q else (NativeKernels(),AgentZ)
+                plus = data['schema_version'] == 'crt-agent-z-plus-population-v1'
+                kernels, cls = (None, AgentNEO) if neo else (NativeQ(),AgentQ) if q else (NativeKernels(), AgentZPlus if plus else AgentZ)
                 population = dict(name=data['name'], source=str(path), snapshot=str(snapshot),
-                                  sha256=digest, model='agent-q' if q else 'agent-z', count=len(data['members']),
+                                  sha256=digest, model='agent-neo' if neo else 'agent-q' if q else 'agent-z-plus' if plus else 'agent-z', count=len(data['members']),
                                   completed=0, individuals=[])
                 report['populations'].append(population)
                 for i, member in enumerate(data['members']):
                     agent = cls.from_data(member['individual'], kernels=kernels)
                     eval_seed = derive(seed, 'frozen-population-animal', i)
-                    result = (kernels.evaluate(agent,tasks,seed=eval_seed,learning='off') if q else
+                    result = (evaluate_neo(agent,tasks,seed=eval_seed,environment=environment,learning='off',
+                                           action_policy=data['config'].get('action_policy','batch')) if neo else
+                              kernels.evaluate(agent,tasks,seed=eval_seed,learning='off') if q else
                               kernels.evaluate(agent,tasks,random.Random(eval_seed),round_limit=64,
-                                               empirical_rate=0,structural_rate=0,metrics=True))
+                                               empirical_rate=0,structural_rate=0,metrics=True, environment=environment,
+                                               action_policy=data['config'].get('action_policy', 'batch') if plus else 'batch'))
                     identity = hashlib.sha256(dumps(member['individual'], sort_keys=True).encode()).hexdigest()
                     population['individuals'].append(dict(index=i, genotype_id=identity,
-                        source_generation=member['generation'], assessment=dict(
+                        source_generation=member.get('generation'), assessment=dict(
                             fitness=result['successes'] / episodes, rounds=result['rounds'],
                             actions=result['actions'], tested=result['tested'],
                             prediction_accuracy=result['correct'] / result['tested'] if result['tested'] else None,

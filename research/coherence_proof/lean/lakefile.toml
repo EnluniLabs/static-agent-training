@@ -1,0 +1,6 @@
+name = "coherent_chain"
+version = "0.1.0"
+defaultTargets = ["Coherence"]
+
+[[lean_lib]]
+name = "Coherence"

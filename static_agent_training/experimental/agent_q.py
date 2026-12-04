@@ -91,9 +91,14 @@ class AgentQ:
 
     def policy(self, chain):
         k = self.action_compatibilities(chain)
-        total = sum(k)
+        peak = max(k)
         uniform = 1/len(k)
-        return [(1-self.exploration)*x/total+self.exploration*uniform for x in k] if total else [uniform]*len(k)
+        if not peak:
+            return [uniform]*len(k)
+        # Rescaling before squaring preserves ratios when compatibilities are tiny.
+        sharpened = [(value/peak)**2 for value in k]
+        total = sum(sharpened)
+        return [(1-self.exploration)*x/total+self.exploration*uniform for x in sharpened]
 
     def step(self, chains, world, rng, *, round_index=0, learning='both'):
         empirical_rate, structural_rate = MODES[learning]

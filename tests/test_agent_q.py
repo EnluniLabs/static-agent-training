@@ -49,7 +49,7 @@ class AgentQTests(unittest.TestCase):
         self.assertAlmostEqual(q.action_compatibilities(self.chain)[0],k[0])
         policy=q.policy(self.chain)
         self.assertAlmostEqual(sum(policy),1)
-        self.assertAlmostEqual(policy[0],.95*k[0]/sum(k)+.05/9)
+        self.assertAlmostEqual(policy[0],.95*k[0]**2/sum(x**2 for x in k)+.05/9)
         self.assertNotIn('continuation',q.to_data())
         self.assertEqual(q.structure.successors[self.source],self.target)
         q.embedding[self.dst][0]=-1000
