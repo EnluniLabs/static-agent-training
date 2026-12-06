@@ -57,7 +57,7 @@ class Workspace:
                                      state=job['state'], updated=job['created'], progress=None, summary=None, session=job))
                     known.add(job['directory'])
             for row in rows:
-                if row['kind'] in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
+                if row['kind'] in ('agent-z-training','agent-z-plus-training','agent-s-training','agent-s-bridge-training','agent-s-plus-training','agent-j-training','agent-j-bridge-training','agent-d-control-training'):
                     row['model_family'] = row['kind'].removesuffix('-training')
                 if row['kind'] == 'sensory-training':
                     saved = read_json(Path(row['path']) / 'config.json').get('config', {})
@@ -92,7 +92,7 @@ class Workspace:
         schema = report.get('schema_version', '')
         from .workspace_agent_z import legacy_log, legacy_result
         legacy = (legacy_result(directory) or legacy_log(directory)) if not report else {}
-        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-q-run-v1','crt-agent-neo-run-v1','crt-agent-bridge-run-v1','crt-agent-d-control-run-v1') or legacy:
+        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-s-run-v1','crt-agent-s-bridge-run-v1','crt-agent-s-plus-run-v1','crt-agent-j-run-v1','crt-agent-j-bridge-run-v1','crt-agent-d-control-run-v1') or legacy:
             result['kind'] = schema.removeprefix('crt-').removesuffix('-run-v1') + '-training' if not legacy else 'agent-z-training'
             result['config'] = report.get('config', legacy.get('settings', {}))
             columns = [['mean', 'Mean training'], ['held_out', 'Champion held-out'],
@@ -198,7 +198,7 @@ class Workspace:
             import uuid
             directory = self.sessions.path(data.get('run'))
             output = self.root/'runs/populations'/(datetime.now().strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:8]+'.json.gz')
-            if self.detail(data.get('run')).get('kind') in ('agent-z-training','agent-z-plus-training','agent-q-training','agent-neo-training','agent-bridge-training','agent-d-control-training'):
+            if self.detail(data.get('run')).get('kind') in ('agent-z-training','agent-z-plus-training','agent-s-training','agent-s-bridge-training','agent-s-plus-training','agent-j-training','agent-j-bridge-training','agent-d-control-training'):
                 from .workspace_agent_z import save_population as save_z_population
                 result = save_z_population(directory, output, count=data.get('count', 10),
                                            name=data.get('name') or directory.name)

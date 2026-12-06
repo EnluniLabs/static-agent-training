@@ -56,28 +56,20 @@ class ProjectCliTests(unittest.TestCase):
         self.assertEqual(len(sensory_rows), 1)
         self.assertEqual(sensory_rows[0]['state'], 'stopped')
 
-    def test_senses_routing_unique_output_and_read_only_help(self):
-        training, _, _ = self.fixture()
+    def test_j_routing_and_read_only_help(self):
         with patch('static_agent_training.cli.execute') as execute:
-            main(self.root, ['senses', '--candidate', 'latest-training'])
-            module, args = execute.call_args.args
-            self.assertEqual(module, 'static_agent_training.experimental.bit_experiment')
-            self.assertEqual(args[args.index('--candidate') + 1], str(training))
-            output = Path(args[args.index('--output') + 1])
-            self.assertEqual(output.parent, self.root / 'runs')
-            self.assertFalse(output.exists())
-            execute.reset_mock()
-            main(self.root, ['senses', '--help'])
-            self.assertEqual(execute.call_args.args[1], ['--help'])
-        with self.assertRaises(SystemExit):
-            main(self.root, ['benchmark', 'latest-senses'])
+            main(self.root,['agent-j','--help'])
+            self.assertEqual(execute.call_args.args,('static_agent_training.experimental.agent_j_experiment',['--help']))
+            main(self.root,['agent-j-bridge','--help'])
+            self.assertEqual(execute.call_args.args,('static_agent_training.experimental.agent_j_bridge_experiment',['--help']))
+        self.assertFalse((self.root/'runs').exists())
 
-    def test_switchboard_comparison_routing_is_explicit(self):
+    def test_retired_commands_do_not_launch(self):
         with patch('static_agent_training.cli.execute') as execute:
-            main(self.root, ['switchboard-test', '--help'])
-            self.assertEqual(execute.call_args.args,
-                             ('static_agent_training.switchboard_benchmark', ['--help']))
-        self.assertFalse((self.root / 'runs').exists())
+            for command in ['senses','switchboard-test','agent-q','agent-d','agent-neo','agent-bridge']:
+                with self.subTest(command=command),self.assertRaises(SystemExit):main(self.root,[command,'--help'])
+            execute.assert_not_called()
+        self.assertFalse((self.root/'runs').exists())
 
     def test_stream_routing_is_explicit_and_help_does_not_read_data(self):
         with patch('static_agent_training.cli.execute') as execute:

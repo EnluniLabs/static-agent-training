@@ -18,10 +18,19 @@ from .structure_profiles import STRUCTURE_ARGUMENTS, add_structure_arguments, ap
 CHECKPOINT = 'checkpoint.json.gz'
 
 
-def _dump_json(data, handle, population):
+def _dump_json(data, handle, population, *, fast=False):
     options = dict(sort_keys=True, separators=(',', ':'))
     if population is None:
-        json.dump(data, handle, **options)
+        if fast:
+            try:
+                document = json.dumps(data, **options)
+            except TypeError:
+                # Explicit EncodedJSON fragments require the streaming encoder.
+                json.dump(data, handle, **options)
+            else:
+                handle.write(document)
+        else:
+            json.dump(data, handle, **options)
         return
 
     # Keep the population array in the existing schema without materializing
@@ -45,7 +54,7 @@ def _dump_json(data, handle, population):
     handle.write('}')
 
 
-def write_json(path, data, *, population=None):
+def write_json(path, data, *, population=None, fast=False):
     """Replace a complete file atomically; interrupted writes preserve its predecessor."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,10 +64,10 @@ def write_json(path, data, *, population=None):
         # prioritize save latency. Named exports retain archival compression.
         level = 1 if path.name in (CHECKPOINT, 'best-population.json.gz') else 9
         with gzip.open(temporary, 'wt', encoding='utf-8', compresslevel=level) as handle:
-            _dump_json(data, handle, population)
+            _dump_json(data, handle, population, fast=fast)
     else:
         with temporary.open('w', encoding='utf-8') as handle:
-            _dump_json(data, handle, population)
+            _dump_json(data, handle, population, fast=fast)
             handle.write('\n')
     # gzip must close before syncing so its trailer is included.
     with temporary.open('rb') as handle:

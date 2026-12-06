@@ -1,0 +1,1 @@
+{"from_backend":"native","generation":55,"original_checkpoint":"/home/enluni/projects/static-agent-training/runs/agent-s-bridge-seed11-2d-evolution-20261205-184717/checkpoint-native-before-gpu-00055.json.gz","random_state_unchanged":true,"rng_protocol":"native-serial-v1","to_backend":"gpu"}

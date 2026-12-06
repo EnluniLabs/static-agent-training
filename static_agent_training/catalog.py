@@ -60,10 +60,10 @@ def catalog(root, *, processes=None):
         report = read_json(path)
         schema = report.get('schema_version', '')
         progress = None
-        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-q-run-v1','crt-agent-neo-run-v1','crt-agent-bridge-run-v1','crt-agent-d-control-run-v1'):
+        if schema in ('crt-agent-z-run-v1','crt-agent-z-plus-run-v1','crt-agent-s-run-v1','crt-agent-s-bridge-run-v1','crt-agent-s-plus-run-v1','crt-agent-j-run-v1','crt-agent-j-bridge-run-v1','crt-agent-d-control-run-v1'):
             family = schema.removeprefix('crt-').removesuffix('-run-v1')
             kind = f'{family}-training'
-            state = sensory_state(path.parent, report, module=f"static_agent_training.experimental.{family.replace('-', '_')}_experiment")
+            state = sensory_state(path.parent, report, module='static_agent_training.experimental.agent_s_plus_training' if family=='agent-s-plus' else f"static_agent_training.experimental.{family.replace('-', '_')}_experiment")
             files = sorted((path.parent / 'summaries').glob('*.json'))
             summary = read_json(files[-1]) if files else {}
             progress = f"{summary.get('generation', 0)}/{report['config']['generations']}"

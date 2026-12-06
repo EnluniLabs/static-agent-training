@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "summary": [
+    "Ran 455 tests in 59.393s",
+    "OK (skipped=3)"
+  ],
+  "log": "runs/agent-j-implementation-validation.log",
+  "training_campaign_launched": false
+}

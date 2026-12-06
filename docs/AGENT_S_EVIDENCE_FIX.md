@@ -1,0 +1,13 @@
+# Agent S empirical-input correction repair
+
+The old input rule minimized positive NLL only on tested predictions; paths that produced no prediction received no cost. The native counterexample confirmed that it could suppress a 99%-accurate predictor in favor of a failing path. The old `input` and `empirical` modes remain explicit legacy baselines.
+
+The repaired mode is `input-evidence`. Given the actual tested result-term prediction and observation, compute per-bit NLL ell, then a=max(0,log(2)-ell). This bounded support is positive only when the observation is better supported than an uninformative Bernoulli predictor. For each actual originating activation q0 on input x, apply delta theta_kj=eta*a*(1[k=q0]-E_theta(k|x))*feature_j(x). The support is treated as a local fixed weight. This is the gradient of an evidence-weighted input cross-entropy for the actual activation, not a claim of an exact full-lifetime policy gradient. Current round-wide embedding parameters are used to recompute E; stale captured gradients are not reused.
+
+No hypothetical alternative outputs are graded. Silent paths get no positive evidence. Bad or uninformative predictions cause no input change. Output embeddings, action/gate heads, bridge target parameters and coherent structure remain frozen. No task reward, distance, artificial failure penalty, action preference or new activation restriction is introduced. S CLI and S playground controls expose the repaired mode by default; legacy modes remain labeled and reproducible. Native CPU execution is used throughout.
+
+The gate is a per-observation evidence check, not a proof of statistical calibration. Source prediction heads remain imperfect and can favor predictable observations instead of useful navigation. This repair removes the demonstrated silent-path incentive; it does not prove correct re-representation or eliminate forgetting.
+
+Validation: 53 targeted native, mathematical-gradient, pooling, workspace, resume, S+ and historical Z/Z+ checks passed. The native accurate-prediction/failing-alternative example now ends at 99.9756% good-route probability instead of 2.1539%. The source/frozen controls are unchanged. A uniformly wrong predictor produces zero input updates.
+
+A matched 100,000-episode mixed-direction rewired assessment was run from the untouched generation-2000 S bridge. Rewired mixed success: 19.8293% before, 22.5732% after. Original mixed retention: 62.0% before, 47.3293% after. Output embeddings were asserted unchanged. A frozen 1,000-task movement diagnostic produced zero zero-action episodes and 10.588 moves per episode; the old input-only endpoint had 989 zero-action episodes. Transfer and retention remain imperfect, especially on rightward tasks.

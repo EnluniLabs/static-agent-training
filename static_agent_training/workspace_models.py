@@ -41,7 +41,7 @@ class WorkspaceModels:
         self.lifetime_lock = threading.RLock()
 
     def snapshots(self, relative, model):
-        if model in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control'):
+        if model in ('agent-z','agent-z-plus','agent-s','agent-s-bridge','agent-s-plus','agent-j','agent-j-bridge','agent-d-control'):
             from .workspace_agent_z import snapshots
             return snapshots(self.sessions.path(relative), self.root,model)
         if model not in ('baseline', 'senses'):
@@ -109,7 +109,7 @@ class WorkspaceModels:
     def load(self, identifier):
         if not isinstance(identifier, str):
             raise ValueError('Choose a saved model snapshot')
-        if identifier.startswith(('z-snapshot:','plus-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
+        if identifier.startswith(('z-snapshot:','plus-snapshot:','s-snapshot:','sbridge-snapshot:','splus-snapshot:','j-snapshot:','jbridge-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
             from .workspace_agent_z import load
             return load(identifier, self.root)
         if identifier.startswith('candidate:'):
@@ -153,7 +153,7 @@ class WorkspaceModels:
         identifier = data.get('snapshot')
         key = self.lifetime_key(data)
         with self.lifetime_lock:
-            if isinstance(identifier, str) and identifier.startswith(('z-snapshot:','plus-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
+            if isinstance(identifier, str) and identifier.startswith(('z-snapshot:','plus-snapshot:','s-snapshot:','sbridge-snapshot:','splus-snapshot:','j-snapshot:','jbridge-snapshot:','q-snapshot:','neo-snapshot:','bridge-snapshot:','dcontrol-snapshot:')):
                 from .workspace_agent_z import build, graph
                 session = self.lifetimes.get(key)
                 _, snapshot, _ = self.load(identifier)
@@ -373,8 +373,9 @@ class WorkspaceModels:
             baseline = bounded_random(start, goal, lower=lower, upper=upper)
         if policy not in ('animal', 'random'):
             raise ValueError('Unknown policy')
-        mode = data.get('learning_mode','both')
-        if mode not in ('both','off','empirical','structural'):
+        mode = data.get('learning_mode','input-evidence' if family in ('agent-s','agent-s-bridge','agent-s-plus','agent-j','agent-j-bridge') else 'both')
+        if mode in ('input','input-evidence') and family not in ('agent-s','agent-s-bridge','agent-s-plus','agent-j','agent-j-bridge'):raise ValueError('Input-only learning is supported for Agent S and S bridges')
+        if mode not in ('both','off','empirical','structural','input','input-evidence'):
             raise ValueError('Unknown learning mode')
         learn = data.get('learning', False) and policy == 'animal' and mode!='off'
         key = self.lifetime_key(data) if learn else data.get('lifetime_id')
@@ -411,9 +412,9 @@ class WorkspaceModels:
                 session['conflicts'] += structural
             return dict(start=start, goal=goal, seed=seed, policy=policy, model=family, frames=frames,
                         lower=lower, upper=upper, environment=environment, boundary_mode='clamp',
-                        action_policy=action_policy if family in ('agent-z-plus', 'agent-neo') else 'external signal interpretation',
+                        action_policy=action_policy if family in ('agent-z-plus') else 'external signal interpretation',
                         sensory_interface='opaque-symbol' if family == 'agent-neo' else 'universal-byte',
-                        sensory_partitions=snapshot['regions'],
+                        sensory_partitions=snapshot.get('regions',snapshot.get('source',{}).get('regions',1)),
                         random_expected_success=baseline,
                         learning=dict(enabled=learn, attempts=session['attempts'] if session else 0,
                                       empirical_updates=empirical, structural_corrections=structural,
@@ -427,7 +428,7 @@ class WorkspaceModels:
         if type(data.get('learning', False)) is not bool:
             raise ValueError('Learning must be a boolean')
         kind, snapshot, _ = self.load(data.get('snapshot'))
-        if kind in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control'):
+        if kind in ('agent-z','agent-z-plus','agent-s','agent-s-bridge','agent-s-plus','agent-j','agent-j-bridge','agent-d-control'):
             return self.z_attempt(data, snapshot,kind)
         saved_environment = snapshot.get('playback_world',snapshot).get('environment','original')
         world_name = data.get('world', saved_environment)

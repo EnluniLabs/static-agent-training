@@ -1,0 +1,11 @@
+{
+  "source_run": "/home/enluni/projects/static-agent-training/runs/agent-s-plus-native-left-baseline-20261204-154244",
+  "environment_config": "research/re_representation/environments/number-line-rewired-v1.json",
+  "environment_sha256": "5f64b96ee1ebe33f4c23c36a4289cdeda18a5f105ccad3b32581e9f1c0ab727b",
+  "learning": "off",
+  "adaptation_episodes": 0,
+  "replays": 5,
+  "direction": "left",
+  "status": "prepared only; not launched",
+  "command": "./project agent-s-plus assess --source-run /home/enluni/projects/static-agent-training/runs/agent-s-plus-native-left-baseline-20261204-154244 --output runs/agent-s-plus-left-rewired-assessment --direction left --learning off"
+}

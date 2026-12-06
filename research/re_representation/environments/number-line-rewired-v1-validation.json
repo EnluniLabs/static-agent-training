@@ -1,0 +1,38 @@
+{
+  "environment_sha256": "5f64b96ee1ebe33f4c23c36a4289cdeda18a5f105ccad3b32581e9f1c0ab727b",
+  "states": 1681,
+  "changed_signals": 1680,
+  "nonterminal_states": 1640,
+  "changed_nonterminal_signals": 1640,
+  "single_action_transitions_verified": 14760,
+  "native_feedback_verified": true,
+  "full_rank_bijection": true,
+  "coordinates_moved": 24,
+  "examples": [
+    {
+      "start": -10,
+      "goal": -13,
+      "original_signal": "2a2300",
+      "rewired_signal": "c82280"
+    },
+    {
+      "start": 0,
+      "goal": -5,
+      "original_signal": "002500",
+      "rewired_signal": "481000"
+    },
+    {
+      "start": 10,
+      "goal": -10,
+      "original_signal": "8a3400",
+      "rewired_signal": "8810a1"
+    },
+    {
+      "start": 20,
+      "goal": -20,
+      "original_signal": "94680a",
+      "rewired_signal": "2e0522"
+    }
+  ],
+  "tests": "32 relevant native, environment, training, resume and workspace tests passed"
+}

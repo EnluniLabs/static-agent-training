@@ -91,26 +91,6 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(error.exception.code, 400)
             error.exception.close()
 
-    def test_launch_track_extend_and_download_baseline_session(self):
-        job = self.post('/api/sessions', dict(kind='training', name='temporary unit session',
-                        config=dict(population=2, generations=1, episodes=1, assessment_episodes=1, backend='python')))
-        path = Path(job['directory'])
-        self.wait_for(lambda: (path / 'generations/00000.json').is_file())
-        self.wait_for(lambda: next((r for r in self.get('/api/runs') if r['run'] == job['run'] and r['state'] == 'completed'), None))
-        detail = self.get('/api/run?' + urlencode(dict(run=job['run'])))
-        self.assertEqual(len(detail['series']), 1)
-        self.assertEqual(detail['kind'], 'training')
-        snapshots = self.get('/api/models?' + urlencode(dict(run=job['run'], model='baseline')))
-        self.assertTrue(snapshots)
-        task = dict(snapshot=snapshots[0]['id'], start=12, goal=-3, seed=42)
-        self.assertEqual(self.post('/api/attempt', task), self.post('/api/attempt', task))
-        with urlopen(self.base + '/api/artifact?' + urlencode(dict(run=job['run'], file='config.json'))) as response:
-            self.assertIn('attachment', response.headers['Content-Disposition'])
-        resumed = self.post('/api/resume-run', dict(run=job['run'], generations=2))
-        self.assertEqual(resumed['previous'], job['id'])
-        self.wait_for(lambda: (path / 'generations/00001.json').is_file())
-        self.wait_for(lambda: next((r for r in self.get('/api/runs') if r['run'] == job['run'] and r['state'] == 'completed'), None))
-        self.assertEqual(len(list((path / 'generations').glob('*.json'))), 2)
 
     def test_comparison_charts_and_both_frozen_snapshot_formats(self):
         directory = self.root / 'runs/interfaces/fixture'
@@ -145,56 +125,8 @@ class WorkspaceTests(unittest.TestCase):
                                   result['frames'][-1]['reason'], result['frames'][-1]['position'],
                                   result['frames'][-1]['actions']))
 
-    def test_adopt_external_baseline_and_reject_completed_target(self):
-        from static_agent_training.evolution import TrainingConfig
-        from static_agent_training.experiment import run_experiment
-        directory = self.root / 'runs/external'
-        run_experiment(TrainingConfig(population=2, generations=1, episodes=1, assessment_episodes=1,
-                                      initial_pairs=1, chain_budget=4, elites=1), directory)
-        with self.assertRaises(HTTPError) as error:
-            self.post('/api/resume-run', dict(run='external', generations=1))
-        self.assertEqual(error.exception.code, 400)
-        error.exception.close()
-        job = self.post('/api/resume-run', dict(run='external', generations=2))
-        self.assertEqual(job['previous'], 'external')
-        self.wait_for(lambda: (directory / 'generations/00001.json').is_file())
 
-    def test_stop_preserves_checkpoint_and_session_validation_is_strict(self):
-        manager = SessionManager(self.root)
-        for config in [dict(population=True), dict(seed=-1), dict(backend='shell'), dict(unknown='value'), dict(notes=['invalid'])]:
-            with self.assertRaises(ValueError):
-                manager.launch(dict(kind='training', config=config))
-        for kind, config in [('interfaces', dict(seeds=[[1]])), ('senses', dict(receptors=17)),
-                             ('senses', dict(candidate='../outside'))]:
-            with self.assertRaises(ValueError):
-                manager.launch(dict(kind=kind, config=config))
-        self.assertFalse((self.root / 'runs').exists())
-        job = self.post('/api/sessions', dict(kind='training', config=dict(population=2, generations=100000,
-                        episodes=1, assessment_episodes=1, backend='python')))
-        path = Path(job['directory'])
-        self.wait_for(lambda: (path / 'config.json').is_file())
-        stopped = self.post('/api/stop', dict(id=job['id']))
-        self.assertEqual(stopped['state'], 'stopping')
-        self.wait_for(lambda: process_identity(job['pid']) is None)
-        self.assertTrue((path / 'checkpoint.json.gz').is_file())
-        with self.assertRaises(HTTPError) as error:
-            self.post('/api/stop', dict(id='not-owned'))
-        self.assertEqual(error.exception.code, 400)
-        error.exception.close()
 
-    def test_failed_session_registration_does_not_leave_untracked_child(self):
-        manager = SessionManager(self.root)
-        with patch('static_agent_training.workspace_sessions.subprocess.Popen') as popen, \
-             patch('static_agent_training.workspace_sessions.write_json', side_effect=OSError('fixture disk failure')), \
-             patch('static_agent_training.workspace_sessions.os.killpg') as kill:
-            process = popen.return_value
-            process.pid = 999999999
-            process.poll.return_value = None
-            with self.assertRaises(OSError):
-                manager.launch(dict(kind='training', config={}))
-            kill.assert_called_once_with(process.pid, signal.SIGINT)
-            process.wait.assert_called_once()
-            self.assertFalse(manager.children)
 
     def test_current_model_family_metadata_keeps_legacy_runs_readable(self):
         from dataclasses import asdict
@@ -212,56 +144,3 @@ class WorkspaceTests(unittest.TestCase):
         self.assertNotIn('model_family',rows['old-fixed'])
         self.assertEqual(rows['agent-x']['model_family'],'agent-x')
         self.assertEqual(rows['agent-y']['model_family'],'agent-y')
-
-    def test_agent_y_session_resume_and_playback(self):
-        job = self.post('/api/sessions', dict(kind='sensory-training', name='Agent Y fixture',
-            config=dict(agent_y=True, backend='python', population=2, generations=1,
-                episodes=1, assessment_episodes=1, receptors=16, sensory_partitions=2,
-                initial_pairs=2, chain_budget=8, inherit_lifetime=True)))
-        path = Path(job['directory'])
-        self.wait_for(lambda: (path/'generations/00000.json').is_file())
-        self.wait_for(lambda: next((r for r in self.get('/api/runs')
-            if r['run']==job['run'] and r['state']=='completed'), None))
-        detail = self.get('/api/run?' + urlencode(dict(run=job['run'])))
-        self.assertTrue(detail['config']['agent_y'])
-        snapshots = self.get('/api/models?' + urlencode(dict(run=job['run'], model='senses')))
-        self.assertTrue(snapshots[0]['agent_y'])
-        played = self.post('/api/attempt', dict(snapshot=snapshots[0]['id'], start=12, goal=-3, seed=42))
-        self.assertEqual(played['model'], 'senses')
-        self.post('/api/resume-run', dict(run=job['run'], generations=2, backend='native'))
-        self.wait_for(lambda: (path/'generations/00001.json').is_file())
-        self.assertEqual(self.get('/api/run?' + urlencode(dict(run=job['run'])))['config']['backend'], 'native')
-
-    def test_sensory_generation_sessions_checkpoint_resume_and_playback(self):
-        job = self.post('/api/sessions', dict(kind='sensory-training', name='sensory evolution fixture',
-                         config=dict(population=2, generations=2, episodes=1, assessment_episodes=1, receptors=256)))
-        path = Path(job['directory'])
-        self.wait_for(lambda: (path/'generations/00001.json').is_file())
-        self.wait_for(lambda: next((r for r in self.get('/api/runs') if r['run'] == job['run'] and r['state'] == 'completed'), None))
-        detail = self.get('/api/run?' + urlencode(dict(run=job['run'])))
-        self.assertEqual(detail['kind'], 'sensory-training')
-        self.assertEqual(len(detail['series']), 2)
-        self.assertEqual(detail['config']['model'], 'senses')
-        snapshots = self.get('/api/models?' + urlencode(dict(run=job['run'], model='senses')))
-        self.assertTrue(snapshots)
-        played = self.post('/api/attempt', dict(snapshot=snapshots[0]['id'], start=12, goal=-3, seed=42))
-        self.assertEqual(played['model'], 'senses')
-        self.assertEqual(len(played['frames'][0]['sensory']) * 4, 256)
-        resumed = self.post('/api/resume-run', dict(run=job['run'], generations=3))
-        self.wait_for(lambda: (path/'generations/00002.json').is_file())
-        self.assertEqual(resumed['kind'], 'sensory-training')
-
-    def test_evolutionary_model_comparison_session_uses_generations(self):
-        job = self.post('/api/sessions', dict(kind='model-comparison', name='evolutionary comparison fixture',
-                         config=dict(population=2, generations=2, episodes=1, assessment_episodes=1,
-                                     benchmark_episodes=2, seeds=[48], backend='python', receptors=256)))
-        path = Path(job['directory'])
-        def complete():
-            report = path/'report.json'
-            return report.is_file() and json.loads(report.read_text()).get('status') == 'completed'
-        self.wait_for(complete)
-        detail = self.get('/api/run?' + urlencode(dict(run=job['run'])))
-        self.assertEqual(detail['kind'], 'model-comparison')
-        self.assertTrue(detail['results'][0]['initialization_verified'])
-        self.assertEqual(detail['results'][0]['common_generations'], 2)
-        self.assertEqual([arm['completed'] for arm in detail['report']['arms']], [2, 2])

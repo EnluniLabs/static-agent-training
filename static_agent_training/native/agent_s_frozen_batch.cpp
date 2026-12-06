@@ -1,0 +1,39 @@
+// Frozen batched execution prototype. Dense activation may be supplied by GPU.
+#include "evaluate_agent_s.cpp"
+struct GBModel {int nodes,terms,pairs,regions,budget,max_nodes;const int *ast,*roots,*pair_terms;const uint32_t* reduction_states;const double *embedding,*expectations,*gates,*motor;};
+struct GBRecord {int job;STrace event;};
+namespace frozen_batch {
+struct Model{GBModel m;std::vector<double> expectation_prob,gate_prob,motor_prob;std::map<std::pair<int,int>,std::array<int,4>> cache;explicit Model(GBModel x):m(x),expectation_prob(x.terms*24),gate_prob(x.terms),motor_prob(x.terms*9){z_probabilities(x.terms*24,x.expectations,expectation_prob.data());z_probabilities(x.terms,x.gates,gate_prob.data());for(int t=0;t<x.terms;++t){const double*row=x.motor+t*9;double peak=*std::max_element(row,row+9);for(int a=0;a<9;++a)motor_prob[t*9+a]=std::exp(row[a]-peak);}} std::array<int,4> reduce(int q,int b){auto k=std::make_pair(q,b);auto i=cache.find(k);if(i==cache.end()){auto p=agent_s::prepare(m.nodes,m.terms,m.pairs,m.ast,m.roots,m.pair_terms,m.reduction_states,b,m.max_nodes,q);i=cache.emplace(k,std::array<int,4>{p.result[q],p.next[q],p.status[q],p.cost[q]}).first;}return i->second;}};
+struct Job{int model,iteration=0;double nll=0.;bool finished=false;Random rng;ZAdapter<24,false,true> world;std::vector<int> active,budget,pending;std::array<int,13> stats{};Job(int m,int start,int goal,const int*moves,const uint32_t*state,int regions,int b):model(m),rng(state),world(start,goal,moves),active(regions,-1),budget(regions,b),pending(regions,world.measurement()){} };
+struct Request{int job,region,observation;};
+struct Batch{std::vector<Model> models;std::vector<Job> jobs;std::vector<Request> requests;std::vector<GBRecord> records;int limit,max_pairs;bool tracing,scoring;
+ Batch(int count,const GBModel* ms,int n,const int* indices,const int*tasks,const int*moves,const uint32_t*states,int l,bool trace,bool score):limit(l),max_pairs(0),tracing(trace),scoring(score){for(int i=0;i<count;++i){if(ms[i].regions<1||ms[i].regions>8)throw std::runtime_error("regions");models.emplace_back(ms[i]);max_pairs=std::max(max_pairs,ms[i].pairs);}for(int j=0;j<n;++j){int k=indices[j];if(k<0||k>=count)throw std::runtime_error("model index");jobs.emplace_back(k,tasks[2*j],tasks[2*j+1],moves,states+625*j,ms[k].regions,ms[k].budget);}}
+ int collect(int*out){requests.clear();for(size_t j=0;j<jobs.size();++j){auto& x=jobs[j];if(x.finished||x.world.done()||x.iteration>=limit){x.finished=true;continue;}for(size_t r=0;r<x.pending.size();++r)if(x.pending[r]>=0)requests.push_back({int(j),int(r),x.pending[r]});}for(size_t i=0;i<requests.size();++i){auto r=requests[i];out[3*i]=jobs[r.job].model;out[3*i+1]=r.region;out[3*i+2]=r.observation;}return int(requests.size());}
+ void probabilities(double*out){for(size_t i=0;i<requests.size();++i){auto q=requests[i];auto& j=jobs[q.job];auto& m=models[j.model].m;auto v=signal_bits<24>(q.observation);z_embedding(m.pairs,24,q.region,m.regions,m.embedding,v.data(),out+i*max_pairs);}}
+ int advance(const double* p){using namespace agent_s;for(size_t i=0;i<requests.size();++i){auto q=requests[i];auto& j=jobs[q.job];const auto&m=models[j.model].m;std::vector<double> v(p+i*max_pairs,p+i*max_pairs+m.pairs);j.active[q.region]=sample(v,j.rng);j.pending[q.region]=-1;}
+ int live=0;for(size_t ji=0;ji<jobs.size();++ji){auto& j=jobs[ji];if(j.finished)continue;const auto&m=models[j.model].m;int regions=m.regions;std::map<int,int> owners;std::vector<int> multiplicity(regions,1);
+ for(int r=0;r<regions;++r)if(j.active[r]>=0){auto found=owners.find(j.active[r]);if(found==owners.end())owners[j.active[r]]=r;else{int owner=found->second;j.budget[owner]+=j.budget[r];j.budget[r]=0;j.active[r]=-1;++multiplicity[owner];++j.stats[11];}}
+ std::array<ZEmission<24>,maximum_regions> emitted{};for(auto&e:emitted)e.pair=-1;std::vector<STrace> rec(regions);std::vector<bool> present(regions,false);bool any=false;
+ for(int r=0;r<regions;++r){int q=j.active[r];if(q<0)continue;any=true;present[r]=true;int before=j.budget[r];auto t=models[j.model].reduce(q,before);int c=t[0],next=t[1],status=t[2],cost=t[3];j.stats[10]+=cost;j.active[r]=next;j.budget[r]=next>=0&&status==0?before-cost:0;rec[r]={0,j.iteration,r,q,c,next,status,-1,-1,-1,0,0,-1,cost,before,before-cost,multiplicity[r]};if(status){j.stats[7]+=status==1;j.stats[8]+=status==2;j.stats[9]+=status==3;continue;}auto&e=emitted[r];e.pair=q;auto& cached=models[j.model];std::copy_n(cached.expectation_prob.data()+c*24,24,e.probabilities.data());e.chosen_action=j.rng.uniform()<cached.gate_prob[c];if(e.chosen_action){std::vector<double>v(cached.motor_prob.begin()+c*9,cached.motor_prob.begin()+(c+1)*9);e.signal=112+sample(v,j.rng);}else for(double v:e.probabilities)e.signal=(e.signal<<1)|(j.rng.uniform()<v);rec[r].signal=e.signal;rec[r].mode=e.chosen_action;}
+ if(!any){j.finished=true;continue;}auto feedback=j.world.interpret(emitted,regions,false,true);auto measured=signal_bits<24>(feedback.observation<0?0:feedback.observation);
+ for(int r=0;r<regions;++r)if(present[r]){auto& row=rec[r];if(feedback.recipients[r]){row.observation=feedback.observation;auto expected=signal_bits<24>(emitted[r].signal);row.mismatches=0;for(int bit=0;bit<24;++bit)row.mismatches+=expected[bit]!=measured[bit];++j.stats[4];j.stats[5]+=row.mismatches==0;if(scoring)for(int bit=0;bit<24;++bit)j.nll+=empirical_loss(m.expectations[row.result*24+bit],measured[bit]);}row.position=j.world.location();row.actions=j.world.actions_taken();++j.stats[2];if(tracing)records.push_back({int(ji),row});}
+ if(feedback.observation>=0&&!j.world.done())for(int r=0;r<regions;++r)if(j.active[r]<0){j.pending[r]=feedback.observation;j.budget[r]=m.budget;}
+ ++j.iteration;++j.stats[1];if(j.world.done()||j.iteration>=limit)j.finished=true;else ++live;
+ }return live;}
+ void stats(int*out){for(size_t i=0;i<jobs.size();++i){auto&j=jobs[i];j.stats[0]=j.world.success();j.stats[3]=j.world.actions_taken();j.stats[6]=j.world.success()?j.world.actions_taken():0;std::copy_n(j.stats.data(),13,out+13*i);}}
+};}
+extern "C" {
+void* gb_create(int models,const GBModel*m,int jobs,const int*indices,const int*tasks,const int*moves,const uint32_t*states,int limit,int trace,int scoring){try{return new frozen_batch::Batch(models,m,jobs,indices,tasks,moves,states,limit,trace,scoring);}catch(...){return nullptr;}}
+int gb_requests(void*h,int*out){try{return static_cast<frozen_batch::Batch*>(h)->collect(out);}catch(...){return -1;}}
+int gb_cpu(void*h,double*out){try{static_cast<frozen_batch::Batch*>(h)->probabilities(out);return 0;}catch(...){return 1;}}
+int gb_advance(void*h,const double*p){try{return static_cast<frozen_batch::Batch*>(h)->advance(p);}catch(...){return -1;}}
+void gb_stats(void*h,int*out){static_cast<frozen_batch::Batch*>(h)->stats(out);}
+int gb_trace(void*h,GBRecord*out){auto&v=static_cast<frozen_batch::Batch*>(h)->records;if(out)std::copy(v.begin(),v.end(),out);return int(v.size());}
+void gb_destroy(void*h){delete static_cast<frozen_batch::Batch*>(h);}
+}
+
+extern "C" int gb_heads(const GBModel* m,double* expectation,double* gate,double* motor){try{z_probabilities(m->terms*24,m->expectations,expectation);z_probabilities(m->terms,m->gates,gate);for(int t=0;t<m->terms;++t){const double* row=m->motor+t*9;double peak=*std::max_element(row,row+9);for(int a=0;a<9;++a)motor[t*9+a]=std::exp(row[a]-peak);}return 0;}catch(...){return 1;}}
+
+extern "C" int gb_routing(int rows,int columns,const double* logits,double* output){try{for(int r=0;r<rows;++r){const double* row=logits+r*columns;double peak=*std::max_element(row,row+columns);for(int j=0;j<columns;++j)output[r*columns+j]=std::exp(row[j]-peak);}return 0;}catch(...){return 1;}}
+
+extern "C" void gb_losses(void*h,double*out){auto& jobs=static_cast<frozen_batch::Batch*>(h)->jobs;for(size_t i=0;i<jobs.size();++i)out[i]=jobs[i].nll;}

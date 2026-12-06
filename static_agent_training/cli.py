@@ -23,27 +23,20 @@ Inspect and organize (no experiments launched):
   help                      Show this command map
 
 Run tools (only when explicitly invoked):
-  agent-d-control [options]  Evolve stochastic D specialists or bridges
-  agent-d [options]         Run Agent D evolution
   agent-z-plus-merge A B --output FILE  Merge two Z+ candidate sets
-  agent-neo [options]       Run or assess Agent NEO
   agent-z-plus [options]    Run or assess Agent Z+
-  agent-q [options]         Run or assess Agent Q
-  agent-bridge [options]    Build, train or assess a relational bridge
+  agent-s-plus [options]    Run the native global-covering pilot
+  agent-s-bridge [options]  Evolve an internal bridge over frozen Agent S banks
+  agent-s [options]         Run or assess reduction-driven Agent S
+  agent-j [options]         Evolve free-link lambda specialists
+  agent-j-bridge [options]  Evolve a bridge over frozen J specialists
   agent-z [options]         Run or assess Agent Z
-  train [--model senses]     Evolutionary training for either model
-  resume [RUN] [options]     Resume evolutionary training
-  compare [--treatment model] Matched evolutionary comparisons
-  compare-models [options]   Matched old versus fixed-senses lifetime benchmark
-  senses [options]           Experimental fixed-senses lifetime/transfer run
   benchmark RUN [options]    Frozen trained champion versus random movement
   audit RUN [options]        Goal-input and movement diagnostics for either model
   speed [options]            Evaluator throughput benchmark
   assess [options]           Frozen saved-population assessment
   populations save|benchmark Save reusable populations or compare several sets
   stream [options]          Inspect byte streams or run a saved sensory agent
-  switchboard-test [options] Matched single/parallel three-panel experiment
-  trace-learning [options]   Record one learning event in both models
   demo [RUN] [options]       Model workspace (optional legacy baseline source)
   ui [options]              Model workspace, session control and playground
   check [test.module ...]    Run regression tests, not training experiments
@@ -100,9 +93,12 @@ def main(root, argv=None):
         if command == 'agent-z-plus-merge':
             execute('static_agent_training.experimental.agent_z_plus_merge', args)
             return
-        if command in ('agent-d-control', 'agent-d', 'agent-z', 'agent-z-plus', 'agent-q', 'agent-neo', 'agent-bridge'):
-            execute('static_agent_training.experimental.' + command.replace('-', '_') + '_experiment', args)
+        agents={'agent-z':'agent_z_experiment','agent-z-plus':'agent_z_plus_experiment','agent-s':'agent_s_experiment','agent-s-plus':'agent_s_plus_training','agent-s-bridge':'agent_s_bridge_experiment','agent-j':'agent_j_experiment','agent-j-bridge':'agent_j_bridge_experiment'}
+        if command in agents:
+            execute('static_agent_training.experimental.'+agents[command],args)
             return
+        if command in ('agent-d','agent-d-control','agent-w','agent-q','agent-neo','agent-y','agent-x','agent-bridge','train','senses','compare-models','switchboard-test','trace-learning'):
+            raise ValueError('This agent/tool is retired; choose Z, Z+, S, S+, or J')
         if command == 'runs':
             parser = argparse.ArgumentParser(prog='./project runs')
             parser.add_argument('--kind', choices=('training', 'sensory-training', 'senses', 'comparison', 'model-comparison', 'interfaces', 'population-benchmark','starting-population-benchmark','assessment'))

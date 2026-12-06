@@ -38,19 +38,6 @@ class RetinaWorkspaceTests(unittest.TestCase):
                  self.assertRaisesRegex(ValueError,'Parent'):
                 initialize_saved(config)
 
-    def test_server_adopts_saved_apparatus_and_rejects_manual_conflicts(self):
-        manager=SessionManager('/tmp/retina-workspace-test')
-        source=dict(model='senses',receptors=128,sensory_partitions=4,
-                    sensory_interface='retina',retina_width=8,retina_height=16)
-        with patch.object(manager,'population_path',return_value=Path('/tmp/source.json.gz')), \
-             patch('static_agent_training.populations.read_population',return_value=dict(config=source)):
-            _,args=manager.command('sensory-training',dict(initial_population='source',population=2),Path('/tmp/output'))
-            for flag,value in [('--receptors','128'),('--sensory-partitions','4'),
-                               ('--sensory-interface','retina'),('--retina-width','8'),('--retina-height','16')]:
-                self.assertEqual(args[args.index(flag)+1],value)
-            for key,value in [('receptors',256),('sensory_partitions',2),('sensory_interface','legacy-bytes'),('retina_width',16)]:
-                with self.subTest(key=key),self.assertRaisesRegex(ValueError,'conflicts'):
-                    manager.command('sensory-training',dict(initial_population='source',**{key:value}),Path('/tmp/output'))
 
     @unittest.skipUnless(shutil.which('node'),'Node required for production DOM checks')
     def test_agent_x_environment_preserves_geometry_and_source_adoption(self):

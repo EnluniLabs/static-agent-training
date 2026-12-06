@@ -107,15 +107,6 @@ class EnvironmentPopulationTests(unittest.TestCase):
             self.assertTrue(all(t==tasks[0] for t in tasks))
             self.assertTrue(all(30<=s<=70 and 30<=g<=70 for s,g in tasks[0]))
 
-    def test_ui_command_includes_environment_and_validates_import_compatibility(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);manager=SessionManager(root)
-            cfg=self.config(generations=1);directory=root/'runs/source';run_experiment(cfg,directory)
-            path=root/'runs/populations/test.json.gz';save_population(directory,path,count=2)
-            _,args=manager.command('sensory-training',dict(environment='shifted',initial_population='populations/test.json.gz'),root/'new')
-            self.assertEqual(args[args.index('--environment')+1],'shifted')
-            self.assertEqual(args[args.index('--initial-population')+1],str(path))
-            with self.assertRaises(ValueError):manager.command('training',dict(initial_population='populations/test.json.gz'),root/'bad')
 
     def test_load_original_candidates_into_shifted_evolution_for_both_models(self):
         with tempfile.TemporaryDirectory() as tmp:

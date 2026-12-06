@@ -33,21 +33,20 @@ def read_population(path):
     with gzip.open(path, 'rt') if path.suffix == '.gz' else path.open() as handle:
         value = json.load(handle)
     schema = value.get('schema_version')
-    if schema not in ('crt-population-v1', 'crt-agent-z-population-v1', 'crt-agent-z-plus-population-v1', 'crt-agent-q-population-v1', 'crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1') or not value.get('members'):
-        raise ValueError('Choose a nonempty saved top-performer population')
-    if schema in ('crt-agent-z-population-v1','crt-agent-z-plus-population-v1','crt-agent-q-population-v1','crt-agent-neo-population-v1','crt-agent-bridge-population-v1','crt-agent-d-control-population-v1'):
-        from .experimental.agent_z import AgentZ
-        from .experimental.agent_q import AgentQ
-        from .experimental.agent_z_plus import AgentZPlus
-        from .experimental.agent_neo import AgentNEO
-        from .experimental.agent_bridge import AgentBridge
-        from .workspace_agent_d_control import model_class
-        model = model_class(value['members'][0]['individual']) if schema=='crt-agent-d-control-population-v1' else AgentBridge if schema == 'crt-agent-bridge-population-v1' else AgentNEO if schema == 'crt-agent-neo-population-v1' else AgentZPlus if schema == 'crt-agent-z-plus-population-v1' else AgentQ if schema=='crt-agent-q-population-v1' else AgentZ
-        for row in value['members']:
-            (__import__('static_agent_training.experimental.agent_internal_bridge',fromlist=['AgentInternalBridge']).AgentInternalBridge if row['individual'].get('schema_version')=='crt-agent-internal-bridge-local-v4' else model).from_data(row['individual'])
-    else:
-        for row in value['members']:
-            Species.from_data(row['individual'])
+    from .experimental.agent_z import AgentZ
+    from .experimental.agent_z_plus import AgentZPlus
+    from .experimental.agent_s import AgentS
+    from .experimental.agent_s_plus import AgentSPlus
+    from .experimental.agent_s_bridge import AgentSBridge
+    from .experimental.agent_j import AgentJ
+    from .experimental.agent_j_bridge import AgentJBridge
+    classes={'crt-agent-z-population-v1':AgentZ,'crt-agent-z-plus-population-v1':AgentZPlus,'crt-agent-s-population-v1':AgentS,'crt-agent-s-plus-population-v1':AgentSPlus,'crt-agent-s-bridge-population-v1':AgentSBridge,'crt-agent-j-population-v1':AgentJ,'crt-agent-j-bridge-population-v1':AgentJBridge}
+    if not value.get('members'):raise ValueError('Choose a nonempty population')
+    if schema in classes:
+        for row in value['members']:classes[schema].from_data(row['individual'])
+    elif schema=='crt-population-v1':
+        for row in value['members']:Species.from_data(row['individual'])
+    else:raise ValueError('Unsupported or retired agent population')
     return value
 
 
@@ -127,7 +126,7 @@ def _population_summary(filename, device, inode, modified, changed, size):
         sensory_partitions=config.get('sensory_partitions',1),action_policy=config.get('action_policy','batch' if config.get('model') == 'agent-z-plus' else 'agreement'),
         environment=config.get('environment','original'),source_type=data['source_type'],
         **({'can_seed': all('seeds' in member and 'budgets' in member for member in data['members'])}
-           if config.get('model') in ('agent-z','agent-z-plus','agent-q','agent-neo','agent-bridge','agent-d-control') else {}))
+           if config.get('model') in ('agent-z','agent-z-plus','agent-s','agent-s-bridge','agent-s-plus','agent-j','agent-j-bridge','agent-d-control') else {}))
 
 
 def list_populations(root):

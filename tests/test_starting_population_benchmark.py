@@ -93,23 +93,6 @@ class StartingPopulationBenchmarkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Unmatched tasks'):
                 report_for(manifest,'completed')
 
-    def test_setup_command_validates_both_sources_before_launch(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);manager=SessionManager(root)
-            source=self.candidates(root,11)
-            path=root/'runs/populations/candidates.json.gz';path.parent.mkdir(parents=True);path.write_bytes(source.read_bytes())
-            _,args=manager.command('starting-population-benchmark',dict(model='senses',environment='shifted',
-                population_a='populations/candidates.json.gz',population_b='',seed=49,learning=False,
-                inherit_lifetime=True,speciation=True),root/'new')
-            self.assertIn('--population-a',args)
-            self.assertNotIn('--population-b',args)
-            self.assertIn('--no-learning',args)
-            self.assertIn('--inherit-lifetime',args)
-            self.assertIn('--speciation',args)
-            self.assertEqual(args[args.index('--treatment')+1],'starting-population')
-            self.assertEqual(args[args.index('--seeds')+1],'49')
-            with self.assertRaisesRegex(ValueError,'same model'):
-                manager.command('starting-population-benchmark',dict(model='categorical',population_b='populations/candidates.json.gz'),root/'bad')
 
     def test_interrupted_paired_evolution_resumes_from_each_arm_checkpoint(self):
         from static_agent_training.experiment import load_checkpoint

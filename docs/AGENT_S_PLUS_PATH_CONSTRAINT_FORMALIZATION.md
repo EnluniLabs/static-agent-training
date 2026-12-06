@@ -1,0 +1,28 @@
+# Path-constrained global covering: formalization and limits
+
+## Existing model
+Let Q be ordered pairs q=(B,A), and C(q)=NF(BA). Given actual reduction path rho, remaining budget b and node cap, a transition is admissible only when its reduction reaches normal form in that budget. It then advances to F(q)=(C(q),B), if present in the repertoire. The empirical record must include actual origin, pair, result term, successor, region, residual budget, observation and action/expectation mode. Budget failure supplies no fabricated result or continuation. Pooling can change available budget at an identical pair.
+
+A region-preserving permutation p is an absolute covering relative to immutable original weights. Input logits are h_p(q,x)=theta[q,0]+sum_{j in region} theta[q,p(j)+1] x_j. Output probabilities are O_p(o|C)=product_j Bernoulli(o_j; sigmoid(z[C,p(j)])). One shared p acts on every row of both tables. A returned environment uses identity as its original-relative correct covering; inverse p is a relative undo operation.
+
+## Proposed path likelihood
+For observed physical history H and latent execution trace tau, a complete model would define p_p(H,tau) as the product of input activation probabilities, actually sampled mode/action probabilities, output observation likelihoods at tested expectations, and admissibility indicators for reductions and environmental chronology. Marginal likelihood is sum_tau p_p(H,tau). The environment action response is not known in general, so this requires explicitly specifying which parts are conditioned on and which are modeled. Multiplying selection probabilities for a trace sampled by the same model is NOT automatically a valid learning objective for observations, and can favor arbitrary confident activations.
+
+If a trace is held fixed, the empirical output component is L(p;tau)=-sum_t log O_p(o_t|C_t). This equals the sum over bits and times of Bernoulli NLL. Calling it whole-path likelihood does not add temporal dependencies to a factorized decoder. Reexecuting different policies compares data from different observation distributions, rather than likelihoods of the same history. This was an unresolved confound in the reverted search pilot.
+
+## Junction consistency
+For paths alpha,beta arriving at the SAME ordered pair q, coherent continuation must be F(q) for both (subject to resource availability). Existing execution already enforces this. Equal result C alone does not imply equal successor: (C,B_alpha) and (C,B_beta) may differ. Result-term output semantics nevertheless share the single row z[C,:] in S by architectural choice.
+
+Define a putative shared-term discrepancy J(p)=sum_{alpha,beta:C_alpha=C_beta} D_KL(O_p(.|C_alpha)||O_p(.|C_beta)). Because both references are the SAME parameter row, J(p)=0 for every p. Its gradient and permutation preference are zero. Similarly, a fixed-successor equality check is already satisfied for every admissible p. Adding either cannot fix recovery.
+
+The Universal Explainer's constraint is stronger and empirical: jointly interpreted physical routes ending at a common explanatory state must have compatible final encodings. To implement this as a nontrivial constraint requires independently identified route starts, actual executed transformations, and endpoint encoding hypotheses. It does not follow that different sampled observations must be identical, nor that NF(BA) is an ordered-pair input target. S maps observations to PAIRS and results to term-level action/expectation outputs; identifying these types silently would introduce a new learning rule.
+
+A possible additional endpoint condition would be E_p(.|o_alpha)=E_p(.|o_beta) for independently established equivalent endpoints. But asserting endpoint equivalence solely because an agent happened to activate the same pair is circular. A divergence penalty alone admits collapsed encodings and can erase real distinctions. Independent empirical route constraints or an explicit generative account are needed; no such constraint record is currently supplied by the S+ learner. The paper motivates consistency but does not prescribe this stochastic parameter objective.
+
+## Identifiability
+Even an invertible covering is not necessarily identifiable from finite observations. If two columns have equal values on all observed states, swapping those columns is observationally indistinguishable there, though it changes unseen states. Coherent execution does not break this symmetry unless observed structural routes add distinguishing evidence. Therefore exact recovery of a coordinate permutation cannot be demanded without a separating observation set and a correct hypothesis family. Performance recovery is a different criterion and need not require exact coordinate recovery.
+
+## Conclusion
+The previous conjecture that adding shared-term/junction checks alone would fix S+ was overstated. Parameter sharing and budget-admissible coherent traversal already impose those syntactic constraints. The missing ingredient is a specified empirical relation between physical route endpoints and internal hypotheses that is independent of the very mapping being judged. This study does NOT establish that coherence is useless; it establishes that these proposed extra penalties are redundant or underdetermined in the current implementation. No baseline learning rules changed.
+
+Executable finite checks and native trace audit: research/re_representation/formalize_path_constraints.py. These are finite diagnostics, not machine-verified proofs of the general statements. The algebraic zero-penalty and factorization arguments above hold generally for the defined model.
