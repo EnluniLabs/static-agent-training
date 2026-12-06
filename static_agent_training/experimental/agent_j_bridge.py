@@ -34,6 +34,12 @@ class AgentJBridge(AgentSBridge):
 
 def evaluate(model,tasks,*,seed=0,learning='off',rate=.05,round_limit=64,trace=False,return_weights=False,environment='original'):
  if learning not in ('off','input-evidence','input','empirical'):raise ValueError('Unsupported J bridge learning')
+ from .agent_s_plus_environment import RewiredNumberLine
+ spec=RewiredNumberLine.create() if environment=='rewired-number-line' else environment if isinstance(environment,RewiredNumberLine) else None
+ mapping=None
+ if spec is not None:
+  if model.width!=24 or not model.balanced_input:raise ValueError('Rewired interface requires balanced 24-bit sensors')
+  mapping=spec.permutation;environment='original'
  tasks=tuple(tasks)
  if environment=='grid-2d':
   from .grid_2d_environment import decode
@@ -46,7 +52,7 @@ def evaluate(model,tasks,*,seed=0,learning='off',rate=.05,round_limit=64,trace=F
  validate_evaluation(model.core.base,checked,learning,rate,round_limit)
  from .agent_j_kernels import library
  lib=library();lib.j_clear_links()
- try:return evaluate_native(model,tasks,seed=seed,learning=learning,rate=rate,round_limit=round_limit,trace=trace,return_weights=return_weights,environment=environment,native_library=lib)
+ try:return evaluate_native(model,tasks,seed=seed,learning=learning,rate=rate,round_limit=round_limit,trace=trace,return_weights=return_weights,environment=environment,observation_map=mapping,native_library=lib)
  finally:lib.j_clear_links()
 
 def build(seeds,budgets,rng,config,*,parents,parent=None,kernels=None,mutate_weights=True,inherited_structure=None,reduction_budget=64,max_nodes=256,reduction_seed=None,link_mutation_rate=.05):

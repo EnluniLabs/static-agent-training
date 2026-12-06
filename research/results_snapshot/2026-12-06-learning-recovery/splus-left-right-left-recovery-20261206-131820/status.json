@@ -1,0 +1,1 @@
+{"clock": "global", "condition": "right_then_left", "elapsed": 554.4029579162598, "episodes": 30000, "phase": 0, "pid": 41860, "scores": {"left": 0.5114634146341464, "mixed": 0.2557317073170732, "right": 0.0}, "seed": 2, "status": "stopped", "reason": "User requested stopping; latest per-condition checkpoints retained"}
