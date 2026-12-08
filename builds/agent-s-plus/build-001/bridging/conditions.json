@@ -1,0 +1,62 @@
+{
+  "build": "splus-full-build-001",
+  "conditions": [
+    {
+      "condition": 1,
+      "bridge_lifetime_learning": true,
+      "specialist_lifetime_learning": false,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937",
+      "status": "stopped",
+      "generation": 177
+    },
+    {
+      "condition": 2,
+      "bridge_lifetime_learning": true,
+      "specialist_lifetime_learning": true,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-all-learning-bridge-20261207-023428",
+      "status": "stopped",
+      "target_generations": 1000,
+      "generation": 154
+    },
+    {
+      "condition": 3,
+      "bridge_lifetime_learning": false,
+      "specialist_lifetime_learning": true,
+      "status": "stopped",
+      "target_generations": 1500,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-specialists-learning-bridge-20261207-024547",
+      "generation": 1371
+    },
+    {
+      "condition": 4,
+      "bridge_lifetime_learning": false,
+      "specialist_lifetime_learning": false,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-no-lifetime-bridge-20261207-025851",
+      "status": "stopped",
+      "target_generations": 1000,
+      "generation": 377
+    },
+    {
+      "condition": 5,
+      "variant": "expectation-capable bridge",
+      "bridge_lifetime_learning": true,
+      "specialist_lifetime_learning": false,
+      "bridge_own_expectations": true,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703",
+      "status": "running",
+      "target_generations": 2000,
+      "generation": 362
+    },
+    {
+      "condition": 6,
+      "variant": "expectation-capable bridge",
+      "bridge_lifetime_learning": true,
+      "specialist_lifetime_learning": true,
+      "bridge_own_expectations": true,
+      "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-all-learning-20261207-181523",
+      "status": "stopped",
+      "target_generations": 2000,
+      "generation": 1599
+    }
+  ]
+}

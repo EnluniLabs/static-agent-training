@@ -1,0 +1,1 @@
+{"arms":["z_off","z_empirical","z_both","anonymous_both","mlp_empirical","gru_empirical"],"backend":"full native CPU","protocol":"independent-native-architecture-pilot-v1","scope":"validated bounded pilot, not an architecture-separation theorem","seeds":[101,211,307],"settings":{"cap":32,"episodes":160,"generations":80,"population":48},"workers":2}

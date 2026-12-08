@@ -1,0 +1,15 @@
+{
+  "pid": 53459,
+  "args": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_bridge_experiment",
+    "--resume",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-specialists-learning-bridge-20261207-024547",
+    "--generations",
+    "1500"
+  ],
+  "from_generation": 266,
+  "target_generations": 1500
+}

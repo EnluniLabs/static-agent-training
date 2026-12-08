@@ -1,0 +1,14 @@
+{
+  "checkpoint_generation": 55,
+  "population": 1000,
+  "episodes": 500,
+  "seconds": {
+    "optimized": 16.392738155991537,
+    "previous": 17.213033113002894
+  },
+  "speedup": 1.0500401427269512,
+  "all_scores_counts_and_permutations_exact": true,
+  "evidence_tolerance": 1e-13,
+  "superseded": true,
+  "reason": "Profiling instrumentation returned only the final candidate result; rerunning validation with explicit population length checks."
+}

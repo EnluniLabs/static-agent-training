@@ -1,0 +1,42 @@
+{
+  "pid": 97438,
+  "command": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_bridge_experiment",
+    "--workspace-directory",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-grounded-activation-only-20261208-105950",
+    "--parent-a",
+    "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/left-frozen.json.gz",
+    "--parent-b",
+    "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/right-frozen.json.gz",
+    "--backend",
+    "gpu",
+    "--learning",
+    "off",
+    "--seed",
+    "11",
+    "--population",
+    "1000",
+    "--generations",
+    "2000",
+    "--episodes",
+    "500",
+    "--speciation",
+    "--structure-preset",
+    "baseline"
+  ],
+  "condition": "Grounded frozen specialists; activation-only bridge; all lifetime learning off",
+  "specialists": {
+    "left": {
+      "path": "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/left-frozen.json.gz",
+      "sha256": "d2c6a67863d36084a16f68851fd80385a7f74c424dc42619a93d3f8fec561f84"
+    },
+    "right": {
+      "path": "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/right-frozen.json.gz",
+      "sha256": "c2b5f928f574f0d81cdc447cba70422a9205ae5f7ffea7ad4fa4b40f1ac55f83"
+    }
+  },
+  "directory": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-grounded-activation-only-20261208-105950"
+}

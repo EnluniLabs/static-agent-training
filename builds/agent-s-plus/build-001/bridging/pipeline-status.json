@@ -1,0 +1,7 @@
+{
+  "status": "direct frozen-specialist expectation bridge run; no queue",
+  "condition": 5,
+  "run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703",
+  "pid": 91507,
+  "target_generations": 2000
+}

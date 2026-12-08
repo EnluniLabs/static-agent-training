@@ -1,0 +1,13 @@
+{
+  "population": 1000,
+  "episodes": 500,
+  "checkpoint_generation": 13,
+  "seconds": {
+    "cooperative": 11.685011430003215,
+    "previous": 51.98929730898817
+  },
+  "speedup": 4.449229478329562,
+  "exact_counts_and_permutations": true,
+  "evidence_tolerance": 1e-13,
+  "training_parameters_unchanged": true
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "key": "macdonald2026universal",
+    "authors": "Ryan MacDonald",
+    "title": "The Universal Explainer: Toward a Formal Theory of Explanation",
+    "year": "2026",
+    "venue": "Enluni Labs preprint, July",
+    "url": "",
+    "local": "../../docs/references/MacDonald_The_Universal_Explainer.pdf"
+  },
+  {
+    "key": "macdonald2026engine",
+    "authors": "Ryan MacDonald",
+    "title": "The Coherence Engine: Exploring the Space of Coherent Structures",
+    "year": "2026",
+    "venue": "Enluni Labs preprint, July",
+    "url": "",
+    "local": "../../docs/references/MacDonald_The_Coherence_Engine.pdf"
+  },
+  {
+    "key": "huh2024platonic",
+    "authors": "Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola",
+    "title": "The Platonic Representation Hypothesis",
+    "year": "2024",
+    "venue": "ICML position paper; arXiv:2405.07987",
+    "url": "https://arxiv.org/abs/2405.07987"
+  },
+  {
+    "key": "balestriero2026reasoning",
+    "authors": "Randall Balestriero and Yann LeCun",
+    "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data",
+    "year": "2026",
+    "venue": "arXiv:2611.41696v1",
+    "url": "https://arxiv.org/abs/2611.41696"
+  },
+  {
+    "key": "assran2023ijepa",
+    "authors": "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "year": "2023",
+    "venue": "CVPR; arXiv:2301.08243",
+    "url": "https://arxiv.org/abs/2301.08243"
+  },
+  {
+    "key": "kirkpatrick2017ewc",
+    "authors": "James Kirkpatrick et al.",
+    "title": "Overcoming catastrophic forgetting in neural networks",
+    "year": "2017",
+    "venue": "PNAS; arXiv:1612.00796",
+    "url": "https://arxiv.org/abs/1612.00796"
+  },
+  {
+    "key": "rusu2016progressive",
+    "authors": "Andrei A. Rusu et al.",
+    "title": "Progressive Neural Networks",
+    "year": "2016",
+    "venue": "arXiv:1606.04671",
+    "url": "https://arxiv.org/abs/1606.04671"
+  },
+  {
+    "key": "fernando2017pathnet",
+    "authors": "Chrisantha Fernando et al.",
+    "title": "PathNet: Evolution Channels Gradient Descent in Super Neural Networks",
+    "year": "2017",
+    "venue": "arXiv:1701.08734",
+    "url": "https://arxiv.org/abs/1701.08734"
+  },
+  {
+    "key": "lopezpaz2017gem",
+    "authors": "David Lopez-Paz and Marc'Aurelio Ranzato",
+    "title": "Gradient Episodic Memory for Continual Learning",
+    "year": "2017",
+    "venue": "NeurIPS; arXiv:1706.08840",
+    "url": "https://arxiv.org/abs/1706.08840"
+  },
+  {
+    "key": "enluni2026sharing",
+    "authors": "Enluni Labs",
+    "title": "Coherent bridge context, exact sharing and its limits",
+    "year": "2026",
+    "venue": "Repository mathematical research note, December 6",
+    "url": "https://github.com/EnluniLabs/static-agent-training/blob/b3e79d6/proofs/BRIDGE_CONTEXT_AND_SHARING.md"
+  },
+  {
+    "key": "enluni2026applicability",
+    "authors": "Enluni Labs",
+    "title": "Coherent bridges: compression of applicability mappings",
+    "year": "2026",
+    "venue": "Repository mathematical research note, December 6",
+    "url": "https://github.com/EnluniLabs/static-agent-training/blob/b3e79d6/proofs/BRIDGE_APPLICABILITY.md"
+  },
+  {
+    "key": "enluni2026efficiency",
+    "authors": "Enluni Labs",
+    "title": "Empirical efficiency of coherent bridge sharing",
+    "year": "2026",
+    "venue": "Repository mathematical research note, December 6",
+    "url": "https://github.com/EnluniLabs/static-agent-training/blob/b3e79d6/proofs/BRIDGE_SAMPLE_COMPLEXITY.md"
+  },
+  {
+    "key": "enluni2026generalization",
+    "authors": "Enluni Labs",
+    "title": "Comparative continuation laws: structural context and generalization",
+    "year": "2026",
+    "venue": "Repository mathematical research note, December 6",
+    "url": "https://github.com/EnluniLabs/static-agent-training/blob/b3e79d6/proofs/COHERENCE_COMPARATIVE_GENERALIZATION.md"
+  }
+]

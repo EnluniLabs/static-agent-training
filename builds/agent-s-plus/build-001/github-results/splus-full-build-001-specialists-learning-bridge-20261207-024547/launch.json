@@ -1,0 +1,27 @@
+{
+  "pid": 53193,
+  "args": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_bridge_experiment",
+    "--workspace-directory",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-specialists-learning-bridge-20261207-024547",
+    "--parent-a",
+    "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/left-frozen.json.gz",
+    "--parent-b",
+    "/home/enluni/projects/static-agent-training/builds/agent-s-plus/build-001/bridging/frozen-specialists/right-frozen.json.gz",
+    "--backend",
+    "gpu",
+    "--learning",
+    "global-banks",
+    "--population",
+    "1000",
+    "--generations",
+    "1000",
+    "--episodes",
+    "500",
+    "--seed",
+    "11"
+  ]
+}

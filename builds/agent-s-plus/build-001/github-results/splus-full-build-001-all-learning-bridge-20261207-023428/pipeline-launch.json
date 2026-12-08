@@ -1,0 +1,14 @@
+{
+  "pid": 51804,
+  "args": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_bridge_experiment",
+    "--resume",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-all-learning-bridge-20261207-023428",
+    "--generations",
+    "100"
+  ],
+  "condition": 2
+}

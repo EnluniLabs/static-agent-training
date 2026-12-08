@@ -1,0 +1,48 @@
+{
+  "build_id": "splus-full-build-001",
+  "condition": "frozen specialists; bridge input-only global lifetime learning",
+  "specialist_learning": "off",
+  "bridge_learning": "global-input",
+  "bridge_output_lifetime_learning": "off",
+  "backend": "gpu",
+  "population": 1000,
+  "episodes": 500,
+  "generations": 1000,
+  "seed": 11,
+  "speciation": true,
+  "direction": "mixed",
+  "environment": "original number line -20..20",
+  "feedback_half_life": 10000,
+  "lifetime_inheritance": false,
+  "specialists": {
+    "left": {
+      "covering": "saved final lifetime-adapted covering, materialized and frozen",
+      "frozen_candidate": "builds/agent-s-plus/build-001/bridging/frozen-specialists/left-frozen.json.gz",
+      "frozen_identity": "ae6ea974a3c565a6ba9c6dbcb273b2220b25e6ee1dd7b51d4deb8221195580cd",
+      "output_terms": 25,
+      "pairs": 26,
+      "source": "builds/agent-s-plus/build-001/specialists/left/adapted-champion.json.gz",
+      "source_sha256": "91dbd810d843e232c329f0659e7d66c64b69125da6fa0ca5eab3a1b79ca0e601"
+    },
+    "right": {
+      "covering": "saved final lifetime-adapted covering, materialized and frozen",
+      "frozen_candidate": "builds/agent-s-plus/build-001/bridging/frozen-specialists/right-frozen.json.gz",
+      "frozen_identity": "ceac985b4f1e30a4b10bfce0bb2745bb50c267632a5ac8ad235cc9c904679bf8",
+      "output_terms": 26,
+      "pairs": 38,
+      "source": "builds/agent-s-plus/build-001/specialists/right/adapted-champion.json.gz",
+      "source_sha256": "67b6c8a43846ab0296376b753859dbbc12f20014f82ed9af351eb9d51372e037"
+    }
+  },
+  "source_checksums": {
+    "left": "d2c6a67863d36084a16f68851fd80385a7f74c424dc42619a93d3f8fec561f84",
+    "right": "c2b5f928f574f0d81cdc447cba70422a9205ae5f7ffea7ad4fa4b40f1ac55f83",
+    "static_agent_training/experimental/agent_s_bridge_experiment.py": "9e363c1a09e92fc9f120a5522342b0a1f1fa4e243d9a43bdce4937f03b8fb58b",
+    "static_agent_training/experimental/agent_s_plus_input_bridge.py": "764a8d0cf2df59e4e4258db661876ceeef4ec1b515eecfc38070c3674075f7eb",
+    "static_agent_training/experimental/agent_s_plus_input_bridge_gpu.py": "6cf2fa9dc349727b1f397c81ac10d23f28a753849a9b606c42e8f1ff68cd8553",
+    "static_agent_training/native/evaluate_agent_s_plus_input_bridge.cpp": "0d17f233864ff526b469e54d7521d8f032a81e1f360013897cf7e5ab18c8c126",
+    "static_agent_training/native/evaluate_agent_s_bridge.cpp": "9c2b5a421bdf4ce6d92f796b6cc006219b5d5b0db0a7e28652b6490bed60f785",
+    "static_agent_training/native/agent_s_plus_input_bridge.cu": "799027e813dfba7fdd4090e74f5141c4bbba0594afb6c8ba45b1ac60e4cd5b37"
+  },
+  "validation": "3 bridge input-cover tests plus 24 historical bridge tests passed; 8-candidate 2-generation CUDA smoke completed"
+}

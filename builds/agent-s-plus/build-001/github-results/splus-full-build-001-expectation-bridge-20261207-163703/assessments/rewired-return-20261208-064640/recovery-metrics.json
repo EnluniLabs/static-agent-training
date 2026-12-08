@@ -1,0 +1,11 @@
+{
+  "baseline": 0.4703658536585366,
+  "after_rewired_original": 0.20536585365853657,
+  "final_original": 0.4675609756097561,
+  "absolute_drop_pp": 26.5,
+  "relative_drop_percent": 56.33912367124708,
+  "final_loss_recovered_percent": 98.94155545329038,
+  "first_within_1pp_return_episodes": 5000,
+  "first_baseline_return_episodes": 10000,
+  "recovery_not_monotonic": true
+}

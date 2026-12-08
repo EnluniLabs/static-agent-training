@@ -1,0 +1,27 @@
+{
+  "source": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/all-learning-100000.json.gz",
+  "source_generation": 565,
+  "source_sha256": "162b141c2001c1a2c74e2f08c47d7adcf46bf736ed2707c62ee042d962db07ec",
+  "initial_state": "continued from prior everyone-learning 100000-episode original-world endpoint; no resets",
+  "phase_episodes": 100000,
+  "phases": [
+    "rewired",
+    "return-original"
+  ],
+  "bridge_learning": true,
+  "specialist_learning": true,
+  "checkpoints": [
+    0,
+    100,
+    500,
+    1000,
+    3000,
+    5000,
+    10000,
+    20000,
+    50000,
+    100000
+  ],
+  "evaluation": "820 full-grid tasks per direction x 5 fixed seeds per environment; all learning off",
+  "backend": "native CPU; main evolution unchanged"
+}

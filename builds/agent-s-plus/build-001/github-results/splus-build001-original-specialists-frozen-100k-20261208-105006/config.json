@@ -1,0 +1,1 @@
+{"backend":"native","environment":"original","episodes_per_candidate":100000,"episodes_per_direction":50000,"learning":"off","replay_seeds":{"left":"original-specialists-100k:replay:left","right":"original-specialists-100k:replay:right"},"round_limit":64,"task_seeds":{"left":"original-specialists-100k:left","right":"original-specialists-100k:right"}}

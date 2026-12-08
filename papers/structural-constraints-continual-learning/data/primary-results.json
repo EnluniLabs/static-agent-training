@@ -1,0 +1,26 @@
+[
+  {
+    "condition": "Right-only",
+    "baseline": 0.8117073170731708,
+    "after_exposure": 0.7029268292682926,
+    "after_recovery": 0.8117073170731708,
+    "absolute_degradation_pp": 10.878048780487815,
+    "relative_degradation_pct": 13.401442307692319,
+    "retention_pct": 86.59855769230768,
+    "lost_performance_recovered_pct": 100.0,
+    "recovery_within_one_pp": 500,
+    "first_baseline_match": 10000
+  },
+  {
+    "condition": "Rewired left",
+    "baseline": 0.8117073170731708,
+    "after_exposure": 0.3207317073170732,
+    "after_recovery": 0.8117073170731708,
+    "absolute_degradation_pp": 49.09756097560976,
+    "relative_degradation_pct": 60.48677884615385,
+    "retention_pct": 39.513221153846146,
+    "lost_performance_recovered_pct": 100.0,
+    "recovery_within_one_pp": 5000,
+    "first_baseline_match": 20000
+  }
+]

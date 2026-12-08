@@ -1,0 +1,738 @@
+{
+  "created": "2026-12-08T11:20:37.717169",
+  "note": "Point-in-time results export. Bulk intermediate checkpoints remain local in ignored runs/. Active run continues after this snapshot.",
+  "files": [
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/history.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/history.json",
+      "bytes": 1205100,
+      "sha256": "b9e26d12cb728035cbf3bc0d425c85c9f0ed5e1b9b2b2df5919bc2e023fcd348"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/launch.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/launch.json",
+      "bytes": 852,
+      "sha256": "8e052cfb359656b84e9951f78cbcdd7c568687b7fe33bf0f96830e0ef1848189"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/protocol.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/protocol.json",
+      "bytes": 2023,
+      "sha256": "bb3e4d6e031ec032b24adede77ba1d36b39234b6de886df9b9603753f0ded945"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/report.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/report.json",
+      "bytes": 707,
+      "sha256": "24f555180f0926ee5077c3609b09aeffeb388539e19726093994744165daa8b9"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/latest-resume.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/latest-resume.json",
+      "bytes": 427,
+      "sha256": "1f751433b7a8b5924ccd651f885e65746ef9b173b9a65a15e196c954d918fcbb"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/assessments/brain-scan-20261207-195748/scan.json",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/assessments/brain-scan-20261207-195748/scan.json",
+      "bytes": 117949,
+      "sha256": "7c384f4f85c15a0f8ba7d71d07971aa0ac41f8fd516a36cccb0bd377888c0b74"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/snapshots/01590.json.gz",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/snapshots/01590.json.gz",
+      "bytes": 108949,
+      "sha256": "dc7f39a138982a82b9bfa0e05e36385b2c927297ce1980ce741d0037deb051e5"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-all-learning-20261207-181523/adapted-champions/01599.json.gz",
+      "saved": "splus-full-build-001-expectation-all-learning-20261207-181523/adapted-champions/01599.json.gz",
+      "bytes": 174557,
+      "sha256": "da781bbacdc23ebb177e660c6382e10bf7d2c6a87e186b9d1e9ad170f7351e72"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/history.json",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/history.json",
+      "bytes": 863365,
+      "sha256": "c7438eb608c96bfc3fe89134984d73b2cf77cff796246a5d63e53f7e17df40bd"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/launch.json",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/launch.json",
+      "bytes": 820,
+      "sha256": "1a1f4346187f22f897de12839dc1bcaf24f226dff5884543cb329ea4abc0f4c2"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/protocol.json",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/protocol.json",
+      "bytes": 2221,
+      "sha256": "b63f702e20bc9b4069201ea45fdf32cdb2d672e7d9f2509ab75b8d4f8bb50a1f"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/report.json",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/report.json",
+      "bytes": 662,
+      "sha256": "626425ff8c1d3d0a591d37e72bb22f09a0adadcff05e6f91ebae2f316afa0384"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/latest-resume.json",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/latest-resume.json",
+      "bytes": 417,
+      "sha256": "c9c9db1dbde396ab3504218faa03340e97c62c3b8b6635f6c03f561cb342de84"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/snapshots/01370.json.gz",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/snapshots/01370.json.gz",
+      "bytes": 116514,
+      "sha256": "b3613f42440c64085b779dbd581925a4f13fe0d92108bbca0fbfccaea52afc59"
+    },
+    {
+      "source": "runs/splus-full-build-001-specialists-learning-bridge-20261207-024547/adapted-champions/01371.json.gz",
+      "saved": "splus-full-build-001-specialists-learning-bridge-20261207-024547/adapted-champions/01371.json.gz",
+      "bytes": 157089,
+      "sha256": "cd0b5207a1596757a942e9cbf414cd3e26b1431fe5c364c5d5514d2bcc57748f"
+    },
+    {
+      "source": "runs/splus-full-build-001-grounded-activation-only-20261208-105950/history.json",
+      "saved": "splus-full-build-001-grounded-activation-only-20261208-105950/history.json",
+      "bytes": 40579,
+      "sha256": "8dffd03f2e4cde2b05416d976fa1d0717c14288c11ad16171a7bedc6405b05ae"
+    },
+    {
+      "source": "runs/splus-full-build-001-grounded-activation-only-20261208-105950/launch.json",
+      "saved": "splus-full-build-001-grounded-activation-only-20261208-105950/launch.json",
+      "bytes": 1480,
+      "sha256": "79b26921d6d5267a49c1b1cb046769e612c93e4420a162675da64358bbcac396"
+    },
+    {
+      "source": "runs/splus-full-build-001-grounded-activation-only-20261208-105950/report.json",
+      "saved": "splus-full-build-001-grounded-activation-only-20261208-105950/report.json",
+      "bytes": 653,
+      "sha256": "fdcfd1e1e0e9d40641f132fb78110e8da69e027e742a8701c1411e57fa4ead97"
+    },
+    {
+      "source": "runs/splus-full-build-001-grounded-activation-only-20261208-105950/snapshots/00100.json.gz",
+      "saved": "splus-full-build-001-grounded-activation-only-20261208-105950/snapshots/00100.json.gz",
+      "bytes": 46218,
+      "sha256": "4c6e268b3ebdaf3ee8677191ab1e5245ac0c4db72773cf71387b8446dd55b0ab"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/history.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/history.json",
+      "bytes": 91678,
+      "sha256": "81e95c103da28d47208ddb348257bf456efac13fe2724176d1a497b71de34c53"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/launch.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/launch.json",
+      "bytes": 940,
+      "sha256": "b14c3043b2fc26785bb083056cba7cafd9f913f9ce65b63f01bc0efe5cb1819f"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/protocol.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/protocol.json",
+      "bytes": 2730,
+      "sha256": "d843deff7aa8e0a1b5e72ce0c95e96e6b1eb8d3907d5ef5edf1d69120182db6f"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/report.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/report.json",
+      "bytes": 662,
+      "sha256": "09d0e5cb4475da55a41335b6f61e646fc4c3ef8edf2feb0ef6c0db2be6aecf58"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/validation.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/validation.json",
+      "bytes": 1074,
+      "sha256": "8a1f2aa8d7bc22624597fa2bff0be6dccc69b6cf045712319e19b1bea3d7bfe3"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/optimization-resume.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/optimization-resume.json",
+      "bytes": 700,
+      "sha256": "8712b667ff441007267ce5056b8b57bf0f71e61ad79b37dd388bf34a4031a101"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/cooperative-optimization-validation.json",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/cooperative-optimization-validation.json",
+      "bytes": 313,
+      "sha256": "d127338320a07638357783964e8da69978f71d0526a9c8ab6f61dec3c24fbc99"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/snapshots/00170.json.gz",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/snapshots/00170.json.gz",
+      "bytes": 43814,
+      "sha256": "30f6fc5132eaa925e35870f3d2d8f375236a7d0f7cdee4e7d3eb5f96a94329ef"
+    },
+    {
+      "source": "runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/adapted-champions/00177.json.gz",
+      "saved": "splus-full-build-001-frozen-specialist-bridge-20261207-011937/adapted-champions/00177.json.gz",
+      "bytes": 50444,
+      "sha256": "d8ead0d69e4fd81a9ce373b2ca8934452a2fe939d510ecc356c4834be4f0f594"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/summary.json",
+      "saved": "splus-grounded-smoke-20261206/summary.json",
+      "bytes": 23369,
+      "sha256": "13cfccbe7c8ef005c0190d9b202375fee7a0a1aa2e168889a4cc180d944f0faf"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/REPORT.md",
+      "saved": "splus-grounded-smoke-20261206/REPORT.md",
+      "bytes": 1429,
+      "sha256": "909e77a84ba7be9014aa3f85f675fcbaf3c8be1d6117df95f8560128a49c2f18"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/config.json",
+      "saved": "splus-grounded-smoke-20261206/config.json",
+      "bytes": 1288,
+      "sha256": "658d5bc3d70f6e0645d8a9db28e9d6f9283b9fa5526b732bed9c86d5e901f059"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/results.json",
+      "saved": "splus-grounded-smoke-20261206/results.json",
+      "bytes": 23266,
+      "sha256": "1a44f86a76e04a27078a765f28ae1ea72924da84089bec0f39cd126e10809af1"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/baseline.json",
+      "saved": "splus-grounded-smoke-20261206/baseline.json",
+      "bytes": 35,
+      "sha256": "f1b81cd89cdc32983c11e7d664227ad095921dca779e026a915063ca53b4aedc"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/grounding-history.json",
+      "saved": "splus-grounded-smoke-20261206/grounding-history.json",
+      "bytes": 93,
+      "sha256": "484d43cf052a7e5857ea73f1aea6d6cd2cb52324771b4f9d4732e71ace489404"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/ungrounded-baseline.json",
+      "saved": "splus-grounded-smoke-20261206/ungrounded-baseline.json",
+      "bytes": 36,
+      "sha256": "d7da6b66df565b420569402e63f5fa573a60ed8e0263c2192cd86b3c96bb43dd"
+    },
+    {
+      "source": "runs/splus-grounded-smoke-20261206/status.json",
+      "saved": "splus-grounded-smoke-20261206/status.json",
+      "bytes": 35,
+      "sha256": "58b9ba1d148b2c068f5b810468e6756ad0cb6c22990ce687c42c34da03f8349b"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/history.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/history.json",
+      "bytes": 145892,
+      "sha256": "ca53263aa4d29f54622126bd3b851483eca0751217a237ca6d337fad17235a0d"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/launch.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/launch.json",
+      "bytes": 802,
+      "sha256": "b8da905244295dcd5549281407264d79467e93f621e8013d0f998992a7a2246d"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/protocol.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/protocol.json",
+      "bytes": 1421,
+      "sha256": "bb13d2e221318f9701254c729929fc4dc767d4ea894f29ddd2f91feb38f5392a"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/report.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/report.json",
+      "bytes": 653,
+      "sha256": "8c8a977d693aaa571fecf9206b6620ed064fb046559a87a79251d060feed578f"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/summary.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/summary.json",
+      "bytes": 1667,
+      "sha256": "9ec83993307a10acb55ecf716c45013e2e5a18ba3b64f9a1250adb0d23a1ff21"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/history.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/history.json",
+      "bytes": 1218,
+      "sha256": "226deea263906921a9d35e3f7cacd6639ece8a105693b1083b6ae669d8930024"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/config.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/config.json",
+      "bytes": 936,
+      "sha256": "8d2067885a39fabf037d3c79edbfac765e8189411cb71ffee0cf8496c54b0d31"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/run_assessment.py",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/run_assessment.py",
+      "bytes": 3270,
+      "sha256": "c22639216dca3492c3d0a301bfc5f9342320890e6711bc5197659799007f4928"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/status.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-041420/status.json",
+      "bytes": 76,
+      "sha256": "ee121a192ba5b077a220db3e337715ceb8e329d3496821b40df3dff281ab5f89"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/summary.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/summary.json",
+      "bytes": 2624,
+      "sha256": "ac3b3e950d9ca1be53fff62d75a3b383d75efab3ad7c5d6de793b4a858cec2be"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/history.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/history.json",
+      "bytes": 1224,
+      "sha256": "0080c9fd66ae07eb351f7b5fb00483f5f2e38b78864090d7d957c5ae25e3f76c"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/REPORT.md",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/REPORT.md",
+      "bytes": 853,
+      "sha256": "1f5e46d0481a736f5f682350be61b53c09d76580ea3a22216b10104978134172"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/config.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/config.json",
+      "bytes": 769,
+      "sha256": "d5eb659e433937c9a0eee172a959c7c6ec41aeb6a9ab1b7d9ad5a44d6239941a"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/run_assessment.py",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/run_assessment.py",
+      "bytes": 3270,
+      "sha256": "c22639216dca3492c3d0a301bfc5f9342320890e6711bc5197659799007f4928"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/status.json",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/assessments/specialist-learning-20261207-035505/status.json",
+      "bytes": 116,
+      "sha256": "610f64a33a24dd2ce489569da09f34f8765fd19310c7c8f9cc895e0473bfced6"
+    },
+    {
+      "source": "runs/splus-full-build-001-no-lifetime-bridge-20261207-025851/snapshots/00370.json.gz",
+      "saved": "splus-full-build-001-no-lifetime-bridge-20261207-025851/snapshots/00370.json.gz",
+      "bytes": 50668,
+      "sha256": "94d2d3e2da8e7e13a0552ac15bac5457654b00c4c2d2d17926485eb0216c3876"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/history.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/history.json",
+      "bytes": 1484251,
+      "sha256": "fc96897409c566a3e77a2e669da9dcac3e99b1ea16f3412398eadb397dd21a0d"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/launch.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/launch.json",
+      "bytes": 817,
+      "sha256": "d563af29e9527cbbc930ee084e96f5e97abd89a6d8c1e06532e80faad32fc244"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/protocol.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/protocol.json",
+      "bytes": 2094,
+      "sha256": "f9cee1a75fdbd0a5a46bd2d6595f5b0504df83a1e101c0515dbc4077c6ff100e"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/result.json.gz",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/result.json.gz",
+      "bytes": 262760,
+      "sha256": "77512e91712a3c7d2a242815aeb60025ea4d45b68eb9bb967d5ebd2aaf584e83"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/report.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/report.json",
+      "bytes": 682,
+      "sha256": "712435a750611d191e53477b548fb1323b2e8eaadd5abc78b0c7087e9a8ccdf3"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/merged-candidate.json.gz",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/merged-candidate.json.gz",
+      "bytes": 104973,
+      "sha256": "6814e8ef3d4ab3008081cee8e64902049fa47c401a72cb17755b7f46613cf5c4"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/merged-assessment.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/merged-assessment.json",
+      "bytes": 138,
+      "sha256": "6f2bbc20712bf8f24f787bb359d81b5d70f5b58bd17fa739b129d189bbeeafa6"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/latest-resume.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/latest-resume.json",
+      "bytes": 420,
+      "sha256": "d6f879ce2a50ec942716026c5d533ef87790163d14cbb5d0306e773714051ba7"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/REPORT.md",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/REPORT.md",
+      "bytes": 1245,
+      "sha256": "fdadb2fccda92fb87a10bd6a912b7aa8b5fc766cf4f3acc554dc4b89020a025c"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/results.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/results.json",
+      "bytes": 12254,
+      "sha256": "dacbe2f72384c1410f4b82d8618a55be38e4211f739fee5dabd1baf5bb984302"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/examples.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/bridge-usage-20261207-175214/examples.json",
+      "bytes": 57083,
+      "sha256": "6e729c3aa000e7df4822ea2568a7add1449b25f8bd0114dc81aafa3f8ab228eb"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/summary.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/summary.json",
+      "bytes": 3154,
+      "sha256": "abbdfbb55300884d64a5f971dc20d47fe02b65c88bb7f5ab55da028bc7362527"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/history.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/history.json",
+      "bytes": 2977,
+      "sha256": "8a9ec0ed2fa8cf103d16f0c969df86e8f8b0fc269bd202dc3f8c2c92fb811bb0"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/REPORT.md",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/REPORT.md",
+      "bytes": 864,
+      "sha256": "28bb884f61299137b4b6511752cba72a55c29e9212fc3646c4d76d518b330925"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/config.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/config.json",
+      "bytes": 958,
+      "sha256": "b65b6ca6c37435ad3c84ffe6dddfccc4433a70f7506434d5497ebb8138fd0e2a"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/run_assessment.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/run_assessment.py",
+      "bytes": 2838,
+      "sha256": "45a596cba6f5831894d977fc30ee1e4a028164fdc8ac2f73f92a7814b945755f"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/status.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/matched-all-learning-20261208-064201/status.json",
+      "bytes": 60,
+      "sha256": "a5b2711290456f689f2d15c2653264e5d528b92afe0b82a52c170ffa9f292dfe"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/summary.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/summary.json",
+      "bytes": 1912,
+      "sha256": "951393fc7c9651bbcb5f23dbb8009caa46f37b1a8345b524e7dfb88a6fa0ead2"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/history.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/history.json",
+      "bytes": 1750,
+      "sha256": "413c8f0614b4a026c7a6116f85f93f8049650e4f6260cfe9ef346971aca545ff"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/REPORT.md",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/REPORT.md",
+      "bytes": 1232,
+      "sha256": "eb9ba150a120fa5e1ffa61aa15cc013887349bbba1b289c37bbcd2848ff3134e"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/config.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/config.json",
+      "bytes": 923,
+      "sha256": "68a2afe68cca3e5a8937cf94996ec98640de1b728963507a0c3a4fdd261e89f9"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/run_assessment.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/run_assessment.py",
+      "bytes": 2818,
+      "sha256": "a9947e77b456c8d69c05ae2b0cf4cb41843562f31a4cdfda64f332eff6275990"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation-hashes.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation-hashes.json",
+      "bytes": 557,
+      "sha256": "fca96a7a2cf5239d893b99b48a9abe085bb7940d5594078300bfdb92179f29c2"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/status.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/status.json",
+      "bytes": 60,
+      "sha256": "d1a08b9b04bf993364d8b855396f88247e347538c60dbe1d4ebd2236b6d2a3a0"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/summary.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/summary.json",
+      "bytes": 5256,
+      "sha256": "f2d26d70734760969d55416d0431e6bd849126cc3d4d66f1ea3e9f3a2ae62481"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/history.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/history.json",
+      "bytes": 4981,
+      "sha256": "f471ec317ce2e996ae2e0cfdc2af287bfcb4474224db5bfd657059254fbf0536"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/REPORT.md",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/REPORT.md",
+      "bytes": 2325,
+      "sha256": "52b60df463fe3091cc217b66fbde3ed2e413e5de3e79a06bb17e5a1377c73263"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/config.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/config.json",
+      "bytes": 847,
+      "sha256": "b540c9526e46be27cb9ce3699c694ff2b0982596f9ffcc81daacad54859c0932"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/run_assessment.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/run_assessment.py",
+      "bytes": 2895,
+      "sha256": "286505e15e9906935dca1b023f7f89b4ee55dbc600749aedf0559abc87eef70e"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/recovery-metrics.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/recovery-metrics.json",
+      "bytes": 374,
+      "sha256": "fc9cc29bb0885ae2af90bde5c2532a8975405dcacfae1ef5a8b8ff0573d6dc8c"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/rewired-environment.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/rewired-environment.json",
+      "bytes": 382,
+      "sha256": "f1eb3651eb2aff6c6f0e4a68de6e83600c35fe4d844e8f9c568993d9fb9662eb"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/status.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/status.json",
+      "bytes": 60,
+      "sha256": "7fb3e418c4ebfe9790c78a4f9176bab0593cc1e9bd99a181c7077af49f67dced"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/implementation/tests/test_agent_s_expectation_bridge.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/implementation/tests/test_agent_s_expectation_bridge.py",
+      "bytes": 7975,
+      "sha256": "8ac0a881fca6b50b09785e551ba77b9ae75f37462ee3ded47b79982b7616d3bc"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/implementation/static_agent_training/experimental/agent_s_expectation_bridge.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/rewired-return-20261208-064640/implementation/static_agent_training/experimental/agent_s_expectation_bridge.py",
+      "bytes": 7947,
+      "sha256": "ea84cbfac960240754bf846b941feaf42d6946e4cd5bc79b8a6ec1894150ed44"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/summary.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/summary.json",
+      "bytes": 3136,
+      "sha256": "9e99899214e56b585465bb410a1abe8f6b14a1b3b6a3a217a6ae0ce15f04573b"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/history.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/history.json",
+      "bytes": 2943,
+      "sha256": "688fdc6149e749baf8f5e289161ecb676532478e62a41a11410bf816784ac4da"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/REPORT.md",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/REPORT.md",
+      "bytes": 1242,
+      "sha256": "4f401136b2d665a001c079864c6bf344c48f6c69c2b2a4d3be00159eed25caae"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/config.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/config.json",
+      "bytes": 1109,
+      "sha256": "8dd662140e607b998a7d288e06a5075a4c8fe8be9f9145dfd29dfaeb88271dd5"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/run_assessment.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/run_assessment.py",
+      "bytes": 3350,
+      "sha256": "d3ba065f1d64150f3f9f69a711a0d7cd1004463ed308532dc8fe0f203cf779fc"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/status.json",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/extension-100000-20261207-180447/status.json",
+      "bytes": 59,
+      "sha256": "ad19e3792c0b8595482435d26b084e845037356eea23704b3a432da63f7909a3"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation/static_agent_training/experimental/agent_s_expectation_bridge_gpu.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation/static_agent_training/experimental/agent_s_expectation_bridge_gpu.py",
+      "bytes": 7012,
+      "sha256": "ab0ddc1c2340781d5d5a4d7d2517a81293436551ab1052965ce350b81c8ae188"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation/static_agent_training/experimental/agent_s_expectation_bridge.py",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/assessments/all-learning-20261207-180154/implementation/static_agent_training/experimental/agent_s_expectation_bridge.py",
+      "bytes": 7569,
+      "sha256": "8f8d8adb6aa7c623474bf5d54faf4289f1e445afd6458a98c8d5209cb6101533"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/snapshots/02000.json.gz",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/snapshots/02000.json.gz",
+      "bytes": 104973,
+      "sha256": "f8de87f31124146f1a798072bbf3cf19fa3b8fa5dae60927bfd560aa341bb66f"
+    },
+    {
+      "source": "runs/splus-full-build-001-expectation-bridge-20261207-163703/adapted-champions/02000.json.gz",
+      "saved": "splus-full-build-001-expectation-bridge-20261207-163703/adapted-champions/02000.json.gz",
+      "bytes": 165112,
+      "sha256": "a0889850f533c1c6740355d16f7f8814b929933b32d236219cf687692568a18f"
+    },
+    {
+      "source": "runs/splus-build001-original-specialists-frozen-100k-20261208-105006/run.py",
+      "saved": "splus-build001-original-specialists-frozen-100k-20261208-105006/run.py",
+      "bytes": 1922,
+      "sha256": "c07d878a3b0a00e076a5ff79dff2e866d098230575ed134637296e618959280d"
+    },
+    {
+      "source": "runs/splus-build001-original-specialists-frozen-100k-20261208-105006/historical-seed11-bridge-recheck.json",
+      "saved": "splus-build001-original-specialists-frozen-100k-20261208-105006/historical-seed11-bridge-recheck.json",
+      "bytes": 53,
+      "sha256": "786fd5b0a25fb09a21e29f5515ea350a05dc3abe1352a924d90cf888000a61f0"
+    },
+    {
+      "source": "runs/splus-build001-original-specialists-frozen-100k-20261208-105006/config.json",
+      "saved": "splus-build001-original-specialists-frozen-100k-20261208-105006/config.json",
+      "bytes": 353,
+      "sha256": "05ae39574ed63e21355b0b16883a9d675a8a30123da0584909cd7fae18e96794"
+    },
+    {
+      "source": "runs/splus-build001-original-specialists-frozen-100k-20261208-105006/results.json",
+      "saved": "splus-build001-original-specialists-frozen-100k-20261208-105006/results.json",
+      "bytes": 661,
+      "sha256": "97535bc7c7909af35725fb2e7fe8493cb665f426f6d1b345bbed2ec01bca3832"
+    },
+    {
+      "source": "runs/splus-build001-original-specialists-frozen-100k-20261208-105006/status.json",
+      "saved": "splus-build001-original-specialists-frozen-100k-20261208-105006/status.json",
+      "bytes": 76,
+      "sha256": "05b3880efb8f05d3a82a894a3f12c540371d601c2f7e810f7a856877ffca4133"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/history.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/history.json",
+      "bytes": 98073,
+      "sha256": "eb37d271dcd19623e1fd0f7220476eb87fb5363c9310b29e8b6df731d9e1b6d3"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/launch.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/launch.json",
+      "bytes": 928,
+      "sha256": "ec01275a4b3f1be5a893bbcbe284bd9a7c0f5c822adc8d6c29c545700f61645e"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/profile-before-optimization.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/profile-before-optimization.json",
+      "bytes": 131,
+      "sha256": "5d33bf2f1afc75b73c73c2bf16d71d97c28570fc27c39aca35c51a1738a03943"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/protocol.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/protocol.json",
+      "bytes": 2462,
+      "sha256": "3e8315beb138e18e9b05792abbdceccb014bca4aa782195ee28ac9fe633d18c3"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/all-learning-optimization-validation-final.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/all-learning-optimization-validation-final.json",
+      "bytes": 360,
+      "sha256": "97b11ea1fb7ef5f14442f7a0c942beea735364170acc3b2dbd375ce6b756059b"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/report.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/report.json",
+      "bytes": 660,
+      "sha256": "21261e36182dcdff731884a57a0603ad29589e796ac4bad2893e42f0858aa471"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/pipeline-launch.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/pipeline-launch.json",
+      "bytes": 370,
+      "sha256": "0892120847a85bedd8950501751608426d6000a8aa5d4f45a196a301bb3d63d9"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/validation.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/validation.json",
+      "bytes": 255,
+      "sha256": "04e54354032e389184c6676f2b625cf7bd96e8f443d53ce8f8fc09b97f3082bd"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/warp-optimization-validation.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/warp-optimization-validation.json",
+      "bytes": 449,
+      "sha256": "f2f7936a784722e68c097f177965e13592f9683b8a7095ff0f457b7c9a5cf986"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/latest-resume.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/latest-resume.json",
+      "bytes": 783,
+      "sha256": "00e73df96bf4c35398dbb71a405fc6be85ef86f6ba177edaec9caf59aa19d910"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/all-learning-optimization-validation.json",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/all-learning-optimization-validation.json",
+      "bytes": 448,
+      "sha256": "135e6408bd47e67892951993950a3736903631d9644195965740f2e604f58496"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/snapshots/00150.json.gz",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/snapshots/00150.json.gz",
+      "bytes": 55365,
+      "sha256": "dc7d76cee4766e3a2e42bf3e5fe13cf78ffc8e26efdbd716a1bf2b1ffa1f3ce0"
+    },
+    {
+      "source": "runs/splus-full-build-001-all-learning-bridge-20261207-023428/adapted-champions/00154.json.gz",
+      "saved": "splus-full-build-001-all-learning-bridge-20261207-023428/adapted-champions/00154.json.gz",
+      "bytes": 121514,
+      "sha256": "2d9cee9592741d7282cc6228c520351190e05f7d70d43633eee43414be063c4c"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/summary.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/summary.json",
+      "bytes": 247037,
+      "sha256": "1f48a7c18ee3195da43a19b14c4c154042c97e94c6e377effa2e8bb4d24239fd"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/REPORT.md",
+      "saved": "splus-grounded-bank-clock-20261206-133532/REPORT.md",
+      "bytes": 1432,
+      "sha256": "ac8209d3d9627e1fc50aaf9aa2409b126c941f0c912b9b407bd9b3e58f1cb2c7"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/config.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/config.json",
+      "bytes": 1336,
+      "sha256": "2e6d3bf4c5e477ba8df6fab5e4abecc66d09a80b02db8913523148b8453d4408"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/results.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/results.json",
+      "bytes": 246932,
+      "sha256": "8da8bcad25ee7b7a98ac405a88342c4395519d8f9aaaa130484a673e1f5389e8"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/baseline.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/baseline.json",
+      "bytes": 37,
+      "sha256": "5795e6fc9bf29941f3e70dbab191844f1525e5a6c5ceb3eb68287dc8894c427f"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/grounding-history.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/grounding-history.json",
+      "bytes": 961,
+      "sha256": "ac9585542b5673c9b7d54cb218bf11275e2733f5c4b6668061b09162b0ac4af8"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/ungrounded-baseline.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/ungrounded-baseline.json",
+      "bytes": 36,
+      "sha256": "d7da6b66df565b420569402e63f5fa573a60ed8e0263c2192cd86b3c96bb43dd"
+    },
+    {
+      "source": "runs/splus-grounded-bank-clock-20261206-133532/status.json",
+      "saved": "splus-grounded-bank-clock-20261206-133532/status.json",
+      "bytes": 35,
+      "sha256": "7aa6f80c4ee75b694049e516048d484811206c5ee435fd08bb7a4a552b86f78c"
+    }
+  ]
+}

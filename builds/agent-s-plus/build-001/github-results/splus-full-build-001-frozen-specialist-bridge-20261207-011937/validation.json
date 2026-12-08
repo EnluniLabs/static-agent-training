@@ -1,0 +1,37 @@
+{
+  "new_input_bridge_tests": 5,
+  "historical_bridge_tests": 24,
+  "status": "passed",
+  "checks": [
+    "native CPU/CUDA statistics, operator and evidence parity",
+    "continued-state CPU/CUDA parity",
+    "zero-rate frozen equivalence",
+    "direct feedback evidence reconstruction",
+    "specialist and bridge-output immutability",
+    "source specialist file SHA-256 unchanged"
+  ],
+  "first_completed_generation": {
+    "best": 0.248,
+    "budget_failures": 515049,
+    "champion_cover_updates": 5928,
+    "champion_moved_coordinates": 24,
+    "champion_tested_predictions": 11339,
+    "correct_predictions": 12,
+    "generation": 1,
+    "held_out": 0.236,
+    "held_out_after_lifetime": 0.21,
+    "held_out_frozen": 0.236,
+    "held_out_left": 0.246,
+    "held_out_right": 0.214,
+    "logical_beta_steps": 106426878,
+    "mean": 0.193798,
+    "mean_output_terms": 11.635,
+    "mean_repertoire": 14.811,
+    "output_terms": 16,
+    "predictions": 11420229,
+    "repertoire": 19,
+    "size_failures": 1594917,
+    "species_count": 8,
+    "unmapped_results": 256
+  }
+}

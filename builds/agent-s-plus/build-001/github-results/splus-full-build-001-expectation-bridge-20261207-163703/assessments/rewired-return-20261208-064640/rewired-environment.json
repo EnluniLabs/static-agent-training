@@ -1,0 +1,1 @@
+{"action_encoding_seed":0,"action_limit":12,"action_policy":"batch","encoding_seed":20261204,"name":"rewired-number-line","permutation":[6,15,22,23,10,3,20,17,18,1,14,13,8,5,2,9,4,19,0,21,16,7,12,11],"physics":"original bounded -20..20 number line","regions":2,"schema_version":"crt-splus-rewired-number-line-v1","sensor":"balanced position/displacement/four neighbors","width":24}

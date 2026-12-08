@@ -1,0 +1,26 @@
+{
+  "build_id": "splus-full-build-001",
+  "condition": 4,
+  "condition_name": "no lifetime learning anywhere; bridge evolution only",
+  "bridge_learning": "off",
+  "specialist_learning": "off",
+  "backend": "gpu",
+  "population": 1000,
+  "episodes": 500,
+  "generations": 1000,
+  "seed": 11,
+  "speciation": true,
+  "direction": "mixed",
+  "environment": "original number line -20..20",
+  "initial_state": "same archived final adapted specialists, completely frozen; fresh seed-11 bridge population",
+  "evolution": "bridge structures, input mappings and internal target distributions; specialists excluded from mutation",
+  "fitness": "task goal success; no self-scoring bonus",
+  "source_checksums": {
+    "left": "d2c6a67863d36084a16f68851fd80385a7f74c424dc42619a93d3f8fec561f84",
+    "right": "c2b5f928f574f0d81cdc447cba70422a9205ae5f7ffea7ad4fa4b40f1ac55f83",
+    "static_agent_training/experimental/agent_s_bridge_experiment.py": "3b4d694404e38eb9aaee3f39fdf93103bfa7dc26a60b3466cf5125b5dddd87f9",
+    "static_agent_training/experimental/agent_s_bridge_population_eval.py": "7c5ca46c6c3d5703bb73de6d8bcfb438ccb5e494ffdd090224b6bda2c73626a1",
+    "static_agent_training/experimental/agent_s_bridge_resident.py": "d3377f60bf64e206f06de3fa588dde9db4813de57e6aed1b6bbcd26a9a353597",
+    "static_agent_training/native/agent_s_bridge_resident.cu": "3d5b88983ee95fd6abd9ae59edaaf4f64fb83201ffc54fdb35dadf779279f125"
+  }
+}

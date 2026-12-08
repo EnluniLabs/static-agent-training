@@ -1,0 +1,30 @@
+{
+  "source": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703/adapted-champions/00565.json.gz",
+  "source_generation": 565,
+  "source_sha256": "1d118eee96acec242c9e046d40116fadf52b56e000d8a908f4e5dc991a047cef",
+  "initial_state": "already adapted champion; bridge permutation and evidence preserved, no weights reset",
+  "adaptation_episodes": 100000,
+  "checkpoints": [
+    0,
+    500,
+    1000,
+    5000,
+    10000,
+    20000,
+    50000,
+    100000
+  ],
+  "arms": [
+    "bridge-only",
+    "all-learning"
+  ],
+  "bridge_learning": true,
+  "specialist_learning": {
+    "bridge-only": false,
+    "all-learning": true
+  },
+  "evaluation": "full -20..20 grid, 820 tasks per direction x 5 replay seeds, all learning off",
+  "adaptation": "matched mixed-direction tasks from seed-11 training goals, same chunk replay seeds",
+  "backend": "native CPU; main GPU evolution unchanged",
+  "evolution": false
+}

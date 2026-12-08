@@ -1,0 +1,30 @@
+ M papers/structural-constraints-continual-learning/main.tex
+ M research/re_representation/splus_bank_clock_test.py
+ M static_agent_training/experimental/agent_s_plus_training.py
+?? builds/
+?? docs/AGENT_S_PLUS_GPU_LIFETIME_LEARNING.md
+?? papers/structural-constraints-continual-learning/README.md
+?? papers/structural-constraints-continual-learning/architecture.tex
+?? papers/structural-constraints-continual-learning/archive/
+?? papers/structural-constraints-continual-learning/build_figures.py
+?? papers/structural-constraints-continual-learning/build_manuscript.py
+?? papers/structural-constraints-continual-learning/data/
+?? papers/structural-constraints-continual-learning/draft.md
+?? papers/structural-constraints-continual-learning/figures/
+?? papers/structural-constraints-continual-learning/manuscript.md
+?? papers/structural-constraints-continual-learning/references.json
+?? papers/structural-constraints-continual-learning/references.md
+?? papers/structural-constraints-continual-learning/verify_paper.py
+?? research/re_representation/agent_s_plus_learning_reference.cu
+?? research/re_representation/diagnose_grounding_damage.py
+?? research/re_representation/grounded_evolved_directional_recovery.py
+?? research/re_representation/grounded_rewired_left_recovery.py
+?? static_agent_training/experimental/agent_s_plus_learning_gpu.py
+?? static_agent_training/experimental/agent_s_rewired_gpu.py
+?? static_agent_training/native/agent_s_frozen_rewired.cu
+?? static_agent_training/native/agent_s_plus_learning.cu
+?? static_agent_training/native/agent_s_plus_learning_cached_costs.cu
+?? static_agent_training/native/agent_s_plus_learning_coalesced.cu
+?? static_agent_training/native/agent_s_plus_learning_cooperative.cu
+?? static_agent_training/native/agent_s_plus_learning_cooperative_rewired.cu
+?? tests/test_agent_s_plus_learning_gpu.py

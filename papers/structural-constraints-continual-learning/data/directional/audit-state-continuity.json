@@ -1,0 +1,9 @@
+{
+  "ground_state_copied_exactly": true,
+  "control_same_grounding": true,
+  "exposure_to_return_no_reset": true,
+  "immutable_source_throughout": true,
+  "ret10_permutation_equals_ground": false,
+  "ret10_evidence_equals_ground": false,
+  "source_hash_matches": true
+}

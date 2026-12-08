@@ -1,0 +1,331 @@
+{
+  "snapshot_date": "2026-12-06",
+  "base_commit": "b3e79d6129090fbf37cceb73b6146f2870d224a2",
+  "working_tree_changes": " M research/re_representation/splus_bank_clock_test.py\n M static_agent_training/experimental/agent_s_plus_training.py\n?? docs/AGENT_S_PLUS_GPU_LIFETIME_LEARNING.md\n?? papers/structural-constraints-continual-learning/archive/\n?? research/re_representation/agent_s_plus_learning_reference.cu\n?? research/re_representation/diagnose_grounding_damage.py\n?? research/re_representation/grounded_evolved_directional_recovery.py\n?? research/re_representation/grounded_rewired_left_recovery.py\n?? static_agent_training/experimental/agent_s_plus_learning_gpu.py\n?? static_agent_training/experimental/agent_s_rewired_gpu.py\n?? static_agent_training/native/agent_s_frozen_rewired.cu\n?? static_agent_training/native/agent_s_plus_learning.cu\n?? static_agent_training/native/agent_s_plus_learning_cached_costs.cu\n?? static_agent_training/native/agent_s_plus_learning_coalesced.cu\n?? static_agent_training/native/agent_s_plus_learning_cooperative.cu\n?? static_agent_training/native/agent_s_plus_learning_cooperative_rewired.cu\n?? tests/test_agent_s_plus_learning_gpu.py\n",
+  "artifacts": [
+    {
+      "path": "data/right-evolution-history-through-944.json",
+      "bytes": 476559,
+      "sha256": "06f31d867e7f66c91e537dac262ce1301c82def76ae9457abc9f08e13264f1e8"
+    },
+    {
+      "path": "data/left-evolution-history-through-860.json",
+      "bytes": 435009,
+      "sha256": "aefe377a4cbd334fd109df89efadf3dbb533831ba23a3288696e93c933e12ab1"
+    },
+    {
+      "path": "data/training-snapshot.json",
+      "bytes": 1210,
+      "sha256": "feb3275a18664030f06ae5b49b28bf43bf32134aa831cbb4ed56f00affb084dc"
+    },
+    {
+      "path": "data/directional/summary.json",
+      "bytes": 14451,
+      "sha256": "09ab533befd262d301cf65f54d134dc62865ccf7367361610c1e9f614cc2ba76"
+    },
+    {
+      "path": "data/directional/grounded-baseline.json",
+      "bytes": 83,
+      "sha256": "4c902fc8591634cef045371060326ac726f4a2ada0e277b263799c77ca0e6199"
+    },
+    {
+      "path": "data/directional/right_then_left-history.json",
+      "bytes": 6793,
+      "sha256": "bbc020ea8d18f1ac95f9baca7c0b3f45075a38321451adb449b9689a82a39ea1"
+    },
+    {
+      "path": "data/directional/config.json",
+      "bytes": 888,
+      "sha256": "d80aa899793e9bf3c797a05d867b14434b686d6f3622f9a82492bfff83d14ef4"
+    },
+    {
+      "path": "data/directional/provenance.json",
+      "bytes": 229,
+      "sha256": "0033086b5ac21dc614f5f53aeb5c2dc6fbb90259ff660a8ef3e618bbfa398114"
+    },
+    {
+      "path": "data/directional/source-candidate.json.gz",
+      "bytes": 12310,
+      "sha256": "4024579a2f5a4a83f37fef776a156b25243ee7b1371bb1a2c70566f6598a79d6"
+    },
+    {
+      "path": "data/directional/before-grounding.json",
+      "bytes": 86,
+      "sha256": "6d449280e939082c75959abe49007b7929fec0838ce3cc4fa7bdf4cb34b4ea97"
+    },
+    {
+      "path": "data/directional/grounded-candidate.json.gz",
+      "bytes": 17598,
+      "sha256": "0565b87ad7ac0277a7ef219e309d7276c0fbba3d0ddf1c9b1d059e59662c4c1d"
+    },
+    {
+      "path": "data/directional/left_then_left-history.json",
+      "bytes": 6771,
+      "sha256": "a3c5393617b8cdadc487c0d6a3e2b4bd0404d4f285c76214805eb0a9caf4b882"
+    },
+    {
+      "path": "data/directional/audit-state-continuity.json",
+      "bytes": 270,
+      "sha256": "f697e451872132ef6e0b989b5b8b058090c85caabb5a814ed131bfae94ddb43b"
+    },
+    {
+      "path": "data/rewired/summary.json",
+      "bytes": 372,
+      "sha256": "4b54652e013b9e091ea5b9c93232c5f8899d539ff4d9f8d3a6e1b97666cfddcf"
+    },
+    {
+      "path": "data/rewired/adapted-after-rewiring.json.gz",
+      "bytes": 17808,
+      "sha256": "d96a29a809110c2fe22bb1020500df7da5c66957d74169701e615414090d77af"
+    },
+    {
+      "path": "data/rewired/grounded-source.json.gz",
+      "bytes": 17598,
+      "sha256": "0565b87ad7ac0277a7ef219e309d7276c0fbba3d0ddf1c9b1d059e59662c4c1d"
+    },
+    {
+      "path": "data/rewired/history.json",
+      "bytes": 5209,
+      "sha256": "8c4c6c9554b0e647405f7a8fea3849a1f694d5819169e05e2a2452a62fa51ed8"
+    },
+    {
+      "path": "data/rewired/config.json",
+      "bytes": 1191,
+      "sha256": "55611a55c8bbf1316286f856a0d5bd717a0cef2a49751fcd89bf4c41e1761084"
+    },
+    {
+      "path": "data/rewired/baseline.json",
+      "bytes": 61,
+      "sha256": "512ef2738694c6f37f68580420525668e813db09d872c4111204c0726ebe3037"
+    },
+    {
+      "path": "data/rewired/recovered-candidate.json.gz",
+      "bytes": 17575,
+      "sha256": "fae02e5b95a6935b23962d800865ddae98f3ae9557935f7bf6da805826e3ca08"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-left-report.json",
+      "bytes": 461,
+      "sha256": "d10928293acd0d6fb75518981b88db8135102335a4ce4dce32c3e436a529b307"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-right-history.json",
+      "bytes": 366489,
+      "sha256": "01efa2cb1dea48d86527ad28d29b9b3462a9b0421e32351a6a5964e8f88857f2"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-right-report.json",
+      "bytes": 462,
+      "sha256": "9dd362f61d301c2415e5682b8aa67e7278b7ba22cab35df0323a4c123a1d7dee"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-bridge-history.json",
+      "bytes": 160761,
+      "sha256": "f068bed2f9cda060d1c0134ab1d19ebe1c4f4b06b629a8cc043cc9438813654d"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-right-report.json",
+      "bytes": 462,
+      "sha256": "a87b83b5e795a79345feeaa5cd8bdb5290e606c496dd2a06054f9aae1bc6311c"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-right-history.json",
+      "bytes": 368141,
+      "sha256": "c09ace4ed7bfa9d0c3c939398c2cff115d5592ee2f41765030cd16f1200af7eb"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-left-history.json",
+      "bytes": 367887,
+      "sha256": "1c87ce86fa111855ff223635a624d0e0c0587264e4fc9332267f7675781b70e7"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-left-history.json",
+      "bytes": 366795,
+      "sha256": "000541fd747f3cee2f13cb5fdc30c0c71bcce9f9834fef60c13efd57f3c90372"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-bridge-report.json",
+      "bytes": 652,
+      "sha256": "5700be6df12f8862f13d989ac13b4a38be779328e8a8ae6815cc135b0d19705e"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-bridge-report.json",
+      "bytes": 652,
+      "sha256": "2209ae89d9c0970579a962338f03f97e153bdec5a82603452caa8909385af66d"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-bridge-history.json",
+      "bytes": 161813,
+      "sha256": "243d62fb90a42b10c32222b54c3556d73b9bf8a2c04cd703a933e2c439f24aa7"
+    },
+    {
+      "path": "data/expanded-evidence/multiseed-matched-summary.json",
+      "bytes": 4709,
+      "sha256": "aab709380311ae38702863a0013afa5741d09b1702c07f0921667b0659e47f04"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-bridge-history.json",
+      "bytes": 161605,
+      "sha256": "31dff541e7acc828b0e42777e07528256185c65bf92f163e4db0c95f7ec62c6a"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-bridge-report.json",
+      "bytes": 652,
+      "sha256": "8b2b0fb0947b0d6c3cd97ea622413b6487daf02e9d44b1a0aea6c5b845a31a3e"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-right-report.json",
+      "bytes": 462,
+      "sha256": "dc7ff0d62a4ac08b07cb1b62cfcc7285bc667f3162ec839a7fbb25fb2030776d"
+    },
+    {
+      "path": "data/expanded-evidence/seed-23-left-report.json",
+      "bytes": 461,
+      "sha256": "260c42975e569819be7d5a90bf10d2a5884f1f55664e1ee3dbefa52044e1d3d2"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-right-history.json",
+      "bytes": 364170,
+      "sha256": "cf906bba9be70c6f8b90dc6f8eac624337f2117885e55f1c33f94d3743a6eff5"
+    },
+    {
+      "path": "data/expanded-evidence/seed-11-left-report.json",
+      "bytes": 461,
+      "sha256": "41b7c35c688df908e46ebc1d628a9306cdd0ef714fc1738d2de61f741d51786a"
+    },
+    {
+      "path": "data/expanded-evidence/seed-37-left-history.json",
+      "bytes": 369340,
+      "sha256": "591c403ab4f40c7276b1c7d4180626e1efe5428cb3f7c1bdc4c90a1ac3278479"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/REPORT.md",
+      "bytes": 4258,
+      "sha256": "4e7a60353fe06e49db79cf19973c9be333dde3d4ed3bf0418025db58952ac449"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/config.json",
+      "bytes": 882,
+      "sha256": "60a5e530f77023820b47ac9f9b0ac8dced5b97d92261aa8549e9fb1a187b3d72"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/descriptive-summary.json",
+      "bytes": 526,
+      "sha256": "33dc21440239abacbf78094b80adff1486368198c846d5f14adf1f908f6aeede"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/results.json",
+      "bytes": 126956,
+      "sha256": "4328bab0e0fb760e1a0601ff67bd5c486a9260f72826b0c3e0bf16f39ea6e235"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/paired-contrasts.json",
+      "bytes": 966,
+      "sha256": "d6125e60f766192bcaec72bee995eedd53aad55328de3acdce96f41e5cf23cfe"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/status.json",
+      "bytes": 49,
+      "sha256": "83a13b6f19ba1214102d7b862bb4326d053f710e36a354e4ab0710041e31b751"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/specialist-qualification.json",
+      "bytes": 1920,
+      "sha256": "a9abf2962017144e036571d87c930c98ede54b15abbbdcb64c57ce724b441ed7"
+    },
+    {
+      "path": "data/expanded-evidence/qualified/source-hashes.json",
+      "bytes": 1135,
+      "sha256": "9a9c510c37ca01b72f6c053515aa13076170c987f7fc8fd5c3eae6286bcfb967"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/REPORT.md",
+      "bytes": 9635,
+      "sha256": "996abffffc4e4d4a3f82b45ee8418ead387b9b4f845ef9195a0ae087461b4e19"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/PROTOCOL.md",
+      "bytes": 6599,
+      "sha256": "ba6ba7e61825bf27d1ce4db7d2c8787f24e9fc6dd5ff1134b677ec0be7e13e23"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/config.json",
+      "bytes": 351,
+      "sha256": "3d8b796ebdc6e219008ad58d03de418d6669e0938323d76b0bc08074b8b5c90d"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/results.json",
+      "bytes": 235324,
+      "sha256": "1b6d0dd2c3d31f6c5b3c3c253798c685cc1799585955acb551966114831171a3"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/statistics.json",
+      "bytes": 2076,
+      "sha256": "f6566f19452237091b5846bea18a12e15a1ba066add304a533149ade4f3343ab"
+    },
+    {
+      "path": "data/expanded-evidence/architecture/status.json",
+      "bytes": 49,
+      "sha256": "e07ac63b3a385fb3a65a5286145c5131b0d57adbdfa5b2b5a0115aa3ab57e98f"
+    },
+    {
+      "path": "data/theory/STRUCTURAL_SHIELDING.md",
+      "bytes": 11138,
+      "sha256": "4f01444bb04a4e513435dcd1e9f6c3c283ada5d2a9d15959e40ee9409df55a1c"
+    },
+    {
+      "path": "data/theory/BRIDGE_SAMPLE_COMPLEXITY.md",
+      "bytes": 9467,
+      "sha256": "f04cada6064e0bc9287c32114b699f91dc74fb3c175547945c835705d0500560"
+    },
+    {
+      "path": "data/theory/BRIDGE_APPLICABILITY.md",
+      "bytes": 8928,
+      "sha256": "c208b471e91badd54d163a9a011ab55cd35be9306cf784f4af4bbfc9daf82d4c"
+    },
+    {
+      "path": "data/theory/DISCOUNTED_EVIDENCE_RECOVERY.md",
+      "bytes": 11082,
+      "sha256": "73618f891ca1c4c149a72c8db0fb2d6884f52c1baf9d094845f1784e7c4a8be5"
+    },
+    {
+      "path": "data/theory/COHERENCE_COMPARATIVE_GENERALIZATION.md",
+      "bytes": 10669,
+      "sha256": "d19e608b41844761db77a3cb87c3a445965b67a2de38730373c26e50368c7f79"
+    },
+    {
+      "path": "data/theory/BRIDGE_CONTEXT_AND_SHARING.md",
+      "bytes": 8124,
+      "sha256": "8ffcbf18687ad8466223f2e3d610cfa36190c7ad18882f6fd0c0c8953f124e41"
+    }
+  ],
+  "directional_run": "/home/enluni/projects/static-agent-training/runs/evolved-splus-left-grounded-right-return-20261206-170313",
+  "rewired_run": "/home/enluni/projects/static-agent-training/runs/evolved-splus-grounded-rewired-left-return-20261206-173414",
+  "implementation": [
+    {
+      "path": "static_agent_training/experimental/agent_s_plus_learning_gpu.py",
+      "sha256": "1f08e27aa1c1672918387f40f947286e3f3fc708af94976ee51c749181c7d544"
+    },
+    {
+      "path": "static_agent_training/native/agent_s_plus_learning_cooperative.cu",
+      "sha256": "35c38ebc8bf52b1da6b4d9c7e45672de17035d53f88e1f07ad23b85256ac59b6"
+    },
+    {
+      "path": "static_agent_training/native/agent_s_plus_learning_cooperative_rewired.cu",
+      "sha256": "fb384b9cdbe96149483444c8d24829c1c868d9b0eea915c539211e699ed35916"
+    },
+    {
+      "path": "static_agent_training/experimental/agent_s_plus_training.py",
+      "sha256": "76444c389b102de400426373aca0e68dda3bd42290a609357aeae75414ce04c9"
+    },
+    {
+      "path": "research/re_representation/grounded_evolved_directional_recovery.py",
+      "sha256": "a21243e51cba7a5849b3d2374c4b307fc901ad53e5a4bb7776fc120b4e493609"
+    },
+    {
+      "path": "research/re_representation/grounded_rewired_left_recovery.py",
+      "sha256": "8ff522e36946c2590e6a6942f0c39420512bb6ec19364bc6ad95f3718ca2090b"
+    }
+  ],
+  "expanded_evidence": "Historical multi-seed acquisition/composition and control studies; not replications of the primary S+ lifetime-recovery protocol."
+}

@@ -1,0 +1,9 @@
+{
+  "tests_passed": 30,
+  "four_learning_switch_combinations_checked": true,
+  "cpu_cuda_continued_state_parity": true,
+  "archived_specialists_unchanged": true,
+  "smoke_population": 8,
+  "smoke_generations": 2,
+  "initial_checkpoint_population": 1000
+}

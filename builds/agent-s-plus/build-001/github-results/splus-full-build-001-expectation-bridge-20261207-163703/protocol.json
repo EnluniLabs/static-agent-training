@@ -1,0 +1,35 @@
+{
+  "build_id": "splus-full-build-001",
+  "condition": 5,
+  "variant": "expectation-capable coherent bridge",
+  "bridge_outputs": [
+    "sensory expectation",
+    "internal pair activation"
+  ],
+  "direct_bridge_motor_output": false,
+  "specialist_learning": "off; completely frozen archived coverings",
+  "bridge_learning": "own-expectation global covering over input and expectation output, feedback-local half-life 10000",
+  "downstream_specialist_feedback_updates_bridge": false,
+  "mode_and_internal_head_learning": "evolution only",
+  "backend": "gpu",
+  "population": 1000,
+  "episodes": 500,
+  "generations": 2000,
+  "seed": 11,
+  "direction": "mixed",
+  "environment": "original number line -20..20",
+  "speciation": true,
+  "lifetime_inheritance": false,
+  "source_checksums": {
+    "left": "d2c6a67863d36084a16f68851fd80385a7f74c424dc42619a93d3f8fec561f84",
+    "right": "c2b5f928f574f0d81cdc447cba70422a9205ae5f7ffea7ad4fa4b40f1ac55f83",
+    "static_agent_training/experimental/agent_s_expectation_bridge.py": "d27a9f63d0282f2e4ef45e2bc4ee0734ffb0593bc9e6363a3fbb6e1c10f2f765",
+    "static_agent_training/experimental/agent_s_expectation_bridge_gpu.py": "8cac45a54b3edd3ed588c2dd23f901d6a65f45d4c66f9ae6723ad6ac7171f72d",
+    "static_agent_training/experimental/agent_s_expectation_bridge_experiment.py": "1fa7c30da410ed72847e9b1d4cdb65b6a5f2807267c249403b0c49bd4ba9491b",
+    "static_agent_training/native/evaluate_agent_s_expectation_bridge.cpp": "2253f919d0a93716202e15b260aab29c6d22eaeb8cfa80131284ded61a400f2f",
+    "static_agent_training/native/agent_s_expectation_bridge.cu": "76ebc7c3cdc20f33bab94f32197ae8cc26000e6705fe30384ace8bb0cb5fec0e",
+    "tests/test_agent_s_expectation_bridge.py": "ab62a9b2fcf890342a67159018dd436fee42105faf512b8e5c3ef2a421c9cb45",
+    "docs/AGENT_S_EXPECTATION_BRIDGE.md": "909767954bc348e60c7021ad1d426d0a4acf792928164667c0886ad1828b2269"
+  },
+  "validation": "36 tests passed including native CPU/CUDA parity, motor-address expectation separation, own-error evidence reconstruction, frozen specialists; GPU evolution and resume smoke passed"
+}

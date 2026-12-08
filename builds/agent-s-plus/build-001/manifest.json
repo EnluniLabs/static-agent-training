@@ -1,0 +1,502 @@
+{
+  "build_id": "splus-full-build-001",
+  "name": "Agent S+ \u2014 Full Build 01",
+  "created_utc": "2026-12-07T01:11:17.337950+00:00",
+  "stage": "independent left/right specialists saved; bridging not yet started",
+  "git_commit": "b3e79d6129090fbf37cceb73b6146f2870d224a2",
+  "source_run": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109",
+  "specialists": {
+    "left": {
+      "generation": 1101,
+      "config": {
+        "action_policy": "batch",
+        "backend": "gpu",
+        "direction": "left",
+        "environment": "original",
+        "episodes": 500,
+        "evaluation_protocol": "native-serial-learning-v1",
+        "evidence_clock": "local",
+        "feedback_half_life": 10000.0,
+        "generations": 1860,
+        "learning": "global",
+        "max_distance": 40,
+        "max_nodes": 256,
+        "min_distance": 1,
+        "model": "agent-s-plus",
+        "population": 1000,
+        "rate": 0.05,
+        "reduction_budget": 64,
+        "regions": 2,
+        "round_limit": 64,
+        "seed": 11,
+        "sensory_partitions": 2,
+        "speciation": true,
+        "structure_preset": "baseline"
+      },
+      "latest_metrics": {
+        "best": 0.864,
+        "budget_failures": 512993,
+        "champion_cover_updates": 11555,
+        "champion_moved_coordinates": 23,
+        "champion_tested_predictions": 11574,
+        "correct_predictions": 9,
+        "generation": 1101,
+        "held_out": 0.364,
+        "held_out_after_lifetime": 0.808,
+        "held_out_frozen": 0.364,
+        "logical_beta_steps": 47139956,
+        "mean": 0.798506,
+        "mean_output_terms": 15.09,
+        "mean_repertoire": 18.589,
+        "output_terms": 25,
+        "predictions": 10902115,
+        "repertoire": 26,
+        "size_failures": 2907,
+        "species_count": 64,
+        "unmapped_results": 0
+      }
+    },
+    "right": {
+      "generation": 1171,
+      "config": {
+        "action_policy": "batch",
+        "backend": "gpu",
+        "direction": "right",
+        "environment": "original",
+        "episodes": 500,
+        "evaluation_protocol": "native-serial-learning-v1",
+        "evidence_clock": "local",
+        "feedback_half_life": 10000.0,
+        "generations": 1944,
+        "learning": "global",
+        "max_distance": 40,
+        "max_nodes": 256,
+        "min_distance": 1,
+        "model": "agent-s-plus",
+        "population": 1000,
+        "rate": 0.05,
+        "reduction_budget": 64,
+        "regions": 2,
+        "round_limit": 64,
+        "seed": 11,
+        "sensory_partitions": 2,
+        "speciation": true,
+        "structure_preset": "baseline"
+      },
+      "latest_metrics": {
+        "best": 0.804,
+        "budget_failures": 3482,
+        "champion_cover_updates": 6405,
+        "champion_moved_coordinates": 23,
+        "champion_tested_predictions": 9057,
+        "correct_predictions": 18,
+        "generation": 1171,
+        "held_out": 0.162,
+        "held_out_after_lifetime": 0.822,
+        "held_out_frozen": 0.162,
+        "logical_beta_steps": 21779014,
+        "mean": 0.715426,
+        "mean_output_terms": 28.47,
+        "mean_repertoire": 40.405,
+        "output_terms": 26,
+        "predictions": 10465934,
+        "repertoire": 38,
+        "size_failures": 292244,
+        "species_count": 64,
+        "unmapped_results": 7
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "specialists/left/checkpoint.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/left/checkpoint.json.gz",
+      "bytes": 16309878,
+      "sha256": "b6b03f430c96b9660381b4f196297a0626f396b4e85e381465724714e9eea47b"
+    },
+    {
+      "path": "specialists/left/best-population.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/left/best-population.json.gz",
+      "bytes": 279717,
+      "sha256": "2c807615fd8fc1e847793e4fa10715a81b900dd09d7acd034f01caa505ef2a01"
+    },
+    {
+      "path": "specialists/left/history.json",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/left/history.json",
+      "bytes": 513371,
+      "sha256": "af9113fceb4f35d6462ecb8b2a3571c6fe0327ec0c14d8b5dad5499768ce0a4e"
+    },
+    {
+      "path": "specialists/left/report.json",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/left/report.json",
+      "bytes": 565,
+      "sha256": "a6227f6941ce3167c3776d53001ba1c547b46b0fef5076721059c087928ff390"
+    },
+    {
+      "path": "specialists/left/adapted-champion.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/left/adapted-champions/01101.json.gz",
+      "bytes": 29026,
+      "sha256": "91dbd810d843e232c329f0659e7d66c64b69125da6fa0ca5eab3a1b79ca0e601"
+    },
+    {
+      "path": "specialists/right/checkpoint.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/right/checkpoint.json.gz",
+      "bytes": 41792146,
+      "sha256": "d3ac10499851387c3ed10de90622b71eef848a88b7b26a73ba5d982e2b0a04a8"
+    },
+    {
+      "path": "specialists/right/best-population.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/right/best-population.json.gz",
+      "bytes": 853687,
+      "sha256": "e94b3b6cd50ce258dd7e429a68f67ea2e713f0e58a355f6da53ffe0f11282d13"
+    },
+    {
+      "path": "specialists/right/history.json",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/right/history.json",
+      "bytes": 545088,
+      "sha256": "050cffd48deff4b34491b0a2d2667d1a9a547441d55623a52cdf6f63e4933b64"
+    },
+    {
+      "path": "specialists/right/report.json",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/right/report.json",
+      "bytes": 566,
+      "sha256": "a4a67e01184626048d640eece6f3449b3feac575e1158300f6defa988643ba0b"
+    },
+    {
+      "path": "specialists/right/adapted-champion.json.gz",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/right/adapted-champions/01171.json.gz",
+      "bytes": 39599,
+      "sha256": "67b6c8a43846ab0296376b753859dbbc12f20014f82ed9af351eb9d51372e037"
+    },
+    {
+      "path": "assessments/distance-breakdown-20261206-190430/results.json",
+      "source": "/home/enluni/projects/static-agent-training/runs/splus-fresh-left-right-gpu-local-learning-20261206-135109/assessments/distance-breakdown-20261206-190430/results.json",
+      "bytes": 1034,
+      "sha256": "74963a979cda634beebc1cb28efab9e3361877cb8184ec6fb2e007a2dd4a3fa3"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z.py",
+      "source": "static_agent_training/experimental/agent_z.py",
+      "bytes": 9549,
+      "sha256": "39fe7c35e4e485ae782c887fc56ea1f3f942341355327d45cfca33e09fd62ecf"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_lifetime.py",
+      "source": "static_agent_training/experimental/agent_s_lifetime.py",
+      "bytes": 8163,
+      "sha256": "da3a14d4c0ca104ed3897c2f67012db328c8e40df8b2796bd80d9be9bc04e7af"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_experiment.py",
+      "source": "static_agent_training/experimental/agent_z_experiment.py",
+      "bytes": 31516,
+      "sha256": "a75f2a34fd89732046d1bd3df46a92bf6d9bc57b64c45b9940770e6fe0607256"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_live.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_live.py",
+      "bytes": 5545,
+      "sha256": "ffa92da6d829036f133631c5d8a892be0e19c4cc00f4ee7f90757c14ffab651e"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_feedback_clock.py",
+      "source": "static_agent_training/experimental/agent_s_plus_feedback_clock.py",
+      "bytes": 1918,
+      "sha256": "6e5402ede549e3cc7a370192b24f91e95b26b0be00631ffe4699fccf23982ebc"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_cover_bridge.py",
+      "source": "static_agent_training/experimental/agent_s_plus_cover_bridge.py",
+      "bytes": 3028,
+      "sha256": "2bc72cbb46f89319a1ae55de2d5d221522bd254b32bf086f7a8fe8f49fddc652"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge.py",
+      "source": "static_agent_training/experimental/agent_s_bridge.py",
+      "bytes": 4987,
+      "sha256": "6bef411b891937d0f41fc972e4020d38d9b423643226810e369c8fcf1ab42061"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_transfer.py",
+      "source": "static_agent_training/experimental/agent_s_transfer.py",
+      "bytes": 8435,
+      "sha256": "403dbf38dbdf3e0350942d8a734c329c4770b02bb9d46380b57733c515f6367d"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_experiment.py",
+      "source": "static_agent_training/experimental/agent_s_plus_experiment.py",
+      "bytes": 10794,
+      "sha256": "48204123b1446b7d90f7d7a051876af3d669607b6ab9f3f708b33a7c4a60b79d"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s.py",
+      "source": "static_agent_training/experimental/agent_s.py",
+      "bytes": 5828,
+      "sha256": "5ca36741b8b67103fbe7215d0d7f9caf95302c560b45d756811ae477283de0a5"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_kernels.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_kernels.py",
+      "bytes": 5552,
+      "sha256": "70032ff656de22774c4ff3e7eeee7cf6e7c89c1645d2e0ce856d6002a61147f5"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_frozen_resident.py",
+      "source": "static_agent_training/experimental/agent_s_frozen_resident.py",
+      "bytes": 8464,
+      "sha256": "7bd8998dbd4f5df7739e4534c95cbd29c5f7aae5b9163a5c3cb84cb42d550bfb"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_kernels.py",
+      "source": "static_agent_training/experimental/agent_s_plus_kernels.py",
+      "bytes": 6429,
+      "sha256": "508eb41a2a4d5c182134f02971431384c83aa01ebfb36d1a2a7b480914608883"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_recent_cover.py",
+      "source": "static_agent_training/experimental/agent_s_plus_recent_cover.py",
+      "bytes": 1796,
+      "sha256": "b31741dcd9d700c5604665ce4c552a2da2bbae52f46442e04babaa38721e150b"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_online_assessment.py",
+      "source": "static_agent_training/experimental/agent_s_plus_online_assessment.py",
+      "bytes": 4378,
+      "sha256": "247eb97429b9c5df38d2aa6b051d26779f22be30519a218b117b208e7dee11a2"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_plus.py",
+      "source": "static_agent_training/experimental/agent_z_plus.py",
+      "bytes": 5414,
+      "sha256": "16d421d3dbf2ee8ffaf3b9dd0bba3acac251f84f913fd5f81a34387dc8f1f967"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_lifetime.py",
+      "source": "static_agent_training/experimental/agent_s_plus_lifetime.py",
+      "bytes": 7112,
+      "sha256": "762e95d1e404c3897062d159fbbc5d97ff9eadf4888abfb6b392e3aefa734f58"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_frozen_gpu.py",
+      "source": "static_agent_training/experimental/agent_s_frozen_gpu.py",
+      "bytes": 8182,
+      "sha256": "39a1badd28eb6599457f5e5dc713518d0471932e5c439b7f30f7118618d3221a"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_environment.py",
+      "source": "static_agent_training/experimental/agent_s_plus_environment.py",
+      "bytes": 2640,
+      "sha256": "b95338f939a166d66287331a41c0c68dfe3195ed0512ac15ddbf6e3027951167"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_resident.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_resident.py",
+      "bytes": 10554,
+      "sha256": "d3377f60bf64e206f06de3fa588dde9db4813de57e6aed1b6bbcd26a9a353597"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_self_score.py",
+      "source": "static_agent_training/experimental/agent_s_plus_self_score.py",
+      "bytes": 881,
+      "sha256": "73ef133aad281b6acc188daac6a40dea819b50f71f957305314642e690d881f9"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_kernels.py",
+      "source": "static_agent_training/experimental/agent_s_kernels.py",
+      "bytes": 4902,
+      "sha256": "7eb359194719757e81f5906620f11bd6f95f8d270869e6301d166c576b8ffa4d"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_training.py",
+      "source": "static_agent_training/experimental/agent_s_plus_training.py",
+      "bytes": 20942,
+      "sha256": "76444c389b102de400426373aca0e68dda3bd42290a609357aeae75414ce04c9"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_assess.py",
+      "source": "static_agent_training/experimental/agent_s_plus_assess.py",
+      "bytes": 5785,
+      "sha256": "c28c9f2385e836edcceb64a8ed81a6cbe29db46e81b4a5e8f022a6a2ccece97c"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_lambda_bridge_experiment.py",
+      "source": "static_agent_training/experimental/agent_s_plus_lambda_bridge_experiment.py",
+      "bytes": 4168,
+      "sha256": "31a4410166a86c7b326bbdb48802a4af92fa6b1fec646e59f81558bfb259aace"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_population_eval.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_population_eval.py",
+      "bytes": 1084,
+      "sha256": "7c5ca46c6c3d5703bb73de6d8bcfb438ccb5e494ffdd090224b6bda2c73626a1"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus.py",
+      "source": "static_agent_training/experimental/agent_s_plus.py",
+      "bytes": 6956,
+      "sha256": "befab906cb797643f60e2993f999414ce0b9003f2c22177329a31178aa7d7681"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_rewired_gpu.py",
+      "source": "static_agent_training/experimental/agent_s_rewired_gpu.py",
+      "bytes": 864,
+      "sha256": "d980491171f864c3f345ee052181d8f4367a02bb437082ff1e25536329c57a9a"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_experiment.py",
+      "source": "static_agent_training/experimental/agent_s_experiment.py",
+      "bytes": 13107,
+      "sha256": "035f57c79922db5816e39adb74669ca2dc9b42b528dab0d7ec5c9f58c932c10a"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_score_correlation.py",
+      "source": "static_agent_training/experimental/agent_s_score_correlation.py",
+      "bytes": 1687,
+      "sha256": "56e978bdf3a1c8da1dc5b3ee9eecb604fe1dd6227f952e83a82b716693cd0a15"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_plus_experiment.py",
+      "source": "static_agent_training/experimental/agent_z_plus_experiment.py",
+      "bytes": 124,
+      "sha256": "66c9ca07c92244a96e8cf58aba79dff9f8b5d168e2968c3aa9bfdf624438e14c"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_lambda_bridge.py",
+      "source": "static_agent_training/experimental/agent_s_plus_lambda_bridge.py",
+      "bytes": 1456,
+      "sha256": "87576036b2b0cce70d8ad927bd9f50fefbc7574bd63969ce54a8182d841782ca"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_grid_playground.py",
+      "source": "static_agent_training/experimental/agent_s_grid_playground.py",
+      "bytes": 4894,
+      "sha256": "6c1b6eca0d090103a29c505d3a13c409a55faca2cf45a99f119a48db2c1efe5c"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_environment.py",
+      "source": "static_agent_training/experimental/agent_z_environment.py",
+      "bytes": 5320,
+      "sha256": "d31bdd1ff9c56834fa846122db1ba5134a24842c1a57f6e128ae2377ac2b4549"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_experiment.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_experiment.py",
+      "bytes": 17815,
+      "sha256": "401160f3c4ac563a8ada154c83e9ace893724efafc8e20c28a14b991b806365e"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_population_eval.py",
+      "source": "static_agent_training/experimental/agent_s_plus_population_eval.py",
+      "bytes": 1623,
+      "sha256": "156a046e3154642f53e69f7fa5add8367a5cdfdb0fb2203235842d323cd72430"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_learning_gpu.py",
+      "source": "static_agent_training/experimental/agent_s_plus_learning_gpu.py",
+      "bytes": 4373,
+      "sha256": "1f08e27aa1c1672918387f40f947286e3f3fc708af94976ee51c749181c7d544"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_kernels.py",
+      "source": "static_agent_training/experimental/agent_z_kernels.py",
+      "bytes": 12138,
+      "sha256": "20725c435bb560fc2d30ade336b8d34bf886d7d52c79662dee01e85d69777315"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_plus_bank_bridge.py",
+      "source": "static_agent_training/experimental/agent_s_plus_bank_bridge.py",
+      "bytes": 3982,
+      "sha256": "8d8365b1d5a68d9c9f78790d41cbb7dc10844a75d32d64e013b573aedff2fb30"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_s_bridge_rewired_assessment.py",
+      "source": "static_agent_training/experimental/agent_s_bridge_rewired_assessment.py",
+      "bytes": 6533,
+      "sha256": "a21f8eb2af86ee43ab6ec565b17eae8a9296631967da2b2e088af2b9c908d085"
+    },
+    {
+      "path": "implementation/static_agent_training/experimental/agent_z_plus_merge.py",
+      "source": "static_agent_training/experimental/agent_z_plus_merge.py",
+      "bytes": 3813,
+      "sha256": "59ee29f7b7914e04d57004c73fef724f039c41627168f75452c5fd02af9947ee"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_learning.hpp",
+      "source": "static_agent_training/native/agent_s_learning.hpp",
+      "bytes": 3256,
+      "sha256": "8d39e64c8d2d051ca1b2ee61cdb4729e36f74bdbc9495a04a7914a5b94a71055"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_bridge_resident.cu",
+      "source": "static_agent_training/native/agent_s_bridge_resident.cu",
+      "bytes": 6509,
+      "sha256": "3d5b88983ee95fd6abd9ae59edaaf4f64fb83201ffc54fdb35dadf779279f125"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_learning.cu",
+      "source": "static_agent_training/native/agent_s_plus_learning.cu",
+      "bytes": 6980,
+      "sha256": "cbec816eb1ad00e46c3cc5c20507ae62ccd95d43990a59f8687182fed8443c17"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_learning_coalesced.cu",
+      "source": "static_agent_training/native/agent_s_plus_learning_coalesced.cu",
+      "bytes": 7004,
+      "sha256": "214f2f5547d84291cb30c524a7b896f34f5f854b45ca042c60c4a64afeea30c6"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_frozen_batch.cpp",
+      "source": "static_agent_training/native/agent_s_frozen_batch.cpp",
+      "bytes": 7857,
+      "sha256": "94b09847c07c2172599a41552210c1373121e3b85092dc3ebff2395508fd79e4"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_learning_cooperative_rewired.cu",
+      "source": "static_agent_training/native/agent_s_plus_learning_cooperative_rewired.cu",
+      "bytes": 9317,
+      "sha256": "fb384b9cdbe96149483444c8d24829c1c868d9b0eea915c539211e699ed35916"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_frozen_rewired.cu",
+      "source": "static_agent_training/native/agent_s_frozen_rewired.cu",
+      "bytes": 5521,
+      "sha256": "7cfe5680b57f0f73e0dd810f65d71ea85030b10fa35bb72273672589001581bf"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_learning_cached_costs.cu",
+      "source": "static_agent_training/native/agent_s_plus_learning_cached_costs.cu",
+      "bytes": 7063,
+      "sha256": "a7b4461b5f947fdc2cdaae6640294b49a7bb4baaa7457a27e98a9eb8c3003968"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_grid_2d.hpp",
+      "source": "static_agent_training/native/agent_s_grid_2d.hpp",
+      "bytes": 2167,
+      "sha256": "26ca1f393fa40ea05121b4bbbbffadbc12e26fca3e95b4daa789522af3763bb1"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_frozen_resident.cu",
+      "source": "static_agent_training/native/agent_s_frozen_resident.cu",
+      "bytes": 5319,
+      "sha256": "7763de055f7437fb43110dcc693ae9d4189fcdf1d332bed3b284324912988f8f"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_bridge_live.cpp",
+      "source": "static_agent_training/native/agent_s_bridge_live.cpp",
+      "bytes": 8997,
+      "sha256": "262693d575944af179c336804bddd06aa665c32644d2dcb6665882f2bbb778bc"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_learning_cooperative.cu",
+      "source": "static_agent_training/native/agent_s_plus_learning_cooperative.cu",
+      "bytes": 9115,
+      "sha256": "35c38ebc8bf52b1da6b4d9c7e45672de17035d53f88e1f07ad23b85256ac59b6"
+    },
+    {
+      "path": "implementation/static_agent_training/native/agent_s_plus_cover_router.cpp",
+      "source": "static_agent_training/native/agent_s_plus_cover_router.cpp",
+      "bytes": 426,
+      "sha256": "ec5b57dae89df0cc1b0f8b3276d0f095b32146af87f8001cb24757c89b93c6d8"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "pid": 51003,
+  "from_generation": 13,
+  "checkpoint_backup": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-frozen-specialist-bridge-20261207-011937/checkpoint-before-cooperative-00013.json.gz",
+  "checkpoint_sha256": "e5954bd89d478baf78fd4c752462130e91d507cb75a20498b28ebdef715182b6",
+  "validation": {
+    "population": 1000,
+    "episodes": 500,
+    "checkpoint_generation": 13,
+    "seconds": {
+      "cooperative": 11.685011430003215,
+      "previous": 51.98929730898817
+    },
+    "speedup": 4.449229478329562,
+    "exact_counts_and_permutations": true,
+    "evidence_tolerance": 1e-13,
+    "training_parameters_unchanged": true
+  },
+  "settings_unchanged": true
+}

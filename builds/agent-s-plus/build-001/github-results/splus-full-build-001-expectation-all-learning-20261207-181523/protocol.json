@@ -1,0 +1,32 @@
+{
+  "build_id": "splus-full-build-001",
+  "condition": 6,
+  "variant": "expectation-capable bridge; everyone learns",
+  "previous_frozen_specialist_run": "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703",
+  "initial_state": "fresh seed-11 bridge population over the same archived specialist source coverings",
+  "bridge_learning": "own-expectation global input/output covering",
+  "specialist_learning": "independent bank-local global input/output covering",
+  "source_weights_and_lambda_structures": "fixed during each lifetime",
+  "mode_and_internal_target_learning": "evolution only",
+  "lifetime_inheritance": false,
+  "backend": "gpu",
+  "population": 1000,
+  "episodes": 500,
+  "generations": 2000,
+  "seed": 11,
+  "speciation": true,
+  "direction": "mixed",
+  "environment": "original number line -20..20",
+  "feedback_half_life": 10000,
+  "validation": "37 evaluator tests passed; all-learning evolutionary GPU smoke and resume verified",
+  "source_checksums": {
+    "left": "d2c6a67863d36084a16f68851fd80385a7f74c424dc42619a93d3f8fec561f84",
+    "right": "c2b5f928f574f0d81cdc447cba70422a9205ae5f7ffea7ad4fa4b40f1ac55f83",
+    "static_agent_training/experimental/agent_s_expectation_bridge.py": "8f8d8adb6aa7c623474bf5d54faf4289f1e445afd6458a98c8d5209cb6101533",
+    "static_agent_training/experimental/agent_s_expectation_bridge_gpu.py": "ab0ddc1c2340781d5d5a4d7d2517a81293436551ab1052965ce350b81c8ae188",
+    "static_agent_training/experimental/agent_s_expectation_bridge_experiment.py": "348fb3abbe3f7a96565db198127f799024de2db0b6498f48c5f95a8b7ea88c2f",
+    "static_agent_training/native/evaluate_agent_s_expectation_bridge.cpp": "0a66af7ff10848fde1a923d251d7bca280744c4c3da164bd61f5ff8b38e758e5",
+    "static_agent_training/native/agent_s_expectation_bridge.cu": "76ebc7c3cdc20f33bab94f32197ae8cc26000e6705fe30384ace8bb0cb5fec0e",
+    "tests/test_agent_s_expectation_bridge.py": "e0da3a0d14a3c3bfef0dd6df703b383162e758712fdca6a7922d34ddd3ff2059"
+  }
+}

@@ -1,4 +1,12 @@
+#ifndef SB_PREINCLUDED_S
 #include "evaluate_agent_s.cpp"
+#endif
+#ifndef SB_INPUT_COVER_START
+#define SB_INPUT_COVER_START(bits, controller)
+#define SB_INPUT_COVER_OBSERVE(logits, observed)
+#define SB_INPUT_COVER_APPLY()
+#define SB_INPUT_COVER_END()
+#endif
 #include <type_traits>
 #include "agent_s_grid_2d.hpp"
 extern "C" {
@@ -28,7 +36,7 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
  Random rng(state);std::vector<Runtime> runtime;for(int p=0;p<banks;++p)runtime.emplace_back(ps[p]);Runtime bridge(controller);
  int total=controller.pairs;for(int p=0;p<banks;++p)total+=ps[p].pairs;
  int wins=0,actions=0,rounds=0,records=0,pooled=0,beta=0,failed_budget=0,failed_size=0,unmapped=0,tested=0,correct=0,internal=0;
- std::vector<double> prob;std::vector<std::vector<int>> active(banks),capacity(banks);InputLearning input;input.evidence_only=input_rule==1;std::vector<std::vector<Contributions>> delta;for(int p=0;p<banks;++p){input.add_table(ps[p].pairs,bits,ps[p].regions,ps[p].embedding);delta.emplace_back(ps[p].terms*bits);}input.add_table(controller.pairs,bits,1,controller.embedding);std::vector<std::vector<std::vector<int>>> lineage(banks);int bit_correct=0;
+ std::vector<double> prob;std::vector<std::vector<int>> active(banks),capacity(banks);InputLearning input;input.evidence_only=input_rule==1;std::vector<std::vector<Contributions>> delta;for(int p=0;p<banks;++p){input.add_table(ps[p].pairs,bits,ps[p].regions,ps[p].embedding);delta.emplace_back(ps[p].terms*bits);}input.add_table(controller.pairs,bits,1,controller.embedding);std::vector<std::vector<std::vector<int>>> lineage(banks);int bit_correct=0; SB_INPUT_COVER_START(bits,controller);
  auto activate=[&](int bankid,int r,int obs,std::vector<int>& origin){const auto& bank=bankid==banks?controller:ps[bankid];auto values=signal_bits<bits>(obs);prob.resize(bank.pairs);z_embedding(bank.pairs,bits,r,bank.regions,bank.embedding,values.data(),prob.data());int q=sample(prob,rng);origin=input.capture(bankid,r,obs,q,prob,rate);return q;};
  for(int episode=0;episode<episodes;++episode){
   ObservationWorld<bits,puzzle,balanced,grid> world(tasks[episode*2],tasks[episode*2+1],moves,observation_map);int obs=world.measurement();input.episode();
@@ -62,6 +70,7 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
    for(int p=0;p<banks;++p)for(int r=0;r<ps[p].regions;++r,++offset_feedback)if(feedback.recipients[offset_feedback]){
     int c=emission_term[offset_feedback],mismatch=0;auto expected=signal_bits<bits>(emitted[offset_feedback].signal);double loss=0;
     for(int j=0;j<bits;++j){mismatch+=expected[j]!=observed[j];loss+=empirical_loss(ps[p].expectations[c*bits+j],observed[j]);if(output_rate)delta[p][c*bits+j].add(output_rate*(observed[j]-emitted[offset_feedback].probabilities[j]));}
+    SB_INPUT_COVER_OBSERVE(ps[p].expectations+c*bits,observed.data());
     ++tested;correct+=mismatch==0;bit_correct+=bits-mismatch;input.correct(emission_credit[offset_feedback],loss/bits,rate);
     if(trace){auto& rec=trace[emitted_record[offset_feedback]];rec.observation=feedback.observation;rec.mismatches=mismatch;}
    }
@@ -75,12 +84,13 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
    if(pending>=0)current=pending;
    bool any=false;for(const auto& bank:active)for(int q:bank)any|=q>=0;
    if(current<0&&!any&&!world.done()){obs=world.measurement();current=activate(banks,0,obs,controller_credit);bridge_budget=controller.budget;}
-   input.apply();for(int p=0;p<banks;++p)for(size_t j=0;j<delta[p].size();++j)if(delta[p][j].count)ps[p].expectations[j]+=delta[p][j].sum();
+   input.apply();SB_INPUT_COVER_APPLY();for(int p=0;p<banks;++p)for(size_t j=0;j<delta[p].size();++j)if(delta[p][j].count)ps[p].expectations[j]+=delta[p][j].sum();
    if(trace)for(int i=first_record;i<records;++i){trace[i].position=world.location();trace[i].actions=world.actions_taken();}
    ++rounds;
   }
   wins+=world.success();actions+=world.actions_taken();
  }
+ SB_INPUT_COVER_END();
  int values[]={wins,rounds,actions,records,pooled,beta,failed_budget,failed_size,unmapped,tested,correct,internal,input.corrections,bit_correct};std::copy_n(values,14,stats);return 0;
 }
 extern "C" int sb_evaluate(int width,int balanced,int banks,const SBank* parents,const SBank* controller,int episodes,int limit,const int* tasks,const int* moves,const uint32_t* state,const double* routing,int environment,double rate,double output_rate,int input_rule,const int* observation_map,int* stats,SBTrace* trace){try{

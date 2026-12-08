@@ -1,0 +1,50 @@
+% Architecture schematic: inference and empirical covering updates are separate.
+\begin{figure}[tbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+ box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=9mm,text width=24mm},
+ physical/.style={box,fill=blue!7},
+ computational/.style={box,fill=gray!10},
+ mapping/.style={box,fill=green!9},
+ update/.style={box,fill=orange!12},
+ flow/.style={-{Latex[length=2mm]},thick},
+ adjust/.style={-{Latex[length=2mm]},thick,dashed,color=orange!70!black},
+ every edge quotes/.style={font=\scriptsize,align=center}
+]
+\node[physical] (sensor) at (-5.7,2) {Sensory signal\\input and feedback $s$};
+\node[mapping] (input) at (-2.8,2) {Regional activation\\$E_{\Theta^p}(q\mid s)$};
+\node[computational] (pair) at (0.1,2) {Active pair\\$q=(B,A)$};
+\node[computational] (reduce) at (3,2) {Budgeted reduction\\$C=\operatorname{NF}(BA)$};
+\node[computational] (result) at (5.9,2) {Canonical result\\shared identity $C$};
+\node[computational] (mode) at (5.9,0.1) {Evolved mode gate\\fixed in lifetime};
+\node[mapping] (expect) at (4.1,-1.8) {Expectation\\Bernoulli $Z_C^p$};
+\node[computational] (action) at (7.6,-1.8) {Physical action\\categorical head $A_C$};
+\node[physical] (world) at (7.6,-3.8) {Environment\\batch action execution};
+\node[physical] (feedback) at (4.1,-3.8) {Actual observation\\$o$ after action batch};
+\node[update] (support) at (0.7,-3.8) {Tested-result support\\$\rho_{ij}(C,o)$};
+\node[update] (evidence) at (-2.8,-3.8) {Local-clock evidence\\$U\leftarrow\alpha U+\rho$};
+\node[update] (transform) at (-2.8,-0.3) {Shared covering $p$\\regional assignment};
+\node[computational] (source) at (-6.1,-0.3) {Immutable source\\$S,\Theta^0,Z^0$};
+\draw[flow] (sensor)--(input);
+\draw[flow] (input)--node[above,font=\scriptsize]{sample}(pair);
+\draw[flow] (pair)--(reduce);
+\draw[flow] (reduce)--(result);
+\draw[flow] (result.north) to[out=90,in=90,looseness=1.3] node[above,font=\small]{natural successor $(C,B)$} (pair.north);
+\draw[flow] (result)--(mode);
+\draw[flow] (mode)--(expect);
+\draw[flow] (mode)--(action);
+\draw[flow] (action)--(world);
+\draw[flow] (world)--node[above,font=\scriptsize]{when a test is requested}(feedback);
+\draw[flow] (feedback)--(support);
+\draw[flow] (expect.south west) to[out=230,in=90] node[left,font=\scriptsize,align=center]{tested $C$;\\source logits} (support.north);
+\draw[flow] (support)--(evidence);
+\draw[flow] (evidence)--node[right,font=\scriptsize]{fit $p$}(transform);
+\draw[flow] (source)--node[above,font=\scriptsize]{fixed reference}(transform);
+\draw[adjust] (transform)--(input);
+\draw[adjust] (transform.east) to[out=0,in=160] node[above,font=\scriptsize]{all expectation rows}(expect.north west);
+\draw[flow] (feedback.south) -- ++(0,-0.8) -| node[pos=0.35,below,font=\scriptsize]{feedback can reactivate empty regional slots} (sensor.south);
+\end{tikzpicture}}
+\caption{Agent S+ execution and global covering learning. Solid arrows show computation and empirical data flow; dashed orange arrows apply the same fitted coordinate permutation to every input and expectation-output row. Support uses the immutable source logits of the actual tested result and actual feedback, not a task reward or an action target. Source structure, mode gates, and physical motor heads remain fixed during a lifetime. The diagram shows one chain; regional chains share a post-batch measurement and pool only at identical pairs.}
+\label{fig:architecture}
+\end{figure}

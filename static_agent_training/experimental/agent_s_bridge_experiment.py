@@ -43,8 +43,8 @@ def build(seeds,budgets,rng,config,*,parents,parent=None,kernels=None,mutate_wei
 
 def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learning='off',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,evaluation_protocol=None,migrate_backend=False,environment="original"):
  if environment not in ('original','grid-2d'):raise ValueError('Unsupported bridge training environment')
- if learning!='off':raise ValueError('Bridge lifetime learning must remain off')
- if any(type(v)is not int or v<1 for v in [population,generations,episodes,round_limit]) or direction not in ('mixed','left','right') or not 1<=min_distance<=max_distance<=40 or learning not in ('off','empirical') or backend not in ('native','gpu','cpu-batch'):raise ValueError('Invalid Agent S run settings')
+ if learning not in ('off','global-input','global-all','global-banks'):raise ValueError('Choose off, global-input, global-all or global-banks')
+ if any(type(v)is not int or v<1 for v in [population,generations,episodes,round_limit]) or direction not in ('mixed','left','right') or not 1<=min_distance<=max_distance<=40 or learning not in ('off','global-input','global-all','global-banks') or backend not in ('native','gpu','cpu-batch'):raise ValueError('Invalid Agent S run settings')
  if backend!='native':
   from .agent_s_bridge_population_eval import PROTOCOL
   if evaluation_protocol not in (None,PROTOCOL):raise ValueError('Unsupported bridge evaluation seed protocol')
@@ -109,7 +109,19 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
  else:
   split=partitions(seed,include_zero=True,environment='original')
   def draw(label,allowed,side=None):return sample(label,episodes,allowed,direction if side is None else side,min_distance,max_distance)
- def score(model,tasks,**kw):return evaluate(model,tasks,environment=environment,**kw)
+ def score(model,tasks,**kw):
+  mode=kw.pop('learning','off')
+  if mode in ('global-all','global-banks'):
+   if environment!='original':raise ValueError('Lifetime bridge coverings currently support original number line only')
+   from .agent_s_plus_learning_bridge import create,evaluate as package_evaluate
+   kw.pop('rate',None)
+   return package_evaluate(create(model),tasks,bridge_learning=mode=='global-all',specialist_learning=True,**kw)
+  if mode=='global-input':
+   if environment!='original':raise ValueError('Input-cover bridge currently supports original number line only')
+   from .agent_s_plus_input_bridge import create,evaluate as input_evaluate
+   kw.pop('rate',None)
+   return input_evaluate(create(model),tasks,learning=True,**kw)
+  return evaluate(model,tasks,environment=environment,learning=mode,**kw)
  held=draw(f's:{seed}:held',split['assessment']);started=time.perf_counter()
  save();report('running')
  try:
@@ -120,15 +132,37 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
    evaluation_started=time.perf_counter()
    if backend=='native':scores=[score(m,tasks,seed=f's:{seed}:replay:{generation}',learning=learning,rate=rate,round_limit=round_limit) for m,*_ in members]
    else:
-    from .agent_s_bridge_population_eval import scores as population_scores
-    scores=population_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',backend=backend,round_limit=round_limit,environment=environment)
+    if learning in ('global-all','global-banks'):
+     if backend!='gpu' or environment!='original':raise ValueError('Package-cover population backend requires GPU and original number line')
+     from .agent_s_plus_learning_bridge import create
+     from .agent_s_plus_learning_bridge_gpu import scores_initial as package_scores
+     scores=package_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',round_limit=round_limit,bridge_learning=learning=='global-all',specialist_learning=True)
+    elif learning=='global-input':
+     if backend!='gpu' or environment!='original':raise ValueError('Global-input population backend requires GPU and original number line')
+     from .agent_s_plus_input_bridge import create
+     from .agent_s_plus_input_bridge_gpu import scores as input_scores
+     scores=input_scores([create(m) for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',round_limit=round_limit)
+    else:
+     from .agent_s_bridge_population_eval import scores as population_scores
+     scores=population_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',backend=backend,round_limit=round_limit,environment=environment)
    evaluation_seconds=time.perf_counter()-evaluation_started
    ranks=sorted(range(population),key=lambda i:-scores[i]['successes']);champion=members[ranks[0]][0]
    test=score(champion,held,seed=f's:{seed}:held:replay',learning='off',round_limit=round_limit)
    row=dict(generation=generation+1,mean=sum(r['successes'] for r in scores)/(population*episodes),best=scores[ranks[0]]['successes']/episodes,held_out=test['successes']/episodes,held_out_frozen=test['successes']/episodes,repertoire=len(champion.ids),output_terms=len(champion.term_ids),mean_repertoire=sum(len(m.ids) for m,*_ in members)/population,mean_output_terms=sum(len(m.term_ids) for m,*_ in members)/population,predictions=sum(r['tested'] for r in scores),correct_predictions=sum(r['correct'] for r in scores),logical_beta_steps=sum(r['logical_beta_steps'] for r in scores),budget_failures=sum(r['budget_failures'] for r in scores),size_failures=sum(r['size_failures'] for r in scores),unmapped_results=sum(r['unmapped_results'] for r in scores))
+   directional_champion=champion
+   if learning in ('global-input','global-all','global-banks'):
+    if learning=='global-input':
+     from .agent_s_plus_input_bridge import materialize
+    else:
+     from .agent_s_plus_learning_bridge import materialize
+    learned=scores[ranks[0]];directional_champion=materialize(learned['state'])
+    post=score(directional_champion,held,seed=f's:{seed}:held:replay',learning='off',round_limit=round_limit)
+    row.update(held_out_after_lifetime=post['successes']/episodes,champion_cover_updates=learned['cover_updates'],champion_tested_predictions=learned['bridge_tested'],champion_moved_coordinates=sum(i!=j for j,i in enumerate(learned['state']['permutation'])))
+    write_json(directory/'adapted-champions'/f'{generation+1:05d}.json.gz',learned['state'])
+    if 'bank_cover_updates' in learned:row.update(champion_bank_cover_updates=learned['bank_cover_updates'],champion_bank_tested=learned['bank_tested'],champion_bank_moved_coordinates=[sum(j!=i for j,i in enumerate(c['permutation'])) for c in learned['state']['bank_covers']])
    for side in (['left','right','up','down'] if environment=='grid-2d' else ['left','right']):
     directional=draw(f's:{seed}:held:{side}',split['assessment'],side)
-    row['held_out_'+side]=score(champion,directional,seed=f's:{seed}:held:{side}:replay',round_limit=round_limit)['successes']/episodes
+    row['held_out_'+side]=score(directional_champion,directional,seed=f's:{seed}:held:{side}:replay',round_limit=round_limit)['successes']/episodes
    if niches:row['species_count']=sum(bool(g) for g in niches.group(ranks))
    history.append(row);write_json(directory/'history.json',history);write_json(directory/'summaries'/f'{generation+1:05d}.json',row)
    write_json(directory/'best-population.json.gz',dict(schema_version='crt-agent-s-bridge-population-v1',source_type='generation',name=directory.name,config=settings|dict(model='agent-s-bridge',environment=environment,sensory_partitions=champion.regions),members=[dict(pack(members[i]),generation=generation+1,training_success=scores[i]['successes']/episodes) for i in ranks[:19]]))
@@ -161,7 +195,7 @@ def main():
  parser.add_argument('--parent-a-index',type=int,default=1);parser.add_argument('--parent-b-index',type=int,default=1)
  parser.add_argument('--initial-population',type=Path);parser.add_argument('--environment',choices=('original','grid-2d'),default='original')
  parser.add_argument('--backend',choices=('native','gpu'),default='native');parser.add_argument('--regions',type=int,choices=(1,),default=1)
- parser.add_argument('--learning',choices=('off',),default='off');parser.add_argument('--structure-preset',choices=('baseline','exploratory'),default='baseline')
+ parser.add_argument('--learning',choices=('off','global-input','global-all','global-banks'),default='off');parser.add_argument('--structure-preset',choices=('baseline','exploratory'),default='baseline')
  for key,default in [('seed',7),('population',128),('generations',1000),('episodes',500)]:parser.add_argument('--'+key,type=int,default=default)
  parser.add_argument('--speciation',action=argparse.BooleanOptionalAction,default=True)
  args=parser.parse_args();directory=args.resume or args.workspace_directory
@@ -182,11 +216,17 @@ def main():
      data=data['members'][index-1]['individual']
     elif index!=1:raise ValueError('Standalone parent index must be one')
     parents.append(Specialist.from_data(data.get('champion',data)))
-  settings=dict(seed=args.seed,population=args.population,generations=args.generations,episodes=args.episodes,speciation=args.speciation,learning='off',structure_preset=args.structure_preset,backend=args.backend,environment=args.environment)
+  settings=dict(seed=args.seed,population=args.population,generations=args.generations,episodes=args.episodes,speciation=args.speciation,learning=args.learning,structure_preset=args.structure_preset,backend=args.backend,environment=args.environment)
  def progress(row):print(f"Generation {row['generation']} | mean {row['mean']:.1%} | best {row['best']:.1%} | mixed held-out {row['held_out']:.1%}",flush=True)
  result=run(directory=directory,parents=parents,resume=bool(args.resume),initial_population=args.initial_population,progress=progress,**settings)
  if result['status']=='completed' and settings.get('environment','original')=='original':
   model=AgentSBridge.from_data(result['champion']);scores={}
+  if settings['learning'] in ('global-input','global-all','global-banks'):
+   if settings['learning']=='global-input':
+    from .agent_s_plus_input_bridge import materialize
+   else:
+    from .agent_s_plus_learning_bridge import materialize
+   model=materialize(read_z_artifact(directory/'adapted-champions'/f"{len(result['history']):05d}.json.gz"))
   for side in ['left','right']:
    tasks=grid(tuple(range(-20,21)),side);rows=[evaluate(model,tasks,seed=s) for s in [81001,81002,81003,81004,81005]]
    scores[side]=dict(success=sum(r['successes'] for r in rows)/(len(tasks)*len(rows)),episodes=len(tasks)*len(rows))

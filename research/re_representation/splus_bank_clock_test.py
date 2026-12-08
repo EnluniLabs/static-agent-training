@@ -1,5 +1,5 @@
 """Repeated-switch native S+ bank-clock pilot; source and structure fixed."""
-import argparse,json,random,time,os,hashlib
+import argparse,json,random,time,os,hashlib,copy
 from pathlib import Path
 from static_agent_training.experimental.agent_s_bridge import AgentSBridge
 from static_agent_training.experimental.agent_s_plus_bank_bridge import create,evaluate
@@ -7,22 +7,38 @@ from static_agent_training.experimental.agent_z_experiment import read_z_artifac
 from static_agent_training.experimental.agent_s_experiment import grid
 from static_agent_training.experiment import write_json
 
-def run(source,output,episodes=10000,replicates=3):
+def run(source,output,episodes=10000,replicates=3,grounding=0):
  out=Path(output);out.mkdir(parents=True,exist_ok=True);raw=Path(source).read_bytes();m=AgentSBridge.from_data(read_z_artifact(source));initial=create(m);tasks={s:grid(tuple(range(-20,21)),s) for s in ['left','right']};pool=tasks['left']+tasks['right'];evaltasks=random.Random('bank-clock:held').choices(pool,k=2000);started=time.time()
  calibration=evaluate(initial,random.Random('bank-clock:calibration').choices(pool,k=1000),seed='bank-clock:calibration');rates=[v/1000 for v in calibration['bank_tested']];halves=[max(1,v*1000) for v in rates]
  cfg=dict(source=str(source),sha256=hashlib.sha256(raw).hexdigest(),phase_episodes=episodes,replicates=replicates,clocks=['permanent','global','local'],conditions=['switching','stationary'],switching=['original','rewired','original','rewired','original'],stationary=['original']*5,half_life_episodes=1000,local_half_lives_feedback=halves,calibration_feedback_per_episode=rates,evaluation_episodes_per_world=2000,bridge_input_learning=False,routes_frozen=True,original_banks_frozen=True,source_cover_initialization='identity with zero evidence; first original phase warms evidence',pilot=True,negative_control='stationary original world; no incompatible-environment arm in this pilot',clock_semantics='global before each physical episode; local before every tested feedback recipient, including zero support; fitting once at round end',matching='local half lives calibrated once from frozen source; realized activity may differ across arms',paired_replays='same tasks and 100-episode chunk seeds across arms; trajectory RNG consumption can diverge')
+ cfg['grounding_episodes']=grounding
+ cfg['grounding_clock']='shared permanent evidence before splitting arms'
+ if grounding:
+  cfg.update(switching=['rewired','original','rewired','original'],stationary=['original']*4,source_cover_initialization='shared grounded covering and evidence copied identically to all arms')
  write_json(out/'config.json',cfg)
  def assess(s):
   old=json.dumps(s,sort_keys=True);scores={}
   for world in ['original','rewired']:
    row=evaluate(s,evaltasks,seed='bank-clock:frozen',environment=world);scores[world]=row['successes']/len(evaltasks)
   assert old==json.dumps(s,sort_keys=True);return scores
+ raw_baseline=assess(initial);write_json(out/'ungrounded-baseline.json',raw_baseline)
+ if grounding:
+  groundfile=out/'grounded-state.json.gz';groundhistory=[];done=0
+  if (out/'grounding-checkpoint.json.gz').exists():
+   saved=read_z_artifact(out/'grounding-checkpoint.json.gz');initial=saved['candidate'];done=saved['episodes'];groundhistory=saved['history']
+  seq=random.Random('bank-clock:shared-grounding').choices(pool,k=grounding)
+  while done<grounding:
+   end=min(done+100,grounding);row=evaluate(initial,seq[done:end],seed=f'bank-clock:grounding:{done}',clock='permanent',environment='original');initial=row['state'];done=end
+   if done%1000==0 or done==grounding:
+    scores=assess(initial);groundhistory.append(dict(episodes=done,scores=scores,evidence_counts=[c['evidence_count'] for c in initial['covers']]));write_json(out/'grounding-checkpoint.json.gz',dict(candidate=initial,episodes=done,history=groundhistory));write_json(out/'status.json',dict(status='grounding',episodes=done,pid=os.getpid()));print('GROUNDING',done,scores,flush=True)
+  write_json(groundfile,initial);write_json(out/'grounding-history.json',groundhistory)
+  calibration=evaluate(initial,random.Random('bank-clock:calibration').choices(pool,k=1000),seed='bank-clock:calibration');rates=[v/1000 for v in calibration['bank_tested']];halves=[max(1,v*1000) for v in rates];cfg.update(local_half_lives_feedback=halves,calibration_feedback_per_episode=rates);write_json(out/'config.json',cfg)
  baseline=assess(initial);write_json(out/'baseline.json',baseline)
  results=[]
  for seed in range(replicates):
   for condition in cfg['conditions']:
    for clock in cfg['clocks']:
-    directory=out/f'seed-{seed}-{condition}-{clock}';directory.mkdir(exist_ok=True);cp=directory/'checkpoint.json.gz';state=create(m);history=[];phase=0;done=0
+    directory=out/f'seed-{seed}-{condition}-{clock}';directory.mkdir(exist_ok=True);cp=directory/'checkpoint.json.gz';state=copy.deepcopy(initial);history=[];phase=0;done=0
     if cp.exists():
      saved=read_z_artifact(cp);state=saved['candidate'];history=saved['history'];phase=saved['phase'];done=saved['episodes']
     worlds=cfg['switching' if condition=='switching' else 'stationary']
@@ -46,7 +62,7 @@ def report(out):
  import matplotlib
  matplotlib.use('Agg')
  import matplotlib.pyplot as plt
- summary=read_z_artifact(out/'summary.json');cfg=read_z_artifact(out/'config.json');rows=summary['results'];lines=['# Native S+ bank-clock pilot','',f"One fixed seed-11 coherent bridge; {cfg['replicates']} interaction replays, not independent evolutionary seeds. {cfg['phase_episodes']:,} episodes per phase, five phases; structures, bridge mappings and routing fixed. Only separate specialist global coverings adapt.",'','Baseline original success: '+format(summary['baseline']['original'],'.2%'),'', '| Condition | Clock | Final original success: mean ± replay SD |','|---|---|---:|']
+ summary=read_z_artifact(out/'summary.json');cfg=read_z_artifact(out/'config.json');rows=summary['results'];lines=['# Native S+ bank-clock pilot','',f"One fixed seed-11 coherent bridge; {cfg['replicates']} interaction replays, not independent evolutionary seeds. {cfg['phase_episodes']:,} episodes per phase, phases; structures, bridge mappings and routing fixed. Only separate specialist global coverings adapt.",'','Baseline original success: '+format(summary['baseline']['original'],'.2%'),'', '| Condition | Clock | Final original success: mean ± replay SD |','|---|---|---:|']
  import statistics
  fig,axs=plt.subplots(1,2,figsize=(12,4),sharey=True)
  for ax,condition in zip(axs,['switching','stationary']):
@@ -60,4 +76,4 @@ def report(out):
  (out/'REPORT.md').write_text('\n'.join(lines)+'\n')
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--output',required=True);p.add_argument('--episodes',type=int,default=10000);p.add_argument('--replicates',type=int,default=3);a=p.parse_args();run(a.source,a.output,a.episodes,a.replicates)
+ p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--output',required=True);p.add_argument('--episodes',type=int,default=10000);p.add_argument('--replicates',type=int,default=3);p.add_argument('--grounding',type=int,default=0);a=p.parse_args();run(a.source,a.output,a.episodes,a.replicates,a.grounding)

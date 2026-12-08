@@ -1,0 +1,15 @@
+{
+  "pid": 91507,
+  "args": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_expectation_bridge_experiment",
+    "--resume",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-expectation-bridge-20261207-163703",
+    "--generations",
+    "2000"
+  ],
+  "from_generation": 362,
+  "target_generations": 2000
+}

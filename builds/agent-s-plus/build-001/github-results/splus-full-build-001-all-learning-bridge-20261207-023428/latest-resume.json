@@ -1,0 +1,29 @@
+{
+  "pid": 53033,
+  "args": [
+    "/home/enluni/projects/static-agent-training/.venv/bin/python",
+    "-u",
+    "-m",
+    "static_agent_training.experimental.agent_s_bridge_experiment",
+    "--resume",
+    "/home/enluni/projects/static-agent-training/runs/splus-full-build-001-all-learning-bridge-20261207-023428",
+    "--generations",
+    "1000"
+  ],
+  "from_generation": 55,
+  "validation": {
+    "checkpoint_generation": 55,
+    "population": 1000,
+    "episodes": 500,
+    "rows_checked": 1000,
+    "seconds": {
+      "optimized": 7.105383023008471,
+      "previous": 17.521138791998965
+    },
+    "speedup": 2.4658964527686202,
+    "all_scores_counts_and_permutations_exact": true,
+    "evidence_tolerance": 1e-13,
+    "tests_passed": 31,
+    "checkpoint_unchanged": true
+  }
+}
