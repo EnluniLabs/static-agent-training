@@ -24,7 +24,7 @@ def sample(seed,count,goals,direction,minimum,maximum):
  if not tasks:raise ValueError('No tasks satisfy the requested domain')
  return random.Random(seed).choices(tasks,k=count)
 
-def build(seeds,budgets,rng,config,*,parent=None,kernels=None,mutate_weights=True,inherited_structure=None,reduction_budget=64,max_nodes=256,reduction_seed=None):
+def build(seeds,budgets,rng,config,*,parent=None,kernels=None,mutate_weights=True,inherited_structure=None,reduction_budget=64,max_nodes=256,reduction_seed=None,sensory_regions=2,sensory_width=24):
  structure,stops=inherited_structure or Structure.develop(seeds,budget=budgets,seed=rng.getrandbits(64),max_nodes=config.development.max_nodes,max_transitions=config.development.max_transitions)
  terms=dict(sorted({term_id(t):t for pair in structure.pairs.values() for t in pair}.items()))
  def weights(key,name,width,input_row=False):
@@ -33,7 +33,7 @@ def build(seeds,budgets,rng,config,*,parent=None,kernels=None,mutate_weights=Tru
    row=getattr(parent,name)[index[key]]
    return [v+rng.gauss(0,config.mutation.weight_stddev) for v in row] if mutate_weights else row[:]
   return [rng.gauss(0,.5) for _ in range(width)]
- width=parent.width if parent else 24;regions=parent.regions if parent else 2;balanced=parent.balanced_input if parent else True
+ width=parent.width if parent else sensory_width;regions=parent.regions if parent else sensory_regions;balanced=parent.balanced_input if parent else width==24
  m=AgentS(structure.pairs,[weights(q,'embedding',width+1,True) for q in structure.pairs],[weights(t,'expectations',width) for t in terms],[weights(t,'action_logits',9) for t in terms],[weights(t,'mode_logits',1) for t in terms],terms=terms,regions=regions,width=width,balanced_input=balanced,kernels=kernels,reduction_budget=parent.reduction_budget if parent else reduction_budget,max_nodes=parent.max_nodes if parent else max_nodes,reduction_seed=parent.reduction_seed if parent else reduction_seed if reduction_seed is not None else rng.getrandbits(64))
  return m,stops
 

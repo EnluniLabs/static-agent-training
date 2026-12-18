@@ -33,7 +33,7 @@ def evaluate(model,tasks,*,learning='off',environment='original',rate=.05,**kwar
  if environment!='original':raise ValueError('Initial expectation bridge experiment uses the original number line')
  return evaluate_state(create(model),tasks,learning=learning!='off',**kwargs)
 
-def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learning='global',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,evaluation_protocol=None,migrate_backend=False,environment="original",specialist_learning=False):
+def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learning='global',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,evaluation_protocol=None,migrate_backend=False,environment="original",specialist_learning=False,regions=2):
  if specialist_learning and learning!='global':raise ValueError('Specialist learning requires the global lifetime-learning mode in this runner')
  if environment!='original':raise ValueError('Initial expectation bridge runner supports the original number line')
  if learning not in ('off','global'):raise ValueError('Choose off or global bridge covering learning')
@@ -46,6 +46,7 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
  directory=Path(directory);directory.mkdir(parents=True,exist_ok=True);checkpoint=directory/'checkpoint.json.gz'
  settings=dict(parent_ids=[identity(p) for p in parents],seed=seed,population=population,generations=generations,episodes=episodes,learning=learning,rate=rate,speciation=speciation,structure_preset=structure_preset,backend=backend,round_limit=round_limit,reduction_budget=reduction_budget,max_nodes=max_nodes,direction=direction,min_distance=min_distance,max_distance=max_distance)
  if specialist_learning:settings['specialist_learning']=True
+ if regions!=1:settings['regions']=regions
  if environment!='original':settings['environment']=environment
  if evaluation_protocol is not None:settings['evaluation_protocol']=evaluation_protocol
  kernels=NativeS();config=apply_structure_arguments(TrainingConfig(),{'structure_preset':structure_preset});rng=random.Random(seed);history=[];members=[];niches=None
@@ -74,12 +75,12 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
    data=read_z_artifact(initial_population)
    if data.get('schema_version')!='crt-agent-s-expectation-bridge-population-v1':raise ValueError('Expected Agent S candidates')
    members=[load(r) for r in data['members'][:population]]
-   if any((m.width,m.regions,m.balanced_input,m.reduction_budget,m.max_nodes)!=(24,1,True,reduction_budget,max_nodes) for m,*_ in members):raise ValueError('Seed Agent S candidates must match the24-bit two-region interface and reduction limits')
+   if any((m.width,m.regions,m.balanced_input,m.reduction_budget,m.max_nodes)!=(24,regions,True,reduction_budget,max_nodes) for m,*_ in members):raise ValueError('Seed Agent S candidates must match the24-bit two-region interface and reduction limits')
   for _ in range(len(members),population):
    seeds=[(generate_term(rng,config.mutation.generator),generate_term(rng,config.mutation.generator)) for _ in range(config.initial_pairs)];budgets=[config.chain_budget]*len(seeds)
-   model,stops=build(seeds,budgets,rng,config,parents=parents,kernels=kernels,reduction_budget=reduction_budget,max_nodes=max_nodes);members.append((model,seeds,budgets,stops))
+   model,stops=build(seeds,budgets,rng,config,parents=parents,kernels=kernels,reduction_budget=reduction_budget,max_nodes=max_nodes,regions=regions);members.append((model,seeds,budgets,stops))
   if speciation:niches=Niches(population);niches.seed(m.structure for m,*_ in members)
- def report(status):write_json(directory/'report.json',dict(schema_version='crt-agent-s-expectation-bridge-run-v1',status=status,pid=os.getpid(),config=settings|dict(model='agent-s-expectation-bridge',environment=environment,regions=1,sensory_partitions=1,action_policy='batch')))
+ def report(status):write_json(directory/'report.json',dict(schema_version='crt-agent-s-expectation-bridge-run-v1',status=status,pid=os.getpid(),config=settings|dict(model='agent-s-expectation-bridge',environment=environment,regions=regions,sensory_partitions=regions,action_policy='batch')))
  def save():write_json(checkpoint,dict(schema_version='crt-agent-s-expectation-bridge-checkpoint-v1',settings=settings,history=history,rng=rng.getstate(),population=[pack(m) for m in members],**({'niches':niches.to_data()} if niches else {})),fast=True)
  def offspring(record):
   parent,seeds,budgets,stops=record;mut=config.mutation;operators=dict(subtree=mut.subtree_probability,term=mut.term_probability,insert=mut.insertion_probability,delete=mut.deletion_probability)
@@ -163,7 +164,7 @@ def main():
  parser.add_argument('--parent-a',type=Path);parser.add_argument('--parent-b',type=Path)
  parser.add_argument('--parent-a-index',type=int,default=1);parser.add_argument('--parent-b-index',type=int,default=1)
  parser.add_argument('--initial-population',type=Path);parser.add_argument('--environment',choices=('original','grid-2d'),default='original')
- parser.add_argument('--backend',choices=('native','gpu'),default='native');parser.add_argument('--regions',type=int,choices=(1,),default=1)
+ parser.add_argument('--backend',choices=('native','gpu'),default='native');parser.add_argument('--regions',type=int,choices=range(1,9),default=2)
  parser.add_argument('--learning',choices=('off','global'),default='global');parser.add_argument('--structure-preset',choices=('baseline','exploratory'),default='baseline')
  for key,default in [('seed',7),('population',128),('generations',1000),('episodes',500)]:parser.add_argument('--'+key,type=int,default=default)
  parser.add_argument('--specialist-learning',action=argparse.BooleanOptionalAction,default=False)
@@ -171,7 +172,7 @@ def main():
  args=parser.parse_args();directory=args.resume or args.workspace_directory
  if directory is None:parser.error('Choose a run directory')
  if args.resume:
-  saved=read_z_artifact(directory/'checkpoint.json.gz');raw=saved['population'][0]['individual'];parents=[Specialist.from_data(p) for p in raw['parents']];settings={k:v for k,v in saved['settings'].items() if k!='parent_ids'};settings['generations']=args.generations
+  saved=read_z_artifact(directory/'checkpoint.json.gz');raw=saved['population'][0]['individual'];parents=[Specialist.from_data(p) for p in raw['parents']];settings={k:v for k,v in saved['settings'].items() if k!='parent_ids'};settings['generations']=args.generations;settings.setdefault('regions',1)
   if args.migrate_gpu:settings.update(backend='gpu',evaluation_protocol='native-serial-v1',migrate_backend=True)
  else:
   parents=[]
@@ -186,7 +187,7 @@ def main():
      data=data['members'][index-1]['individual']
     elif index!=1:raise ValueError('Standalone parent index must be one')
     parents.append(Specialist.from_data(data.get('champion',data)))
-  settings=dict(seed=args.seed,population=args.population,generations=args.generations,episodes=args.episodes,speciation=args.speciation,learning=args.learning,structure_preset=args.structure_preset,backend=args.backend,environment=args.environment)
+  settings=dict(seed=args.seed,population=args.population,generations=args.generations,episodes=args.episodes,speciation=args.speciation,learning=args.learning,structure_preset=args.structure_preset,backend=args.backend,environment=args.environment,regions=args.regions)
   if args.specialist_learning:settings['specialist_learning']=True
  def progress(row):print(f"Generation {row['generation']} | mean {row['mean']:.1%} | best {row['best']:.1%} | mixed held-out {row['held_out']:.1%}",flush=True)
  result=run(directory=directory,parents=parents,resume=bool(args.resume),initial_population=args.initial_population,progress=progress,**settings)

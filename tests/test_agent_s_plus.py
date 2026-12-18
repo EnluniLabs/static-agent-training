@@ -19,6 +19,35 @@ class AgentSPlusTests(unittest.TestCase):
     if key in ('embedding','expectations'):self.assertEqual(value,b['state'][key])
     else:self.assertEqual(value,b[key])
   self.assertEqual(before,m.to_data())
+ def test_feedback_launches_into_an_occupied_region_and_pools_next_tick(self):
+  pairs={pair_id(I,I):(I,I)}
+  terms={term_id(I):I}
+  m=AgentSPlus(AgentS(pairs,[[0.]*9],[[0.]*8],[[0.]*9],[[-1000.]],
+                    terms=terms,width=8,balanced_input=False,regions=1))
+  settings=dict(seed=10,round_limit=3,trace=True,learning='local')
+  original=evaluate(m,[(0,-3)],**settings)
+  expanded=evaluate(m,[(0,-3)],chains_per_region=2,**settings)
+  self.assertEqual(expanded['trace'][0],original['trace'][0])
+  self.assertEqual([r['pooled_chains'] for r in expanded['trace']],[1,2,2])
+  self.assertEqual(expanded['pooled_arrivals'],2)
+  self.assertEqual(expanded['trace'][1]['budget_before'],
+                   expanded['trace'][0]['budget_after']+m.base.reduction_budget)
+  self.assertEqual(expanded['tested'],3)
+  self.assertEqual(evaluate(m,[(0,-3)],chains_per_region=1,**settings),original)
+  with self.assertRaises(ValueError):
+   evaluate(m,[(0,-3)],chains_per_region=17)
+ def test_four_regions_and_four_live_slots(self):
+  m=self.model()
+  before=m.to_data()
+  settings=dict(sensory_regions=4,chains_per_region=4,seed=7,trace=True,return_state=True)
+  tasks=[(-20,20),(20,-20)]*3
+  result=evaluate(m,tasks,**settings)
+  self.assertEqual(result,evaluate(m,tasks,**settings))
+  self.assertEqual(retained(result).regions,4)
+  self.assertEqual(m.to_data(),before)
+  self.assertEqual({r['region'] for r in result['trace']},{0,1,2,3})
+  with self.assertRaises(ValueError):
+   evaluate(m,tasks,sensory_regions=4,chains_per_region=5)
  def test_few_empirical_constraints_remap_unseen_output_globally(self):
   m=self.model();truth=[4,7,0,5,6,1,2,3];logits=m.base.expectations[:3]
   observations=[represent(sum(int(v>0)<<(7-j) for j,v in enumerate(row)),truth,8) for row in logits]

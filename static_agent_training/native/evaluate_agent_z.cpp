@@ -98,7 +98,7 @@ struct ZEmission {
     std::array<double, bits> probabilities;
 };
 
-template<int bits, bool puzzle, bool balanced = false>
+template<int bits, bool puzzle, bool balanced = false, int slots = maximum_regions>
 class ZAdapter {
     int position;
     const int goal;
@@ -140,10 +140,10 @@ public:
 
     struct Feedback {
         int observation = -1;
-        std::array<bool, maximum_regions> recipients{};
+        std::array<bool, slots> recipients{};
     };
 
-    Feedback interpret(const std::array<ZEmission<bits>, maximum_regions>& emitted, int regions, bool vote, bool explicit_modes = false) {
+    Feedback interpret(const std::array<ZEmission<bits>, slots>& emitted, int regions, bool vote, bool explicit_modes = false) {
         Feedback feedback;
         bool has_expectation = false;
         std::array<int, action_count> actions{};

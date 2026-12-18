@@ -32,15 +32,19 @@ def library():
    out.replace(target)
  lib=c.CDLL(str(target));lib.sb_evaluate.argtypes=kernel().argtypes;lib.sb_evaluate.restype=c.c_int;lib.sbi_setup.argtypes=[c.c_int,I,D,c.c_int,D,c.c_double,c.c_int];lib.sbi_stats.argtypes=[I,I,I];lib.sbc_setup.argtypes=[c.c_int,c.c_int,c.c_double];lib.sbc_bank.argtypes=[c.c_int,c.c_int,I,D,c.c_int,D,D,c.c_double];lib.sbc_stats.argtypes=[I,I,I];lib.sbl_support.argtypes=[c.c_int,D,D];return lib
 
-def evaluate(state,tasks,*,seed=0,bridge_learning=True,specialist_learning=True,feedback_half_life=10000.,round_limit=64,trace=False):
+def evaluate(state,tasks,*,seed=0,bridge_learning=True,specialist_learning=True,feedback_half_life=10000.,round_limit=64,trace=False,environment="original"):
  source,covers=validate(state);model=materialize(state);tasks=tuple(tasks)
+ from .agent_s_plus_environment import RewiredNumberLine
+ spec=RewiredNumberLine.create() if environment=='rewired-number-line' else environment if isinstance(environment,RewiredNumberLine) else None
+ if spec is None and environment!='original':raise ValueError('Choose original or rewired number line')
+ if spec is not None and (model.width!=24 or not model.balanced_input or any(p.regions!=2 for p in model.parents)):raise ValueError('Rewired sensor requires the existing 24-bit two-region bank interface')
  if not math.isfinite(feedback_half_life) or feedback_half_life<=0:raise ValueError('Positive finite half life required')
  from .agent_s import validate_evaluation
  validate_evaluation(model.core,tasks,'off',0.,round_limit)
  lib=library();w=model.width;p=(c.c_int*w)(*state['permutation']);e=flat(state['evidence']);original=flat(source.embedding);lib.sbi_setup(w,p,e,state['evidence_count'],original,feedback_half_life,int(bridge_learning));n=len(covers);lib.sbc_setup(n,2 if specialist_learning else -1,feedback_half_life);keep=[];buffers=[]
  for cover in covers:
   perm=(c.c_int*w)(*cover.permutation);ev=flat(cover.evidence);inputs=flat(cover.base.embedding);outputs=flat(cover.base.expectations);keep.extend([perm,ev,inputs,outputs]);buffers.append((perm,ev));lib.sbc_bank(w,cover.regions,perm,ev,cover.evidence_count,inputs,outputs,feedback_half_life)
- result=evaluate_native(model,tasks,seed=seed,round_limit=round_limit,trace=trace,learning='off',rate=0.,return_weights=True,native_library=lib)
+ result=evaluate_native(model,tasks,seed=seed,round_limit=round_limit,trace=trace,learning='off',rate=0.,return_weights=True,native_library=lib,observation_map=spec.permutation if spec else None)
  count=c.c_int();tested=c.c_int();updates=c.c_int();lib.sbi_stats(c.byref(count),c.byref(tested),c.byref(updates));bc=(c.c_int*n)();bt=(c.c_int*n)();bu=(c.c_int*n)();lib.sbc_stats(bc,bt,bu);new=[]
  for i,(cover,(perm,ev)) in enumerate(zip(covers,buffers)):
   d=cover.to_data();d.update(permutation=list(perm),evidence=[list(ev[j:j+w]) for j in range(0,w*w,w)],evidence_count=bc[i],embedding=result['bank_embeddings'][i],expectations=result['bank_expectations'][i],adaptation='global' if specialist_learning and bt[i] else cover.adaptation);new.append(d)

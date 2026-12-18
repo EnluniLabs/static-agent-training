@@ -41,8 +41,14 @@ def fit_cover(model,logits,observations,*,objective='positive-support'):
  from .agent_s_plus import AgentSPlus
  return AgentSPlus.from_data(data)
 
-def evaluate_native(model,tasks,*,seed,learning,rate,round_limit,trace,environment_permutation,environment='original',native_library=None):
+def evaluate_native(model,tasks,*,seed,learning,rate,round_limit,trace,environment_permutation,environment='original',native_library=None,chains_per_region=1):
  from .agent_s import trace_dict
+ if type(chains_per_region) is not int or not 1<=chains_per_region<=16//model.regions:
+  raise ValueError('Expected a positive capacity with at most 16 total chain slots')
+ slots=model.regions*chains_per_region
+ if max(len(tasks)*round_limit*slots+model.evidence_count,
+        model.base.reduction_budget*slots*(round_limit+1))>=2**31:
+  raise ValueError('Native evaluation counters would overflow')
  lib=library() if native_library is None else native_library
  base=model.base;nodes,ast,roots,pairs,states=model_buffers(base);n=len(base.ids);terms=len(base.term_ids);width=base.width
  t=(c.c_int*(len(tasks)*2))(*(v for task in tasks for v in task));world=base.world()
@@ -54,9 +60,19 @@ def evaluate_native(model,tasks,*,seed,learning,rate,round_limit,trace,environme
   world=Grid2D()
  moves=(c.c_int*9)(*(world.actions[a] for a in sorted(world.actions)));rng=(c.c_uint32*625)(*random.Random(seed).getstate()[1])
  emb=flat(model.embedding);out=flat(model.expectations);gates=flat(base.mode_logits);motor=flat(base.action_logits);old_emb=flat(base.embedding);old_out=flat(base.expectations)
- env=(c.c_int*width)(*environment_permutation);permutation=(c.c_int*width)(*model.permutation);evidence=flat(model.evidence);count=c.c_int(model.evidence_count);updates=c.c_int(0);stats=(c.c_int*13)();records=(Trace*(len(tasks)*round_limit*base.regions))() if trace else None
+ env=(c.c_int*width)(*environment_permutation);permutation=(c.c_int*width)(*model.permutation);evidence=flat(model.evidence);count=c.c_int(model.evidence_count);updates=c.c_int(0);stats=(c.c_int*13)();records=(Trace*(len(tasks)*round_limit*slots))() if trace else None
  mode={'off':0,'local-legacy':1,'global-legacy':2,'global':3,'local':4}[learning]
- rc=lib.sp_evaluate(width,int(base.balanced_input),nodes,terms,n,base.regions,len(tasks),round_limit,base.reduction_budget,base.max_nodes,ast,roots,pairs,states,t,moves,rng,emb,out,gates,motor,rate if mode in (1,4) else 0,mode,(2 if environment=='grid-2d' else int(environment in ('lights-out-2x2','lights-out'))),env,permutation,evidence,c.byref(count),c.byref(updates),old_emb,old_out,stats,records)
+ configure=None
+ if chains_per_region!=1:
+  configure=lib.sp_set_chains_per_region
+  configure.argtypes=[c.c_int]
+  configure.restype=c.c_int
+  previous=configure(chains_per_region)
+ try:
+  rc=lib.sp_evaluate(width,int(base.balanced_input),nodes,terms,n,base.regions,len(tasks),round_limit,base.reduction_budget,base.max_nodes,ast,roots,pairs,states,t,moves,rng,emb,out,gates,motor,rate if mode in (1,4) else 0,mode,(2 if environment=='grid-2d' else int(environment in ('lights-out-2x2','lights-out'))),env,permutation,evidence,c.byref(count),c.byref(updates),old_emb,old_out,stats,records)
+ finally:
+  if configure is not None:
+   configure(previous)
  if rc:raise RuntimeError('Native Agent S+ evaluation failed')
  nll=c.c_double();covered=c.c_int();lib.sp_prediction_stats(c.byref(nll),c.byref(covered))
  names=('successes','rounds','emitted','actions','tested','correct','successful_actions','budget_failures','size_failures','unmapped_results','logical_beta_steps','pooled_arrivals','input_corrections');result=dict(zip(names,map(int,stats)));result.update(episodes=len(tasks),cover_updates=updates.value,evidence_count=count.value,prediction_nll_sum=nll.value,prediction_episodes=covered.value)

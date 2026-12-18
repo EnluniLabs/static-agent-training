@@ -16,7 +16,7 @@ __device__ void transition(const int*plan,int q,int available,int&c,int&next,int
 extern "C" __global__ void bridge_lifetime(int n,const int*model_index,const int*tasks,unsigned*states,int banks,const int*module_map,const int*pairs,const int*regions,const int*budgets,const int*plans,const double*weights,const double*expectations,const double*gates,const double*motor,const double*routing,const int*target_counts,int target_stride,const int*moves,int terms_stride,int limit,int*stats,int*traces,int*trace_count){
  int job=blockIdx.x*blockDim.x+threadIdx.x;if(job>=n)return;int mi=model_index[job],ctrl=module_map[mi*(banks+1)+banks],position=tasks[job*2],goal=tasks[job*2+1],remaining=12,records=0,counts[14]={0};RNG rng(states,n,job);int active[8],capacity[8],offset[4],module[4],slots=0;
  for(int p=0;p<banks;++p){module[p]=module_map[mi*(banks+1)+p];offset[p]=slots;for(int r=0;r<regions[module[p]];++r){active[slots]=-1;capacity[slots]=0;++slots;}}
- int obs=bridge_observation(position,goal),current=activate(obs,0,1,pairs[ctrl],weights+ctrl*QMAX*25,rng),bridge_budget=budgets[ctrl];
+ int obs=bridge_observation(position,goal),current=-1,bridge_budget=budgets[ctrl],bridge_active[8],bridge_capacity[8];if(regions[ctrl]==1)current=activate(obs,0,regions[ctrl],pairs[ctrl],weights+ctrl*QMAX*25,rng);else for(int r=0;r<regions[ctrl];++r){bridge_active[r]=activate(obs,r,regions[ctrl],pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_capacity[r]=budgets[ctrl];}
  for(int iteration=0;iteration<limit&&remaining&&position!=goal;++iteration){int first_record=records,pending=-1;
   if(current>=0){int q=current,before=bridge_budget,c,next,status,cost;transition(plans+ctrl*QMAX*4,q,before,c,next,status,cost);counts[5]+=cost;bridge_budget=before-cost;current=next;int target=-1;
    if(status){counts[6]+=status==1;counts[7]+=status==2;counts[8]+=status==3;current=-1;bridge_budget=0;}
@@ -25,9 +25,21 @@ extern "C" __global__ void bridge_lifetime(int n,const int*model_index,const int
     if(target>=target_counts[mi]-pairs[ctrl])pending=target-(target_counts[mi]-pairs[ctrl]);
    }
 #if TRACE
-   int*v=traces+(job*limit*9+records)*19;int values[]={0,iteration,-1,0,q,c,next,status,-1,-1,target,cost,before,before-cost,1,0,0,-1,-1};for(int k=0;k<19;++k)v[k]=values[k];
+   int*v=traces+(job*limit*(8+REGMAX)+records)*19;int values[]={0,iteration,-1,0,q,c,next,status,-1,-1,target,cost,before,before-cost,1,0,0,-1,-1};for(int k=0;k<19;++k)v[k]=values[k];
 #endif
    ++records;
+  }
+  if(regions[ctrl]>1){int multiplicity[8],arrivals[8],arrival_count=0;for(int r=0;r<regions[ctrl];++r)multiplicity[r]=1;
+   for(int r=0;r<regions[ctrl];++r)if(bridge_active[r]>=0)for(int previous=0;previous<r;++previous)if(bridge_active[previous]==bridge_active[r]){bridge_capacity[previous]+=bridge_capacity[r];bridge_capacity[r]=0;bridge_active[r]=-1;++multiplicity[previous];++counts[4];break;}
+   for(int r=0;r<regions[ctrl];++r){int q=bridge_active[r];if(q<0)continue;int before=bridge_capacity[r],c,next,status,cost;transition(plans+ctrl*QMAX*4,q,before,c,next,status,cost);counts[5]+=cost;bridge_active[r]=next;bridge_capacity[r]=next>=0&&status==0?before-cost:0;int target=-1;
+    if(status){counts[6]+=status==1;counts[7]+=status==2;counts[8]+=status==3;}
+    else{target=sample(routing+(mi*terms_stride+c)*target_stride,target_counts[mi],rng);++counts[11];int begin=0;for(int p=0;p<banks;++p){int nq=pairs[module[p]];if(target>=begin&&target<begin+nq){int qnext=target-begin,s=offset[p];if(active[s]==qnext){capacity[s]+=budgets[module[p]];++counts[4];}else{active[s]=qnext;capacity[s]=budgets[module[p]];}break;}begin+=nq;}if(target>=target_counts[mi]-pairs[ctrl])arrivals[arrival_count++]=target-(target_counts[mi]-pairs[ctrl]);}
+#if TRACE
+    int*v=traces+(job*1*limit*(8+REGMAX)+records)*19;int values[]={0,iteration,-1,r,q,c,next,status,-1,-1,target,cost,before,before-cost,multiplicity[r],0,0,-1,-1};for(int k=0;k<19;++k)v[k]=values[k];
+#endif
+    ++records;
+   }
+   for(int k=0;k<arrival_count;++k){int slot=-1;for(int r=0;r<regions[ctrl];++r)if(bridge_active[r]==arrivals[k]){slot=r;break;}if(slot>=0){bridge_capacity[slot]+=budgets[ctrl];++counts[4];}else{for(int r=0;r<regions[ctrl];++r)if(bridge_active[r]<0){slot=r;break;}if(slot>=0){bridge_active[slot]=arrivals[k];bridge_capacity[slot]=budgets[ctrl];}}}
   }
   int signals[8],modes[8],emitted_record[8];bool present[8];for(int s=0;s<slots;++s){signals[s]=-1;modes[s]=-1;present[s]=false;emitted_record[s]=-1;}
   for(int p=0;p<banks;++p){int m=module[p],begin=offset[p],nr=regions[m],multiplicity[8];for(int r=0;r<nr;++r)multiplicity[r]=1;
@@ -36,7 +48,7 @@ extern "C" __global__ void bridge_lifetime(int n,const int*model_index,const int
     if(status){counts[6]+=status==1;counts[7]+=status==2;counts[8]+=status==3;}
     else {present[s]=true;mode=rng.uniform()<gates[m*terms_stride+c];signal=0;if(mode)signal=112+sample(motor+(m*terms_stride+c)*9,9,rng);else for(int j=0;j<24;++j)signal=(signal<<1)|(rng.uniform()<expectations[(m*terms_stride+c)*24+j]);signals[s]=signal;modes[s]=mode;emitted_record[s]=records;}
 #if TRACE
-    int*v=traces+(job*limit*9+records)*19;int values[]={0,iteration,p,r,q,c,next,status,signal,mode,-1,cost,before,before-cost,multiplicity[r],0,0,-1,-1};for(int k=0;k<19;++k)v[k]=values[k];
+    int*v=traces+(job*limit*(8+REGMAX)+records)*19;int values[]={0,iteration,p,r,q,c,next,status,signal,mode,-1,cost,before,before-cost,multiplicity[r],0,0,-1,-1};for(int k=0;k<19;++k)v[k]=values[k];
 #endif
     ++records;
    }
@@ -54,19 +66,21 @@ extern "C" __global__ void bridge_lifetime(int n,const int*model_index,const int
   int measured=expects?bridge_observation(position,goal):-1;
   for(int s=0;s<slots;++s)if(present[s]&&modes[s]==0){int mismatch=__popc(unsigned(signals[s]^measured));++counts[9];counts[10]+=mismatch==0;counts[13]+=24-mismatch;
 #if TRACE
-   int*v=traces+(job*limit*9+emitted_record[s])*19;v[17]=measured;v[18]=mismatch;
+   int*v=traces+(job*limit*(8+REGMAX)+emitted_record[s])*19;v[17]=measured;v[18]=mismatch;
 #endif
   }
   if(measured>=0&&remaining&&position!=goal){obs=measured;
    for(int p=0;p<banks;++p){int m=module[p],nr=regions[m],begin=offset[p];bool local=false;for(int r=0;r<nr;++r)local|=present[begin+r]&&modes[begin+r]==0;
     if(local)for(int r=0;r<nr;++r)if(active[begin+r]<0){active[begin+r]=activate(obs,r,nr,pairs[m],weights+m*QMAX*25,rng);capacity[begin+r]=budgets[m];}
    }
-   if(current<0&&pending<0){current=activate(obs,0,1,pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_budget=budgets[ctrl];}
+   if(regions[ctrl]==1&&current<0&&pending<0){current=activate(obs,0,1,pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_budget=budgets[ctrl];}
+   if(regions[ctrl]>1)for(int r=0;r<regions[ctrl];++r)if(bridge_active[r]<0){bridge_active[r]=activate(obs,r,regions[ctrl],pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_capacity[r]=budgets[ctrl];}
   }
   if(pending>=0)current=pending;bool any=false;for(int s=0;s<slots;++s)any|=active[s]>=0;
-  if(current<0&&!any&&remaining&&position!=goal){obs=bridge_observation(position,goal);current=activate(obs,0,1,pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_budget=budgets[ctrl];}
+  if(regions[ctrl]==1&&current<0&&!any&&remaining&&position!=goal){obs=bridge_observation(position,goal);current=activate(obs,0,1,pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_budget=budgets[ctrl];}
+  if(regions[ctrl]>1&&!any&&remaining&&position!=goal){bool bridge_any=false;for(int r=0;r<regions[ctrl];++r)bridge_any|=bridge_active[r]>=0;if(!bridge_any){obs=bridge_observation(position,goal);for(int r=0;r<regions[ctrl];++r){bridge_active[r]=activate(obs,r,regions[ctrl],pairs[ctrl],weights+ctrl*QMAX*25,rng);bridge_capacity[r]=budgets[ctrl];}}}
 #if TRACE
-  for(int k=first_record;k<records;++k){int*v=traces+(job*limit*9+k)*19;v[15]=position;v[16]=12-remaining;}
+  for(int k=first_record;k<records;++k){int*v=traces+(job*limit*(8+REGMAX)+k)*19;v[15]=position;v[16]=12-remaining;}
 #endif
   ++counts[1];
  }

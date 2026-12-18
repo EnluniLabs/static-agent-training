@@ -35,7 +35,7 @@ def evaluate_native(model,tasks,*,seed,round_limit,trace,learning='off',rate=.05
   e=flat(m.embedding);o=flat(m.expectations);g=flat(m.mode_logits);a=flat(m.action_logits);keep.extend([ast,roots,pairs,states,e,o,g,a]);weight_buffers.append((e,o))
   return Bank(count,len(m.term_ids),len(m.ids),m.regions,m.reduction_budget,m.max_nodes,ast,roots,pairs,states,e,o,g,a)
  parents=(Bank*len(model.parents))(*(bank(p) for p in model.parents));controller=bank(model.core)
- if len(tasks)*round_limit*9>2**31-1:raise ValueError('Trace budget overflow')
+ if len(tasks)*round_limit*(8+model.regions)>2**31-1:raise ValueError('Trace budget overflow')
  t=(c.c_int*(2*len(tasks)))(*(v for task in tasks for v in task));world=model.world()
  if environment=='lights-out-2x2':
   from .agent_z_environment import LightsOut
@@ -43,7 +43,7 @@ def evaluate_native(model,tasks,*,seed,round_limit,trace,learning='off',rate=.05
  if environment=='grid-2d':
   from .grid_2d_environment import Grid2D
   world=Grid2D()
- moves=(c.c_int*9)(*(world.actions[k] for k in sorted(world.actions)));rng=(c.c_uint32*625)(*random.Random(seed).getstate()[1]);routes=flat(model.target_logits);stats=(c.c_int*14)();records=(Trace*(len(tasks)*round_limit*9))() if trace else None
+ moves=(c.c_int*9)(*(world.actions[k] for k in sorted(world.actions)));rng=(c.c_uint32*625)(*random.Random(seed).getstate()[1]);routes=flat(model.target_logits);stats=(c.c_int*14)();records=(Trace*(len(tasks)*round_limit*(8+model.regions)))() if trace else None
  mapping=(c.c_int*model.width)(*observation_map) if observation_map is not None else None
  rc=(kernel() if native_library is None else native_library.sb_evaluate)(model.width,int(model.balanced_input),len(parents),parents,c.byref(controller),len(tasks),round_limit,t,moves,rng,routes,(2 if environment=='grid-2d' else int(environment=='lights-out-2x2')),rate if learning in ('empirical','input','input-evidence') else 0,rate if learning=='empirical' else 0,int(learning=='input-evidence'),mapping,stats,records)
  if rc:raise RuntimeError('Native S bridge evaluation failed')

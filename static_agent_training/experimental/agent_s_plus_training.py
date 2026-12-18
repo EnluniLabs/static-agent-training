@@ -2,7 +2,7 @@
 import argparse,json,os,random,time
 from pathlib import Path
 from functools import lru_cache
-from dataclasses import asdict
+from dataclasses import asdict,replace
 from ..initialize import generate_term,term_id
 from ..mutation import mutate_seed_pairs
 from ..repertoire import freeze
@@ -37,17 +37,20 @@ def build(*args,parent=None,**kwargs):
 def evaluate(model,tasks,*,learning='off',**kwargs):
  return evaluate_plus(model,tasks,learning='local-legacy' if learning=='empirical' else 'local' if learning=='input-evidence' else learning,**kwargs)
 
-def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='global',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,environment='original',evaluation_protocol=None,self_score_weight=0.,self_score_protocol=None,measure_expectations=False,evidence_clock='permanent',feedback_half_life=10000):
- if any(type(v)is not int or v<1 for v in [population,generations,episodes,round_limit]) or direction not in ('mixed','left','right') or not 1<=min_distance<=max_distance<=40 or learning not in ('off','global','local','input-evidence','local-legacy','global-legacy','empirical') or backend not in ('native','gpu','cpu-batch'):raise ValueError('Invalid Agent S+ run settings')
+def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='global',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,environment='original',evaluation_protocol=None,self_score_weight=0.,self_score_protocol=None,measure_expectations=False,evidence_clock='permanent',feedback_half_life=10000,measure_directions=False,sensory_regions=2,chains_per_region=1):
+ if any(type(v)is not int or v<1 for v in [population,generations,episodes,round_limit]) or direction not in ('mixed','left','right','vertical') or not 1<=min_distance<=max_distance<=40 or learning not in ('off','global','local','input-evidence','local-legacy','global-legacy','empirical') or backend not in ('native','gpu','cpu-batch'):raise ValueError('Invalid Agent S+ run settings')
+ if type(sensory_regions) is not int or not 1<=sensory_regions<=8 or type(chains_per_region) is not int or not 1<=chains_per_region<=16//sensory_regions:raise ValueError('Invalid specialist activation capacity')
+ if (sensory_regions,chains_per_region)!=(2,1) and not (backend=='native' or (backend=='gpu' and learning=='global' and evidence_clock=='local')):raise ValueError('Expanded activation requires native CPU or cooperative GPU local-clock learning')
  if self_score_protocol not in (None,'coverage-geomean-likelihood-v1'):raise ValueError('Unsupported self-scoring protocol')
  if not 0<=self_score_weight<=1:raise ValueError('Self score weight must be in [0,1]')
  if self_score_weight and backend!='native' and learning!='off':raise ValueError('Lifetime self-scoring requires the native CPU backend')
  if measure_expectations and environment!='original':raise ValueError('Expectation correlation currently requires original number line')
+ if direction=='vertical' and environment!='grid-2d':raise ValueError('Vertical training requires grid-2d')
  if environment=='lights-out-3x3':environment='lights-out'
  if environment not in ('original','lights-out','lights-out-2x2','grid-2d'):raise ValueError('Unsupported training environment')
  gpu_learning=backend=='gpu' and learning=='global' and evidence_clock=='local'
  if gpu_learning:
-  if environment!='original' or self_score_weight or measure_expectations or round_limit!=64:raise ValueError('GPU local-clock learning requires original world, 64 rounds and goal-only fitness')
+  if environment not in ('original','lights-out-2x2','grid-2d') or self_score_weight or measure_expectations or round_limit!=64:raise ValueError('GPU local-clock learning requires a supported world, 64 rounds and goal-only fitness')
   if evaluation_protocol not in (None,'native-serial-learning-v1'):raise ValueError('Unsupported GPU learning RNG protocol')
   evaluation_protocol='native-serial-learning-v1'
  elif backend!='native':
@@ -57,11 +60,14 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
   evaluation_protocol=PROTOCOL
  elif evaluation_protocol is not None:raise ValueError('Native historical backend uses the original serial RNG protocol')
  if evidence_clock not in ('permanent','local','global') or feedback_half_life<=0:raise ValueError('Invalid evidence clock')
- if evidence_clock!='permanent' and ((backend!='native' and not gpu_learning) or learning!='global' or environment!='original' or round_limit!=64):raise ValueError('Unsupported evidence clock/backend combination')
+ if evidence_clock!='permanent' and ((backend!='native' and not gpu_learning) or learning!='global' or (environment!='original' and not (gpu_learning and environment in ('lights-out-2x2','grid-2d'))) or round_limit!=64):raise ValueError('Unsupported evidence clock/backend combination')
  directory=Path(directory);directory.mkdir(parents=True,exist_ok=True);checkpoint=directory/'checkpoint.json.gz'
  settings=dict(seed=seed,population=population,generations=generations,episodes=episodes,learning=learning,rate=rate,speciation=speciation,structure_preset=structure_preset,backend=backend,round_limit=round_limit,reduction_budget=reduction_budget,max_nodes=max_nodes,direction=direction,min_distance=min_distance,max_distance=max_distance)
+ if sensory_regions!=2:settings['sensory_regions']=sensory_regions
+ if chains_per_region!=1:settings['chains_per_region']=chains_per_region
  if evidence_clock!='permanent':settings.update(evidence_clock=evidence_clock,feedback_half_life=feedback_half_life)
  if measure_expectations:settings['measure_expectations']=True
+ if measure_directions:settings['measure_directions']=True
  if self_score_weight:settings.update(self_score_weight=self_score_weight,self_score_protocol='coverage-geomean-likelihood-v1')
  if evaluation_protocol is not None:settings['evaluation_protocol']=evaluation_protocol
  if environment!='original':settings['environment']=environment
@@ -82,15 +88,20 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
    data=read_z_artifact(initial_population)
    if data.get('schema_version')!='crt-agent-s-plus-population-v1':raise ValueError('Expected Agent S+ candidates')
    members=[load(r) for r in data['members'][:population]]
-   if any((m.width,m.regions,m.balanced_input,m.reduction_budget,m.max_nodes)!=(24,2,True,reduction_budget,max_nodes) for m,*_ in members):raise ValueError('Seed Agent S+ candidates must match the24-bit two-region interface and reduction limits')
+   if any((m.width,m.regions,m.balanced_input,m.reduction_budget,m.max_nodes)!=(24,sensory_regions,True,reduction_budget,max_nodes) for m,*_ in members):raise ValueError('Seed Agent S+ candidates must match the configured 24-bit sensory interface and reduction limits')
   for _ in range(len(members),population):
    seeds=[(generate_term(rng,config.mutation.generator),generate_term(rng,config.mutation.generator)) for _ in range(config.initial_pairs)];budgets=[config.chain_budget]*len(seeds)
-   model,stops=build(seeds,budgets,rng,config,kernels=kernels,reduction_budget=reduction_budget,max_nodes=max_nodes);members.append((model,seeds,budgets,stops))
+   model,stops=build(seeds,budgets,rng,config,kernels=kernels,reduction_budget=reduction_budget,max_nodes=max_nodes,sensory_regions=sensory_regions);members.append((model,seeds,budgets,stops))
   if speciation:niches=Niches(population);niches.seed(m.structure for m,*_ in members)
- def report(status):write_json(directory/'report.json',dict(schema_version='crt-agent-s-plus-run-v1',status=status,pid=os.getpid(),config=settings|dict(model='agent-s-plus',environment=environment,regions=2,sensory_partitions=2,action_policy='batch')))
+ def report(status):write_json(directory/'report.json',dict(schema_version='crt-agent-s-plus-run-v1',status=status,pid=os.getpid(),config=settings|dict(model='agent-s-plus',environment=environment,regions=sensory_regions,sensory_partitions=sensory_regions,action_policy='batch')))
  def save():write_json(checkpoint,dict(schema_version='crt-agent-s-plus-checkpoint-v1',settings=settings,history=history,rng=rng.getstate(),population=[pack(m) for m in members],**({'niches':niches.to_data()} if niches else {})),fast=True)
  def offspring(record):
-  parent,seeds,budgets,stops=record;mut=config.mutation;operators=dict(subtree=mut.subtree_probability,term=mut.term_probability,insert=mut.insertion_probability,delete=mut.deletion_probability)
+  parent,seeds,budgets,stops=record;mut=config.mutation
+  # Directly merged developed terms can exceed the original seed-generator
+  # envelope. Grandfather their actual size/depth; never truncate inherited terms.
+  from ..initialize import depth,node_count
+  mut=replace(mut,max_depth=max(mut.max_depth,max(depth(t) for pair in seeds for t in pair)),max_nodes=max(mut.max_nodes,max(node_count(t) for pair in seeds for t in pair)))
+  operators=dict(subtree=mut.subtree_probability,term=mut.term_probability,insert=mut.insertion_probability,delete=mut.deletion_probability)
   selected={k:rng.random()<p for k,p in operators.items()};newseeds,newbudgets,_=mutate_seed_pairs(seeds,budgets,config=mut,selected=selected,seeds={k:rng.getrandbits(64) for k in operators})
   same=newseeds==seeds and newbudgets==budgets
   model,stops=build(newseeds,newbudgets,rng,config,parent=parent,kernels=kernels,inherited_structure=(parent.structure,stops) if same else None,mutate_weights=rng.random()<mut.weight_probability)
@@ -101,7 +112,17 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
  elif environment=='grid-2d':
   from .grid_2d_environment import task_split,sample_tasks
   split=task_split(seed)
-  def draw(label,allowed):return sample_tasks(label,episodes,allowed)
+  def draw(label,allowed):
+   if direction!='vertical':return sample_tasks(label,episodes,allowed)
+   rows=[[],[]]
+   for goal in allowed:
+    for y in range(7):
+     start=y*7+goal%7
+     if start!=goal:rows[int(start>goal)].append((start,goal))
+   rng=random.Random(label)
+   tasks=rng.choices(rows[0],k=(episodes+1)//2)+rng.choices(rows[1],k=episodes//2)
+   rng.shuffle(tasks)
+   return tasks
   write_json(directory/'task-split.json',split)
  else:
   from ..lights_out import solutions,sample_tasks
@@ -112,10 +133,10 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
   if evidence_clock!='permanent' and kwargs.get('learning')=='global':
    from .agent_s_plus_feedback_clock import evaluate as clock_evaluate
    keep=kwargs.pop('return_state',False);kwargs.pop('learning');kwargs.pop('rate',None);kwargs.pop('round_limit',None)
-   result=clock_evaluate(model,tasks,clock=evidence_clock,feedback_half_life=feedback_half_life,**kwargs)
+   result=clock_evaluate(model,tasks,clock=evidence_clock,feedback_half_life=feedback_half_life,chains_per_region=chains_per_region,**kwargs)
    if not keep:result.pop('state')
    return result
-  return evaluate(model,tasks,environment=environment,**kwargs)
+  return evaluate(model,tasks,environment=environment,chains_per_region=chains_per_region,**kwargs)
  held=draw(f's:{seed}:held',split['assessment']);started=time.perf_counter()
  save();report('running')
  try:
@@ -127,7 +148,7 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
    if backend=='native':scores=[score(m,tasks,seed=f's:{seed}:replay:{generation}',learning=learning,rate=rate,round_limit=round_limit) for m,*_ in members]
    elif gpu_learning:
     from .agent_s_plus_learning_gpu import scores as learning_scores
-    scores=learning_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',feedback_half_life=feedback_half_life,round_limit=round_limit)
+    scores=learning_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',feedback_half_life=feedback_half_life,round_limit=round_limit,chains_per_region=chains_per_region,environment=environment)
    else:
     from .agent_s_plus_population_eval import scores as population_scores
     scores=population_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',backend=backend,round_limit=round_limit,self_score=bool(self_score_weight or measure_expectations))
@@ -148,6 +169,11 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
     post=score(adapted,held,seed=f's:{seed}:held:replay',learning='off',round_limit=round_limit)
     row.update(held_out_after_lifetime=post['successes']/episodes,champion_cover_updates=learned['cover_updates'],champion_tested_predictions=learned['tested'],champion_moved_coordinates=sum(i!=j for j,i in enumerate(adapted.permutation)))
     write_json(directory/'adapted-champions'/f'{generation+1:05d}.json.gz',adapted.to_data())
+   if measure_directions and environment=='original':
+    directional_champion=adapted if evidence_clock!='permanent' else champion
+    for side in ['left','right']:
+     directional=sample(f's:{seed}:held:{side}',episodes,split['assessment'],side,min_distance,max_distance)
+     row['held_out_'+side]=score(directional_champion,directional,seed=f's:{seed}:held:{side}:replay',learning='off',round_limit=round_limit)['successes']/episodes
    if self_score_weight:
     row.update(selection_fitness=scores[ranks[0]]['selection_fitness'],mean_selection_fitness=sum(r['selection_fitness'] for r in scores)/population,expectation_score=scores[ranks[0]]['expectation_score'],mean_expectation_score=sum(r['expectation_score'] for r in scores)/population,prediction_coverage=scores[ranks[0]]['prediction_coverage'],mean_prediction_coverage=sum(r['prediction_coverage'] for r in scores)/population,max_goal_success=max(r['successes'] for r in scores)/episodes)
    if measure_expectations:
@@ -181,11 +207,11 @@ def run(*,directory,seed=7,population=8,generations=3,episodes=100,learning='glo
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--workspace-directory',type=Path);parser.add_argument('--resume',type=Path);parser.add_argument('--candidate',type=Path);parser.add_argument('--initial-population',type=Path);parser.add_argument('--output',type=Path)
- for key,default in [('seed',7),('population',8),('generations',3),('episodes',100),('round-limit',64),('reduction-budget',64),('max-nodes',256),('min-distance',1),('max-distance',40)]:parser.add_argument('--'+key,type=int,default=default)
+ for key,default in [('seed',7),('population',8),('generations',3),('episodes',100),('round-limit',64),('reduction-budget',64),('max-nodes',256),('min-distance',1),('max-distance',40),('sensory-regions',2),('chains-per-region',1)]:parser.add_argument('--'+key,type=int,default=default)
  parser.add_argument('--environment',choices=('original','lights-out','lights-out-3x3','lights-out-2x2','grid-2d'),default='original')
  parser.add_argument('--evidence-clock',choices=('permanent','global','local'),default='permanent');parser.add_argument('--feedback-half-life',type=float,default=10000)
- parser.add_argument('--self-score-weight',type=float,default=0.);parser.add_argument('--measure-expectations',action='store_true')
- parser.add_argument('--learning',choices=('off','global','local','input-evidence','local-legacy','global-legacy','empirical'),default='global');parser.add_argument('--rate',type=float,default=.05);parser.add_argument('--backend',choices=('native','gpu'),default='native');parser.add_argument('--direction',choices=('mixed','left','right'),default='mixed');parser.add_argument('--structure-preset',choices=('baseline','exploratory'),default='baseline');parser.add_argument('--speciation',action=argparse.BooleanOptionalAction,default=True)
+ parser.add_argument('--self-score-weight',type=float,default=0.);parser.add_argument('--measure-expectations',action='store_true');parser.add_argument('--measure-directions',action='store_true')
+ parser.add_argument('--learning',choices=('off','global','local','input-evidence','local-legacy','global-legacy','empirical'),default='global');parser.add_argument('--rate',type=float,default=.05);parser.add_argument('--backend',choices=('native','gpu'),default='native');parser.add_argument('--direction',choices=('mixed','left','right','vertical'),default='mixed');parser.add_argument('--structure-preset',choices=('baseline','exploratory'),default='baseline');parser.add_argument('--speciation',action=argparse.BooleanOptionalAction,default=True)
  args=parser.parse_args()
  if args.candidate:
   raw=read_z_artifact(args.candidate);raw=raw.get('champion',raw)
@@ -199,10 +225,10 @@ def main():
    tasks=sample_tasks(f's:{args.seed}:assessment',args.episodes,environment='lights-out' if args.environment=='lights-out-3x3' else args.environment)
   else:
    split=partitions(args.seed,include_zero=True,environment='original');tasks=sample(f's:{args.seed}:assessment',args.episodes,split['assessment'],args.direction,args.min_distance,args.max_distance)
-  print(json.dumps(evaluate(model,tasks,seed=args.seed,learning=args.learning,rate=args.rate,round_limit=args.round_limit,environment='lights-out' if args.environment=='lights-out-3x3' else args.environment),indent=2));return
+  print(json.dumps(evaluate(model,tasks,seed=args.seed,learning=args.learning,rate=args.rate,round_limit=args.round_limit,chains_per_region=args.chains_per_region,environment='lights-out' if args.environment=='lights-out-3x3' else args.environment),indent=2));return
  directory=args.resume or args.workspace_directory
  if directory is None:parser.error('Choose --workspace-directory, --resume or --candidate')
- settings={k:getattr(args,k) for k in ['seed','population','generations','episodes','learning','rate','speciation','structure_preset','backend','round_limit','reduction_budget','max_nodes','direction','min_distance','max_distance','environment','self_score_weight','measure_expectations','evidence_clock','feedback_half_life']}
+ settings={k:getattr(args,k) for k in ['seed','population','generations','episodes','learning','rate','speciation','structure_preset','backend','round_limit','reduction_budget','max_nodes','direction','min_distance','max_distance','environment','self_score_weight','measure_expectations','measure_directions','evidence_clock','feedback_half_life','sensory_regions','chains_per_region']}
  if args.resume:
   saved=read_z_artifact(directory/'checkpoint.json.gz');target=settings['generations'];settings=saved['settings']|dict(generations=target)
  def progress(row):print(f"Generation {row['generation']}/{settings['generations']} | mean {row['mean']:.1%} | best {row['best']:.1%} | frozen {row['held_out']:.1%} | pairs {row['repertoire']} | result terms {row['output_terms']}",flush=True)

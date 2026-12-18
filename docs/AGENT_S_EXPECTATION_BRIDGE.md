@@ -49,3 +49,14 @@ The first run uses the original mixed-direction number line. This is an experime
 ## Optional all-learning assessment
 
 The CPU and CUDA APIs accept `specialist_learning=True` as an explicit opt-in. Each specialist then retains its own region-preserving covering and feedback-local evidence clock, learned from its own tested expectations. The bridge continues to learn solely from its own expectations. Source weights, lambda structure and evolved gates/target heads remain fixed. Adapted bank coverings serialize in `bank_covers` and materialize for frozen tests. Defaults and the active evolutionary training runner still freeze specialists. Native/CUDA continuation and switch-isolation tests cover this opt-in; 37 selected tests passed.
+
+
+## Two-region expectation bridge (December 8)
+
+New training sessions default to two bridge sensory regions (`--regions 2`, configurable 1–8), matching specialist regional execution. Historical serialized controllers retain their saved region count and old one-region execution. Initial feedback activates one chain per bridge region; later feedback fills vacant bridge slots while other bridge chains continue. Equal active junction pairs pool their remaining reduction budgets and execute once. Each owner independently emits either an internal activation or a sensory expectation; direct physical bridge actions remain forbidden.
+
+Every bridge expectation in a round receives the same post-specialist-batch physical measurement, including a requested measurement when no specialist emits an expectation. Feedback is assigned to each actual emitting bridge term. Canonical bridge expectation logits provide evidence for its own global covering; feedback from specialist expectations does not update that covering. Evidence is accumulated in deterministic region order from the pre-update mappings, and one covering solve is applied after round execution. Bridge permutations preserve sensory regions. Specialist coverings remain independent and are updated only when specialist learning is explicitly enabled.
+
+The C++ native evaluator and CUDA complete-lifetime kernel support the multi-region behavior. CPU/GPU tests cover learning off/on, opt-in specialist learning, state serialization and continuation, own-feedback evidence, pooling, no direct motors, and a small GPU evolution/resume check. The historical one-region cases remain tested.
+
+The next composition experiment evolves a fresh two-region expectation bridge over the existing grounded left/right specialists. Specialist lifetime learning is disabled during evolution; bridge learning is enabled. Both bridge and specialists must be enabled for the planned whole-system rewired adaptation assessment, with compatible rewiring, return recovery and incompatible-exposure shielding reported separately. No claim of reliable composition plus shielding is established by implementing this combination.

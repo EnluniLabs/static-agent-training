@@ -260,7 +260,7 @@ class SessionManager:
             if preset not in ('baseline', 'exploratory') or learning != 'off':
                 raise ValueError('Choose a supported bridge structure profile and learning mode')
             args = ['--workspace-directory', str(directory), '--backend', 'native', '--structure-preset', preset, '--learning', learning]
-            for key, default, low, high in (('population', 32, 1, 4096), ('generations', 50, 1, 1000000), ('episodes', 500, 1, 1000000), ('regions', 1, 1, 1), ('seed', 7, 0, 2 ** 32 - 1)):
+            for key, default, low, high in (('population', 32, 1, 4096), ('generations', 50, 1, 1000000), ('episodes', 500, 1, 1000000), ('regions', 2, 1, 8), ('seed', 7, 0, 2 ** 32 - 1)):
                 args += ['--' + key, str(integer(config, key, default, low, high))]
             from .populations import read_population
             if config.get('initial_population'):

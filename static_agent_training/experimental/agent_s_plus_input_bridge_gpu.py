@@ -11,6 +11,20 @@ def scores(states,tasks,*,seed,learning=True,feedback_half_life=10000.,round_lim
  states=list(states);tasks=tuple(tasks)
  if not states or not tasks or not math.isfinite(feedback_half_life) or feedback_half_life<=0:raise ValueError('Nonempty states/tasks and positive finite half life required')
  models=[validate(s) for s in states]
+ if any(m.regions>1 for m in models):
+  # Reuse the native-equivalent multi-region package kernel; bank learning remains disabled.
+  from .agent_s_plus_learning_bridge import create as package_create
+  from .agent_s_plus_learning_bridge_gpu import scores as package_scores
+  packages=[]
+  for model,state in zip(models,states):
+   package=package_create(model)
+   for key in ['permutation','evidence','evidence_count']:package[key]=state[key]
+   packages.append(package)
+  rows=package_scores(packages,tasks,seed=seed,bridge_learning=learning,specialist_learning=False,feedback_half_life=feedback_half_life,round_limit=round_limit)
+  for row in rows:
+   state=row['state'];row['state']={key:state[key] for key in ['source','permutation','evidence','evidence_count']};row['state']['schema_version']=SCHEMA
+   row.pop('bank_cover_updates');row.pop('bank_tested')
+  return rows
  from .agent_s import validate_evaluation
  for model in models:validate_evaluation(model.core,tasks,'off',0.,round_limit)
  resident=ResidentBridge(models,round_limit=round_limit);e=resident.engine;n=len(models);episodes=len(tasks)

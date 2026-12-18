@@ -13,6 +13,7 @@ def validate(state):
  if state.get('schema_version')!=SCHEMA:raise ValueError('Expected S+ input bridge')
  model=AgentSBridge.from_data(state['source']);w=model.width
  if sorted(state['permutation'])!=list(range(w)) or len(state['evidence'])!=w or any(len(row)!=w or any(not math.isfinite(v) or v<0 for v in row) for row in state['evidence']) or type(state['evidence_count'])is not int or not 0<=state['evidence_count']<2**31:raise ValueError('Invalid bridge input covering')
+ if any(i%model.regions!=j%model.regions for j,i in enumerate(state['permutation'])):raise ValueError('Bridge covering must preserve sensory regions')
  return model
 def materialize(state):
  model=validate(state);data=model.to_data();p=state['permutation'];data['controller']['embedding']=[[row[0]]+[row[j+1] for j in p] for row in model.embedding];return AgentSBridge.from_data(data)

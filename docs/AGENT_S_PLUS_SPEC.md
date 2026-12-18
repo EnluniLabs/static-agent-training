@@ -57,3 +57,27 @@ Each candidate retains its original source plus T, evidence, and materialized ta
 The attached alphaXiv saved page contains the paper's abstract and opening pages. Platonic Reasoning uses a frozen source encoder and a target JEPA trained on unpaired text; pairs are still used for view selection/calibration and for a linear map. It does not supply this interaction-based learning rule or show that arbitrary pretrained representations are exactly linearly alignable. Source: Randall Balestriero and Yann LeCun, Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data, arXiv:2611.41696, https://www.alphaxiv.org/abs/2611.41696 .
 
 The present hypothesis is different: one original covering plus fixed lambda-derived structure constrains a new covering. A successful limited permutation test would establish an instance of global re-representation, not universality, improved learning complexity, or a causal advantage from lambda coherence.
+
+### Experimental specialist activation capacity
+
+The native CPU specialist assessment accepts `chains_per_region` in
+`static_agent_training.experimental.agent_s_plus.evaluate`. The default is one.
+The total capacity across regions is at most sixteen live chains. For a two-region
+specialist, `chains_per_region=2` permits four live chains.
+
+Each region samples one activation at episode start. A subsequent measurement
+can launch one new chain per region with a free slot, even if an older chain
+from that region is still running. Full regions keep their active chains.
+New chains enter on the next tick. Before each tick's reductions, chains at
+the same ordered pair pool their remaining reduction budget and input learning
+credit. Arrivals on different ticks do not wait for one another. Every live
+chain advances by one pair transition per tick, and environmental interpretation
+still operates on the round's batch. No extra measurements are introduced.
+
+Capacity is an evaluation option. GPU evolution, bridge execution, and existing
+candidate serialization keep their current behavior.
+
+Use `sensory_regions=4, chains_per_region=4` for a four-region assessment
+with up to 16 simultaneous chains. Changing from two to four regions changes
+which sensor columns each activation uses. The evaluator repartitions an
+unadapted source in memory and leaves the saved candidate untouched.

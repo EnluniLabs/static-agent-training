@@ -62,7 +62,15 @@ class AgentSPlus:
   return cls(AgentS.from_data(data['source']),**values)
  def reset_covering(self):return AgentSPlus(self.base)
 
-def evaluate(model,tasks,*,seed=0,learning='off',rate=.05,round_limit=64,trace=False,return_state=False,environment_permutation=None,environment='original'):
+def evaluate(model,tasks,*,seed=0,learning='off',rate=.05,round_limit=64,trace=False,return_state=False,environment_permutation=None,environment='original',chains_per_region=1,sensory_regions=None):
+ if sensory_regions is not None and (type(sensory_regions) is not int or not 1<=sensory_regions<=min(8,model.width)):
+  raise ValueError('Invalid sensory region count')
+ if sensory_regions is not None and sensory_regions!=model.regions:
+  if model.adaptation!='none' or model.evidence_count or list(model.permutation)!=list(range(model.width)):
+   raise ValueError('Changing sensory partitions requires an unadapted source')
+  data=model.base.to_data()
+  data['regions']=sensory_regions
+  model=AgentSPlus(AgentS.from_data(data))
  from .agent_s_plus_environment import RewiredNumberLine
  spec=RewiredNumberLine.create() if environment=='rewired-number-line' else environment if isinstance(environment,RewiredNumberLine) else None
  if spec is not None:
@@ -93,7 +101,7 @@ def evaluate(model,tasks,*,seed=0,learning='off',rate=.05,round_limit=64,trace=F
  if model.evidence_count+len(tasks)*round_limit*model.regions>=2**31:raise ValueError('Covering evidence count would overflow')
  env=validate_permutation(list(range(model.width)) if environment_permutation is None else environment_permutation,model.width)
  from .agent_s_plus_kernels import evaluate_native
- result=evaluate_native(model,tasks,seed=seed,learning=learning,rate=rate,round_limit=round_limit,trace=trace,environment_permutation=env,environment=environment)
+ result=evaluate_native(model,tasks,seed=seed,learning=learning,rate=rate,round_limit=round_limit,trace=trace,environment_permutation=env,environment=environment,chains_per_region=chains_per_region)
  if not return_state:result.pop('state')
  return result
 

@@ -1,0 +1,7 @@
+{
+ "activation2":"runs/splus-full-build-001-two-region-frozen-20261208-192510/assessments/rewired-all-learning-100k-20261208-214623/source-champion.json.gz",
+ "activation1":"runs/splus-full-build-001-grounded-activation-only-20261208-105950/snapshots/00680.json.gz",
+ "direct":"runs/splus-full-build-001-direct-merge-learning-20261211-120518/adapted-champions/00620.json.gz",
+ "expectation1":"runs/splus-full-build-001-expectation-all-learning-20261207-181523/adapted-champions/01599.json.gz",
+ "expectation2":"runs/splus-full-build-001-two-region-expectation-all-learning-20261208-231631/adapted-champions/02260.json.gz"
+}

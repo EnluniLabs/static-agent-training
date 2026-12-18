@@ -31,6 +31,7 @@ capabilities. Learned-weight inheritance is optional and disabled by default.
 
 Documentation:
 
+- [Provisional Agent S+ standard working procedure](docs/SPLUS_STANDARD_WORKING_PROCEDURE.md)
 - [Implementation and experiment boundaries](docs/IMPLEMENTATION.md)
 - [Environment interface](docs/specs/ENVIRONMENT_INTERFACE.md)
 - [Experimental type-agnostic signal model](docs/AGNOSTIC_INTERFACE.md)

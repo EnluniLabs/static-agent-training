@@ -46,13 +46,16 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
  Random rng(state);std::vector<Runtime> runtime;for(int p=0;p<banks;++p)runtime.emplace_back(ps[p]);Runtime bridge(controller);
  int total=controller.pairs;for(int p=0;p<banks;++p)total+=ps[p].pairs;
  int wins=0,actions=0,rounds=0,records=0,pooled=0,beta=0,failed_budget=0,failed_size=0,unmapped=0,tested=0,correct=0,internal=0;
- std::vector<double> prob;std::vector<std::vector<int>> active(banks),capacity(banks);InputLearning input;input.evidence_only=input_rule==1;std::vector<std::vector<Contributions>> delta;for(int p=0;p<banks;++p){input.add_table(ps[p].pairs,bits,ps[p].regions,ps[p].embedding);delta.emplace_back(ps[p].terms*bits);}input.add_table(controller.pairs,bits,1,controller.embedding);std::vector<std::vector<std::vector<int>>> lineage(banks);int bit_correct=0;SB_INPUT_COVER_START(bits,controller);
+ std::vector<double> prob;std::vector<std::vector<int>> active(banks),capacity(banks);InputLearning input;input.evidence_only=input_rule==1;std::vector<std::vector<Contributions>> delta;for(int p=0;p<banks;++p){input.add_table(ps[p].pairs,bits,ps[p].regions,ps[p].embedding);delta.emplace_back(ps[p].terms*bits);}input.add_table(controller.pairs,bits,controller.regions,controller.embedding);std::vector<std::vector<std::vector<int>>> lineage(banks);int bit_correct=0;SB_INPUT_COVER_START(bits,controller);
  auto activate=[&](int bankid,int r,int obs,std::vector<int>& origin){const auto& bank=bankid==banks?controller:ps[bankid];auto values=signal_bits<bits>(obs);prob.resize(bank.pairs);z_embedding(bank.pairs,bits,r,bank.regions,bank.embedding,values.data(),prob.data());int q=sample(prob,rng);origin=input.capture(bankid,r,obs,q,prob,rate);return q;};
  for(int episode=0;episode<episodes;++episode){
   if(bank_cover::state.clock==1)for(int p=0;p<banks;++p)bank_cover::decay(p,bank_cover::state.half);
   ObservationWorld<bits,puzzle,balanced,grid> world(tasks[episode*2],tasks[episode*2+1],moves,observation_map);int obs=world.measurement();input.episode();
   for(int p=0;p<banks;++p){active[p].assign(ps[p].regions,-1);capacity[p].assign(ps[p].regions,0);lineage[p].assign(ps[p].regions,{});}
-  std::vector<int> controller_credit;int current=activate(banks,0,obs,controller_credit),bridge_budget=controller.budget;
+  std::vector<int> controller_credit;int current=-1,bridge_budget=controller.budget;
+  std::vector<int> bridge_active(controller.regions,-1),bridge_capacity(controller.regions,controller.budget);std::vector<std::vector<int>> bridge_credit(controller.regions);
+  if(controller.regions==1)current=activate(banks,0,obs,controller_credit);
+  else for(int r=0;r<controller.regions;++r)bridge_active[r]=activate(banks,r,obs,bridge_credit[r]);
   for(int iteration=0;iteration<limit&&!world.done();++iteration){
    int first_record=records,pending=-1;
    auto record=[&](SBTrace e){e.observation=-1;e.mismatches=-1;if(trace)trace[records]=e;++records;};
@@ -63,6 +66,24 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
      if(target>=total-controller.pairs)pending=target-(total-controller.pairs);
     }
     record({episode,rounds,-1,0,q,t[0],t[1],t[2],-1,-1,target,t[3],before,before-t[3],1,0,0});
+   }
+   if(controller.regions>1){
+    std::vector<int> multiplicity(controller.regions,1);std::map<int,int> owners;
+    for(int r=0;r<controller.regions;++r)if(bridge_active[r]>=0){auto it=owners.find(bridge_active[r]);if(it==owners.end())owners[bridge_active[r]]=r;else{int owner=it->second;bridge_capacity[owner]+=bridge_capacity[r];pool_credit(bridge_credit[owner],bridge_credit[r]);bridge_credit[r].clear();bridge_capacity[r]=0;bridge_active[r]=-1;++multiplicity[owner];++pooled;}}
+    std::vector<std::pair<int,std::vector<int>>> arrivals;
+    for(int r=0;r<controller.regions;++r){int q=bridge_active[r];if(q<0)continue;int before=bridge_capacity[r];auto t=bridge.reduce(q,before);beta+=t[3];bridge_active[r]=t[1];bridge_capacity[r]=t[1]>=0&&t[2]==0?before-t[3]:0;int target=-1;
+     if(t[2]){failed_budget+=t[2]==1;failed_size+=t[2]==2;unmapped+=t[2]==3;}
+     else{softmax(routing+t[0]*total,total,prob);target=sample(prob,rng);++internal;int offset=0;
+      for(int p=0;p<banks;++p){if(target>=offset&&target<offset+ps[p].pairs){int next=target-offset;if(active[p][0]==next){capacity[p][0]+=ps[p].budget;pool_credit(lineage[p][0],bridge_credit[r]);++pooled;}else{active[p][0]=next;capacity[p][0]=ps[p].budget;lineage[p][0]=bridge_credit[r];}break;}offset+=ps[p].pairs;}
+      if(target>=total-controller.pairs)arrivals.emplace_back(target-(total-controller.pairs),bridge_credit[r]);
+     }
+     record({episode,rounds,-1,r,q,t[0],t[1],t[2],-1,-1,target,t[3],before,before-t[3],multiplicity[r],0,0});
+    }
+    // Internal arrivals cannot replace a running chain. Equal junctions pool.
+    for(const auto& arrival:arrivals){int slot=-1;for(int r=0;r<controller.regions;++r)if(bridge_active[r]==arrival.first){slot=r;break;}
+     if(slot>=0){bridge_capacity[slot]+=controller.budget;pool_credit(bridge_credit[slot],arrival.second);++pooled;}
+     else{for(int r=0;r<controller.regions;++r)if(bridge_active[r]<0){slot=r;break;}if(slot>=0){bridge_active[slot]=arrival.first;bridge_capacity[slot]=controller.budget;bridge_credit[slot]=arrival.second;}}
+    }
    }
    std::array<ZEmission<bits>,maximum_regions> emitted{};for(auto& e:emitted)e.pair=-1;
    int slot=0;std::array<std::vector<int>,maximum_regions> emission_credit;std::array<int,maximum_regions> emission_term{};std::array<int,maximum_regions> emitted_record{};emitted_record.fill(-1);
@@ -91,11 +112,13 @@ int sb_run(int banks,const SBank* ps,const SBank& controller,int episodes,int li
     for(int p=0;p<banks;++p){bool local=false;for(int r=0;r<ps[p].regions;++r)local|=feedback.recipients[offset+r];offset+=ps[p].regions;
      if(local)for(int r=0;r<ps[p].regions;++r)if(active[p][r]<0){active[p][r]=activate(p,r,obs,lineage[p][r]);capacity[p][r]=ps[p].budget;}
     }
-    if(current<0&&pending<0){current=activate(banks,0,obs,controller_credit);bridge_budget=controller.budget;}
+    if(controller.regions==1&&current<0&&pending<0){current=activate(banks,0,obs,controller_credit);bridge_budget=controller.budget;}
+    if(controller.regions>1)for(int r=0;r<controller.regions;++r)if(bridge_active[r]<0){bridge_active[r]=activate(banks,r,obs,bridge_credit[r]);bridge_capacity[r]=controller.budget;}
    }
    if(pending>=0)current=pending;
    bool any=false;for(const auto& bank:active)for(int q:bank)any|=q>=0;
-   if(current<0&&!any&&!world.done()){obs=world.measurement();current=activate(banks,0,obs,controller_credit);bridge_budget=controller.budget;}
+   if(controller.regions==1&&current<0&&!any&&!world.done()){obs=world.measurement();current=activate(banks,0,obs,controller_credit);bridge_budget=controller.budget;}
+   if(controller.regions>1&&!any&&!world.done()){bool bridge_any=false;for(int q:bridge_active)bridge_any|=q>=0;if(!bridge_any){obs=world.measurement();for(int r=0;r<controller.regions;++r){bridge_active[r]=activate(banks,r,obs,bridge_credit[r]);bridge_capacity[r]=controller.budget;}}}
    input.apply();SB_INPUT_COVER_APPLY();
    if(bank_cover::state.clock>=0)for(int p=0;p<banks;++p){auto& cs=bank_cover::state;auto& cover=cs.covers[p];if(cover.pending){cover.solve();cover.materialize(ps[p].pairs,ps[p].terms,cs.inputs[p],cs.outputs[p],ps[p].embedding,ps[p].expectations);++cs.updates[p];}}
    for(int p=0;p<banks;++p)for(size_t j=0;j<delta[p].size();++j)if(delta[p][j].count)ps[p].expectations[j]+=delta[p][j].sum();

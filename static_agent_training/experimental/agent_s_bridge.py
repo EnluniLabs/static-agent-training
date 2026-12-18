@@ -7,13 +7,13 @@ def identity(model):return hashlib.sha256(json.dumps(model.to_data(),sort_keys=T
 
 class AgentSBridge:
  schema='crt-agent-s-bridge-v1'
- def __init__(self,parents,pairs,terms,embedding,target_logits,*,reduction_budget=64,max_nodes=256,reduction_seed=0):
+ def __init__(self,parents,pairs,terms,embedding,target_logits,*,reduction_budget=64,max_nodes=256,reduction_seed=0,regions=1):
   self.parents=tuple(AgentS.from_data(p.to_data()) for p in parents)
   if not 2<=len(self.parents)<=4:raise ValueError('Two to four frozen S specialists required')
   first=self.parents[0]
   if any((p.width,p.balanced_input)!=(first.width,first.balanced_input) for p in self.parents) or sum(p.regions for p in self.parents)>8:raise ValueError('Matching sensory interfaces and at most eight bank regions required')
-  self.width=first.width;self.balanced_input=first.balanced_input;self.regions=1
-  self.core=AgentS(pairs,embedding,[[0.]*self.width for _ in terms],[[0.]*9 for _ in terms],[[0.] for _ in terms],terms=terms,regions=1,width=self.width,balanced_input=self.balanced_input,reduction_budget=reduction_budget,max_nodes=max_nodes,reduction_seed=reduction_seed)
+  self.width=first.width;self.balanced_input=first.balanced_input;self.regions=regions
+  self.core=AgentS(pairs,embedding,[[0.]*self.width for _ in terms],[[0.]*9 for _ in terms],[[0.] for _ in terms],terms=terms,regions=regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=reduction_budget,max_nodes=max_nodes,reduction_seed=reduction_seed)
   self.ids=self.core.ids;self.index=self.core.index;self.term_ids=self.core.term_ids;self.output_index=self.core.output_index;self.embedding=self.core.embedding
   self.targets=tuple((p,q) for p,bank in enumerate(self.parents) for q in bank.ids)+tuple((len(self.parents),q) for q in self.ids)
   self.target_logits=[list(r) for r in target_logits]
@@ -29,11 +29,13 @@ class AgentSBridge:
  def to_data(self):
   core=self.core.to_data()
   for key in ['schema_version','expectations','action_logits','mode_logits']:core.pop(key)
-  return dict(schema_version=self.schema,regions=1,width=self.width,parents=[p.to_data() for p in self.parents],parent_ids=list(self.parent_ids),controller=core,target_logits=[r[:] for r in self.target_logits])
+  return dict(schema_version=self.schema,regions=self.regions,width=self.width,parents=[p.to_data() for p in self.parents],parent_ids=list(self.parent_ids),controller=core,target_logits=[r[:] for r in self.target_logits])
  @classmethod
  def from_data(cls,data,*,kernels=None):
   if data.get('schema_version')!=cls.schema:raise ValueError('Expected Agent S bridge')
-  core=dict(data['controller']);core.pop('regions');core.pop('width');core.pop('balanced_input')
+  core=dict(data['controller']);
+  if core['regions']!=data['regions']:raise ValueError('Bridge region metadata mismatch')
+  core.pop('width');core.pop('balanced_input')
   model=cls([AgentS.from_data(p) for p in data['parents']],target_logits=data['target_logits'],**core)
   if list(model.parent_ids)!=data['parent_ids']:raise ValueError('Frozen S specialist identity mismatch')
   return model

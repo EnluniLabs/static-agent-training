@@ -4,6 +4,8 @@
 #include <type_traits>
 #include "agent_s_grid_2d.hpp"
 namespace agent_s_plus {
+thread_local int chains_per_region=1;
+constexpr int maximum_chain_slots=16;
 // Per-call diagnostics only; never used by action selection or learning.
 thread_local double prediction_nll=0.;
 thread_local int prediction_episodes=0;
@@ -38,13 +40,13 @@ struct Cover {
  }
 };
 template<int bits,bool balanced,bool puzzle=false,bool grid=false>class RepresentationWorld {
- std::conditional_t<grid,SGrid2D<bits>,ZAdapter<bits,puzzle,balanced>> world;const int* map;
+ std::conditional_t<grid,SGrid2D<bits,maximum_chain_slots>,ZAdapter<bits,puzzle,balanced,maximum_chain_slots>> world;const int* map;
  int represent(int signal)const{int result=0;for(int j=0;j<bits;++j)result=(result<<1)|((signal>>(bits-map[j]-1))&1);return result;}
  public:
  RepresentationWorld(int start,int goal,const int* moves,const int* mapping):world(start,goal,moves),map(mapping){}
  int measurement()const{return represent(world.measurement());}
  int location()const{return world.location();}int actions_taken()const{return world.actions_taken();}bool success()const{return world.success();}bool done()const{return world.done();}
- auto interpret(const std::array<ZEmission<bits>,maximum_regions>& events,int regions,bool vote,bool explicit_modes){auto feedback=world.interpret(events,regions,vote,explicit_modes);if(feedback.observation>=0)feedback.observation=represent(feedback.observation);return feedback;}
+ auto interpret(const std::array<ZEmission<bits>,agent_s_plus::maximum_chain_slots>& events,int regions,bool vote,bool explicit_modes){auto feedback=world.interpret(events,regions,vote,explicit_modes);if(feedback.observation>=0)feedback.observation=represent(feedback.observation);return feedback;}
 };
 }
 namespace directional_clock {thread_local int mode=0,ticks=0;thread_local double global_half=1000,local_half=10000;void decay(agent_s_plus::Cover& c,double half){double f=std::exp2(-1./half);for(int i=0;i<c.width*c.width;++i)c.costs[i]*=f;c.count=c.count?std::max(1,int(std::round(c.count*f))):0;}}
@@ -58,6 +60,8 @@ extern "C" int sp_cover_fit(int width,int regions,int samples,int objective,cons
 template<int bits,bool balanced,bool puzzle=false,bool grid=false>
 int sp_run(int nodes,int terms,int pairs,int regions,int episodes,int limit,int budget,int max_nodes,const int* ast,const int* roots,const int* pair_terms,const uint32_t* reduction_states,const int* tasks,const int* moves,const uint32_t* state,double* embedding,double* expectations,const double* gates,const double* motor,double rate,int learning_mode,const int* environment_map,int* covering,double* evidence,int* evidence_count,int* assignment_updates,const double* base_embedding,const double* base_expectations,int* stats,STrace* trace){
  using namespace agent_s;using namespace agent_s_plus;
+ const int slots=regions*chains_per_region;
+ if(slots>maximum_chain_slots)return 2;
  prediction_nll=0.;prediction_episodes=0;
  Cover transform(bits,regions,covering,evidence,*evidence_count,learning_mode==3);
  if(learning_mode==2||learning_mode==3)transform.materialize(pairs,terms,base_embedding,base_expectations,embedding,expectations);
@@ -65,19 +69,19 @@ int sp_run(int nodes,int terms,int pairs,int regions,int episodes,int limit,int 
  int wins=0,rounds=0,count=0,actions=0,tested=0,correct=0,successful_actions=0,failed_budget=0,failed_size=0,unmapped=0,beta=0,pooled=0;
  for(int episode=0;episode<episodes;++episode){
   bool episode_predicted=false; if(learning_mode==3&&directional_clock::mode==1)directional_clock::decay(transform,directional_clock::global_half);
-  RepresentationWorld<bits,balanced,puzzle,grid> world(tasks[2*episode],tasks[2*episode+1],moves,environment_map);std::array<int,maximum_regions> active{},budgets{};budgets.fill(budget);input.episode();std::array<std::vector<int>,maximum_regions> lineage;
-  auto activate=[&](int r,const auto& observation){z_embedding(pairs,bits,r,regions,embedding,observation.data(),embedded.data());int q=sample(embedded,rng),signal=0;for(double v:observation)signal=(signal<<1)|int(v);lineage[r]=input.capture(0,r,signal,q,embedded,rate);return q;};
-  auto initial=signal_bits<bits>(world.measurement());for(int r=0;r<regions;++r)active[r]=activate(r,initial);
+  RepresentationWorld<bits,balanced,puzzle,grid> world(tasks[2*episode],tasks[2*episode+1],moves,environment_map);std::array<int,maximum_chain_slots> active{},budgets{};active.fill(-1);budgets.fill(budget);input.episode();std::array<std::vector<int>,maximum_chain_slots> lineage;
+  auto activate=[&](int slot,int r,const auto& observation){z_embedding(pairs,bits,r,regions,embedding,observation.data(),embedded.data());int q=sample(embedded,rng),signal=0;for(double v:observation)signal=(signal<<1)|int(v);lineage[slot]=input.capture(0,r,signal,q,embedded,rate);return q;};
+  auto initial=signal_bits<bits>(world.measurement());for(int r=0;r<regions;++r)active[r]=activate(r,r,initial);
   for(int iteration=0;iteration<limit&&!world.done();++iteration){
-   std::array<int,maximum_regions> multiplicity{};multiplicity.fill(1);
+   std::array<int,maximum_chain_slots> multiplicity{};multiplicity.fill(1);
    std::map<int,int> owners;
-   for(int r=0;r<regions;++r)if(active[r]>=0){auto found=owners.find(active[r]);if(found==owners.end())owners[active[r]]=r;else{int owner=found->second;budgets[owner]+=budgets[r];pool_credit(lineage[owner],lineage[r]);lineage[r].clear();budgets[r]=0;active[r]=-1;++multiplicity[owner];++pooled;}}
-   std::array<ZEmission<bits>,maximum_regions> emitted{};for(auto& e:emitted)e.pair=-1;
-   std::array<STrace,maximum_regions> records{};std::array<bool,maximum_regions> present{};bool any=false;
-   for(int r=0;r<regions;++r){int q=active[r];if(q<0)continue;any=true;present[r]=true;int before=budgets[r];auto lookup=std::make_pair(q,before);auto found=reductions.find(lookup);
+   for(int r=0;r<slots;++r)if(active[r]>=0){auto found=owners.find(active[r]);if(found==owners.end())owners[active[r]]=r;else{int owner=found->second;budgets[owner]+=budgets[r];pool_credit(lineage[owner],lineage[r]);lineage[r].clear();budgets[r]=0;active[r]=-1;++multiplicity[owner];++pooled;}}
+   std::array<ZEmission<bits>,maximum_chain_slots> emitted{};for(auto& e:emitted)e.pair=-1;
+   std::array<STrace,maximum_chain_slots> records{};std::array<bool,maximum_chain_slots> present{};bool any=false;
+   for(int r=0;r<slots;++r){int q=active[r];if(q<0)continue;any=true;present[r]=true;int before=budgets[r];auto lookup=std::make_pair(q,before);auto found=reductions.find(lookup);
     if(found==reductions.end()){auto p=prepare(nodes,terms,pairs,ast,roots,pair_terms,reduction_states,before,max_nodes,q);found=reductions.emplace(lookup,std::array<int,4>{p.result[q],p.next[q],p.status[q],p.cost[q]}).first;}
     auto transition=found->second;int c=transition[0],next=transition[1],status=transition[2],cost=transition[3];beta+=cost;active[r]=next;budgets[r]=next>=0&&status==0?before-cost:0;
-    records[r]={episode,rounds,r,q,c,next,status,-1,-1,-1,0,0,-1,cost,before,before-cost,multiplicity[r]};
+    records[r]={episode,rounds,r%regions,q,c,next,status,-1,-1,-1,0,0,-1,cost,before,before-cost,multiplicity[r]};
     if(status){failed_budget+=status==1;failed_size+=status==2;unmapped+=status==3;continue;}
     auto& e=emitted[r];e.pair=q;z_probabilities(bits,expectations+c*bits,e.probabilities.data());double gate;z_probabilities(1,gates+c,&gate);e.chosen_action=rng.uniform()<gate;
     if(e.chosen_action){std::vector<double> p(9);const double* row=motor+c*9;double peak=*std::max_element(row,row+9);for(int a=0;a<9;++a)p[a]=std::exp(row[a]-peak);e.signal=action_base+sample(p,rng);}
@@ -85,8 +89,8 @@ int sp_run(int nodes,int terms,int pairs,int regions,int episodes,int limit,int 
     records[r].signal=e.signal;records[r].mode=int(e.chosen_action);
    }
    if(!any)break;
-   auto feedback=world.interpret(emitted,regions,false,true);auto measured=feedback.observation<0?std::array<double,bits>{}:signal_bits<bits>(feedback.observation);
-   for(int r=0;r<regions;++r){if(!present[r])continue;auto& rec=records[r];const auto& e=emitted[r];
+   auto feedback=world.interpret(emitted,slots,false,true);auto measured=feedback.observation<0?std::array<double,bits>{}:signal_bits<bits>(feedback.observation);
+   for(int r=0;r<slots;++r){if(!present[r])continue;auto& rec=records[r];const auto& e=emitted[r];
     if(feedback.recipients[r]){rec.observation=feedback.observation;auto expected=signal_bits<bits>(e.signal);rec.mismatches=0;for(int j=0;j<bits;++j)rec.mismatches+=expected[j]!=measured[j];++tested;correct+=rec.mismatches==0;episode_predicted=true;
      for(int j=0;j<bits;++j)prediction_nll+=empirical_loss(expectations[rec.result*bits+j],measured[j]);
      if(rate){double loss=0;for(int j=0;j<bits;++j){loss+=empirical_loss(expectations[rec.result*bits+j],measured[j]);if(learning_mode==1)delta[rec.result*bits+j].add(rate*(measured[j]-e.probabilities[j]));}input.correct(lineage[r],loss/bits,rate);}
@@ -94,7 +98,18 @@ int sp_run(int nodes,int terms,int pairs,int regions,int episodes,int limit,int 
     }
     rec.position=world.location();rec.actions=world.actions_taken();if(trace)trace[count]=rec;++count;
    }
-   if(feedback.observation>=0&&!world.done())for(int r=0;r<regions;++r)if(active[r]<0){active[r]=activate(r,measured);budgets[r]=budget;}
+   if(feedback.observation>=0&&!world.done()){
+    // Each region can launch once per measurement, into its first free slot.
+    // New arrivals join the next tick, after old chains have advanced.
+    for(int region=0;region<regions;++region){
+     for(int slot=region;slot<slots;slot+=regions){
+      if(active[slot]>=0)continue;
+      active[slot]=activate(slot,region,measured);
+      budgets[slot]=budget;
+      break;
+     }
+    }
+   }
    input.apply();
    if((learning_mode==2||learning_mode==3)&&transform.pending){transform.solve();transform.materialize(pairs,terms,base_embedding,base_expectations,embedding,expectations);++*assignment_updates;}
    for(size_t j=0;j<delta.size();++j)if(delta[j].count)expectations[j]+=delta[j].sum();
@@ -116,3 +131,10 @@ extern "C" int sp_evaluate(int width,int balanced,int nodes,int terms,int pairs,
 }catch(...){return 1;}}
 
 extern "C" void sp_prediction_stats(double* nll,int* covered){*nll=agent_s_plus::prediction_nll;*covered=agent_s_plus::prediction_episodes;}
+
+extern "C" int sp_set_chains_per_region(int capacity){
+ if(capacity<1||capacity>agent_s_plus::maximum_chain_slots)return 0;
+ int previous=agent_s_plus::chains_per_region;
+ agent_s_plus::chains_per_region=capacity;
+ return previous;
+}

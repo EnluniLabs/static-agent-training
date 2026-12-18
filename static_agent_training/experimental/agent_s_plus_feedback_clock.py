@@ -13,8 +13,8 @@ def library():
    out.replace(target)
  lib=c.CDLL(str(target));lib.sp_evaluate.argtypes=baseline().sp_evaluate.argtypes;lib.sp_evaluate.restype=c.c_int;lib.sp_prediction_stats.argtypes=baseline().sp_prediction_stats.argtypes;lib.spc_setup.argtypes=[c.c_int,c.c_double,c.c_double];return lib
 
-def evaluate(model,tasks,*,seed=0,clock='permanent',half_life=1000,feedback_half_life=10000):
+def evaluate(model,tasks,*,seed=0,clock='permanent',half_life=1000,feedback_half_life=10000,chains_per_region=1):
  if clock not in ('permanent','global','local') or any(not math.isfinite(v) or v<=0 for v in [half_life,feedback_half_life]):raise ValueError('Invalid clock')
  from .agent_s import validate_evaluation
  tasks=tuple(validate_evaluation(model.base,tuple(tasks),'off',.05,64));lib=library();lib.spc_setup({'permanent':0,'global':1,'local':2}[clock],half_life,feedback_half_life)
- return evaluate_native(model,tasks,seed=seed,learning='global',rate=.05,round_limit=64,trace=False,environment_permutation=list(range(model.width)),native_library=lib)
+ return evaluate_native(model,tasks,seed=seed,learning='global',rate=.05,round_limit=64,trace=False,environment_permutation=list(range(model.width)),native_library=lib,chains_per_region=chains_per_region)

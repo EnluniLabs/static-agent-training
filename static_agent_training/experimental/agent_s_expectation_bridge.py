@@ -17,7 +17,9 @@ class AgentSExpectationBridge(AgentSBridge):
  @classmethod
  def from_data(cls,data,*,kernels=None):
   if data.get('schema_version')!=cls.schema:raise ValueError('Expected expectation-capable bridge')
-  core=dict(data['controller']);core.pop('regions');core.pop('width');core.pop('balanced_input')
+  core=dict(data['controller']);
+  if core['regions']!=data['regions']:raise ValueError('Bridge region metadata mismatch')
+  core.pop('width');core.pop('balanced_input')
   m=cls([AgentS.from_data(p) for p in data['parents']],target_logits=data['target_logits'],expectation_logits=data['expectation_logits'],emission_logits=data['emission_logits'],**core)
   if list(m.parent_ids)!=data['parent_ids']:raise ValueError('Specialist identity mismatch')
   return m
@@ -39,6 +41,7 @@ def validate(state):
  if state.get('schema_version')!=SCHEMA:raise ValueError('Expected expectation bridge lifetime state')
  m=AgentSExpectationBridge.from_data(state['source']);p=state['permutation'];w=m.width
  if sorted(p)!=list(range(w)) or len(state['evidence'])!=w or any(len(row)!=w or any(not math.isfinite(v) or v<0 for v in row) for row in state['evidence']) or type(state['evidence_count'])is not int or not 0<=state['evidence_count']<2**31:raise ValueError('Invalid covering')
+ if any(i%m.regions!=j%m.regions for j,i in enumerate(p)):raise ValueError('Covering must preserve bridge sensory regions')
  from .agent_s_plus import AgentSPlus
  covers=[AgentSPlus.from_data(c) for c in state['bank_covers']]
  if len(covers)!=len(m.parents) or any(c.base.to_data()!=parent.to_data() for c,parent in zip(covers,m.parents)):raise ValueError('Specialist covering source mismatch')

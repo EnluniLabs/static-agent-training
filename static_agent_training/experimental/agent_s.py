@@ -19,7 +19,7 @@ class AgentS:
   self.terms=MappingProxyType(dict(sorted(terms.items())));self.term_ids=tuple(self.terms);self.output_index={q:i for i,q in enumerate(self.term_ids)}
   if any(term_id(t) not in self.output_index for pair in self.pairs.values() for t in pair):raise ValueError('Output term registry must contain every pair component')
   self.pair_terms=tuple(tuple(self.output_index[term_id(t)] for t in self.pairs[q]) for q in self.ids)
-  if type(width)is not int or width not in (8,24) or type(regions)is not int or not 1<=regions<=min(8,width):raise ValueError('Invalid sensory interface')
+  if type(width)is not int or width not in (8,24,200) or type(regions)is not int or not 1<=regions<=min(8,width):raise ValueError('Invalid sensory interface')
   if type(balanced_input)is not bool or (balanced_input and width!=24):raise ValueError('Balanced input requires24 bits')
   if type(reduction_budget)is not int or not 0<=reduction_budget<=100000 or type(max_nodes)is not int or not 1<=max_nodes<=4096 or type(reduction_seed)is not int:raise ValueError('Invalid normalization budget')
   self.width=width;self.regions=regions;self.balanced_input=balanced_input;self.reduction_budget=reduction_budget;self.max_nodes=max_nodes;self.reduction_seed=reduction_seed

@@ -21,7 +21,7 @@ class ResidentBridge:
     key=('bank',identity)
     if key not in lookup:lookup[key]=len(modules);modules.append(parent);bounds.append((parent.regions+1)*parent.reduction_budget*(round_limit+1))
     row.append(lookup[key])
-   row.append(len(modules));modules.append(m.core);bounds.append(m.core.reduction_budget);maps.append(row)
+   row.append(len(modules));modules.append(m.core);bounds.append(m.core.regions*m.core.reduction_budget*(round_limit+1));maps.append(row)
   self.engine=ResidentFrozen(modules,round_limit=round_limit,extra_budget_factor=1,budget_bounds=bounds);self.map=cp.asarray(maps,dtype=cp.int32);self.target_stride=max(len(m.targets) for m in models);self.targets=cp.asarray([len(m.targets) for m in models],dtype=cp.int32);self.kernels={};self.module_count=len(modules)
   route=np.zeros((len(models),self.engine.tmax,self.target_stride),dtype=np.float64);lib=self.engine.host.lib;lib.gb_routing.argtypes=[c.c_int,c.c_int,D,D];lib.gb_routing.restype=c.c_int
   for i,m in enumerate(models):
@@ -49,7 +49,7 @@ class ResidentBridge:
    old='int mi=model_index[job],ctrl=module_map[mi*(banks+1)+banks],position=tasks[job*2],goal=tasks[job*2+1],remaining=12,records=0,counts[14]={0};RNG rng(states,n,job);int active[8]'
    new='int mi=model_index[job],ctrl=module_map[mi*(banks+1)+banks],records=0,counts[14]={0};RNG rng(states,n,job);for(int episode=0;episode<episodes;++episode){int position=tasks[(job*episodes+episode)*2],goal=tasks[(job*episodes+episode)*2+1],remaining=12;int active[8]'
    if old not in episode:raise RuntimeError('Serial bridge kernel template drift')
-   episode=episode.replace(old,new,1).replace('job*limit*9+','job*episodes*limit*9+').replace('values[]={0,iteration,','values[]={episode,counts[1],')
+   episode=episode.replace(old,new,1).replace('job*limit*(8+REGMAX)+','job*episodes*limit*(8+REGMAX)+').replace('job*1*limit*(8+REGMAX)+','job*episodes*limit*(8+REGMAX)+').replace('values[]={0,iteration,','values[]={episode,counts[1],')
    episode=episode.replace('counts[0]=position==goal;counts[2]=12-remaining;counts[3]=records;','counts[0]+=position==goal;counts[2]+=12-remaining;}counts[3]=records;',1)
    code=f'#define BRIDGE_GRID_2D {int(self.environment=="grid-2d")}\n#define QMAX {self.engine.qmax}\n#define REGMAX {self.engine.rmax}\n#define TRACE {int(trace)}\n'+(folder/'agent_s_frozen_resident.cu').read_text()+'\n'+episode
    k=cp.RawKernel(code,'bridge_lifetime_serial',options=('--std=c++17','--fmad=false'));k.compile();self.kernels[key]=k
@@ -57,7 +57,7 @@ class ResidentBridge:
  def evaluate_serial_population(self,tasks,*,seed,trace=False):
   tasks=tuple(tasks)
   if not tasks or any(len(t)!=2 or any(type(v)is not int or not ((0<=v<49) if self.environment=='grid-2d' else (-20<=v<=20)) for v in t) for t in tasks):raise ValueError('Invalid number-line tasks')
-  n=len(self.models);episodes=len(tasks);engine=self.engine;bank=episode_seed_bank((seed,));states=cp.tile(bank,(1,n));indices=cp.arange(n,dtype=cp.int32);g_tasks=cp.tile(cp.asarray(tasks,dtype=cp.int32),(n,1));stats=cp.empty((n,14),dtype=cp.int32);counts=cp.empty(n,dtype=cp.int32);records=cp.empty((n,episodes*self.limit*9,19),dtype=cp.int32) if trace else cp.empty(1,dtype=cp.int32)
+  n=len(self.models);episodes=len(tasks);engine=self.engine;bank=episode_seed_bank((seed,));states=cp.tile(bank,(1,n));indices=cp.arange(n,dtype=cp.int32);g_tasks=cp.tile(cp.asarray(tasks,dtype=cp.int32),(n,1));stats=cp.empty((n,14),dtype=cp.int32);counts=cp.empty(n,dtype=cp.int32);records=cp.empty((n,episodes*self.limit*(8+engine.rmax),19),dtype=cp.int32) if trace else cp.empty(1,dtype=cp.int32)
   self.serial_kernel(trace)(((n+31)//32,),(32,),(np.int32(n),np.int32(episodes),indices,g_tasks,states,np.int32(self.banks),self.map,engine.counts,engine.regions,engine.budgets,engine.gplans,engine.weights,engine.expectations,engine.gates,engine.motor,self.routing,self.targets,np.int32(self.target_stride),self.moves,np.int32(engine.tmax),np.int32(self.limit),stats,records,counts))
   rows=[dict(zip(NAMES,map(int,row))) for row in cp.asnumpy(stats)]
   for row in rows:row['episodes']=episodes
@@ -73,7 +73,7 @@ class ResidentBridge:
   return result
 
  def _run(self,bundle,*,trace=False,group_size=None):
-  n=bundle['count'] if 'count' in bundle else len(bundle['jobs']);engine=self.engine;states=bundle['initial'].copy();stats=cp.empty((n,14),dtype=cp.int32);counts=cp.empty(n,dtype=cp.int32);records=cp.empty((n,self.limit*9,19),dtype=cp.int32) if trace else cp.empty(1,dtype=cp.int32)
+  n=bundle['count'] if 'count' in bundle else len(bundle['jobs']);engine=self.engine;states=bundle['initial'].copy();stats=cp.empty((n,14),dtype=cp.int32);counts=cp.empty(n,dtype=cp.int32);records=cp.empty((n,self.limit*(8+engine.rmax),19),dtype=cp.int32) if trace else cp.empty(1,dtype=cp.int32)
   self.kernel(trace)(((n+63)//64,),(64,),(np.int32(n),bundle['indices'],bundle['tasks'],states,np.int32(self.banks),self.map,engine.counts,engine.regions,engine.budgets,engine.gplans,engine.weights,engine.expectations,engine.gates,engine.motor,self.routing,self.targets,np.int32(self.target_stride),self.moves,np.int32(engine.tmax),np.int32(self.limit),stats,records,counts))
   actual=cp.asnumpy(stats.reshape(-1,group_size,14).sum(axis=1,dtype=cp.int64) if group_size else stats);result=dict(rows=[dict(zip(NAMES,map(int,row))) for row in actual])
   if trace:

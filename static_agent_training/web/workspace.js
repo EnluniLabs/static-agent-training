@@ -172,7 +172,7 @@ fields['agent-bridge-training']=[
   numeric('parent_b_index','Subagent B · candidate number',1),
   ...fields['agent-z-training'].map(field=>field.name==='initial_population'?{...field,label:'Or continue from saved Bridge candidates'}:field.name==='learning'?{...field,options:[['off','Off · evolution only']]}:field.name==='regions'?{...field,value:1,label:'Bridge chain (parent regions preserved)'}:field),
 ];
-fields['agent-s-bridge-training']=fields['agent-bridge-training'].filter(f=>!['vacant_only','initial_population'].includes(f.name)).map(f=>f.name==='parent_a'||f.name==='parent_b'?{...f,label:f.name==='parent_a'?'Frozen Agent S bank A':'Frozen Agent S bank B'}:f);
+fields['agent-s-bridge-training']=fields['agent-bridge-training'].filter(f=>!['vacant_only','initial_population'].includes(f.name)).map(f=>f.name==='parent_a'||f.name==='parent_b'?{...f,label:f.name==='parent_a'?'Frozen Agent S bank A':'Frozen Agent S bank B'}:f.name==='regions'?{...f,value:2,label:'Bridge sensory regions · parallel chains'}:f);
 fields['agent-d-control-training']=[
  {name:'role',label:'Control role',type:'select',options:[['specialist','Specialist'],['bridge','Bridge over two frozen D specialists']]},
  numeric('initial_nodes','Initial anonymous nodes',16),
