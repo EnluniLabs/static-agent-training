@@ -11,9 +11,10 @@ class AgentSBridge:
   self.parents=tuple(AgentS.from_data(p.to_data()) for p in parents)
   if not 2<=len(self.parents)<=4:raise ValueError('Two to four frozen S specialists required')
   first=self.parents[0]
-  if any((p.width,p.balanced_input)!=(first.width,first.balanced_input) for p in self.parents) or sum(p.regions for p in self.parents)>8:raise ValueError('Matching sensory interfaces and at most eight bank regions required')
-  self.width=first.width;self.balanced_input=first.balanced_input;self.regions=regions
-  self.core=AgentS(pairs,embedding,[[0.]*self.width for _ in terms],[[0.]*9 for _ in terms],[[0.] for _ in terms],terms=terms,regions=regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=reduction_budget,max_nodes=max_nodes,reduction_seed=reduction_seed)
+  if any((p.width,p.balanced_input)!=(first.width,first.balanced_input) for p in self.parents) or sum(p.regions for p in self.parents)>(12 if first.action_count==12 else 8):raise ValueError('Matching sensory interfaces and at most eight bank regions required')
+  if any(p.action_count!=first.action_count for p in self.parents):raise ValueError('Matching physical action alphabets required')
+  self.width=first.width;self.balanced_input=first.balanced_input;self.regions=regions;self.action_count=first.action_count
+  self.core=AgentS(pairs,embedding,[[0.]*self.width for _ in terms],[[0.]*self.action_count for _ in terms],[[0.] for _ in terms],terms=terms,regions=regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=reduction_budget,max_nodes=max_nodes,reduction_seed=reduction_seed,action_count=self.action_count)
   self.ids=self.core.ids;self.index=self.core.index;self.term_ids=self.core.term_ids;self.output_index=self.core.output_index;self.embedding=self.core.embedding
   self.targets=tuple((p,q) for p,bank in enumerate(self.parents) for q in bank.ids)+tuple((len(self.parents),q) for q in self.ids)
   self.target_logits=[list(r) for r in target_logits]
@@ -35,7 +36,7 @@ class AgentSBridge:
   if data.get('schema_version')!=cls.schema:raise ValueError('Expected Agent S bridge')
   core=dict(data['controller']);
   if core['regions']!=data['regions']:raise ValueError('Bridge region metadata mismatch')
-  core.pop('width');core.pop('balanced_input')
+  core.pop('width');core.pop('balanced_input');core.pop('action_count',None)
   model=cls([AgentS.from_data(p) for p in data['parents']],target_logits=data['target_logits'],**core)
   if list(model.parent_ids)!=data['parent_ids']:raise ValueError('Frozen S specialist identity mismatch')
   return model

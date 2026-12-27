@@ -14,7 +14,7 @@ def materialized_source(model):
 
 def merge_agents(first,second):
  first,second=map(materialized_source,(first,second))
- for attr in ['width','regions','balanced_input','reduction_budget','max_nodes']:
+ for attr in ['width','regions','balanced_input','reduction_budget','max_nodes','action_count']:
   if getattr(first,attr)!=getattr(second,attr):raise ValueError('Specialists must share '+attr)
  pairs=dict(sorted(dict(first.pairs|second.pairs).items()));terms=dict(sorted(dict(first.terms|second.terms).items()))
  def rows(name,keys,input_rows=False):
@@ -26,7 +26,7 @@ def merge_agents(first,second):
     if key in index:values.append(getattr(parent,name)[index[key]])
    result.append(values[0][:] if len(values)==1 else [a*.5+b*.5 for a,b in zip(*values)])
   return result
- merged=AgentS(pairs,rows('embedding',pairs,True),rows('expectations',terms),rows('action_logits',terms),rows('mode_logits',terms),terms=terms,regions=first.regions,width=first.width,balanced_input=first.balanced_input,reduction_budget=first.reduction_budget,max_nodes=first.max_nodes,reduction_seed=first.reduction_seed)
+ merged=AgentS(pairs,rows('embedding',pairs,True),rows('expectations',terms),rows('action_logits',terms),rows('mode_logits',terms),terms=terms,regions=first.regions,width=first.width,balanced_input=first.balanced_input,reduction_budget=first.reduction_budget,max_nodes=first.max_nodes,reduction_seed=first.reduction_seed,action_count=first.action_count)
  return AgentSPlus(merged)
 
 def population(model,copies=1):

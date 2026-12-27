@@ -1,6 +1,7 @@
 """Physical grid and object-independent RGB332 measurements for S+."""
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 import random
 
 from .grid_2d_environment import Grid2D, VECTORS
@@ -10,24 +11,70 @@ FIELD = 5
 BACKGROUND = 0
 
 
-def gradient_terrain():
+def gradient_terrain(size=SIZE):
     """A static surface with smoothly increasing red and green reflectance."""
-    return bytes((x << 5) | (y << 2) | 1 for y in range(SIZE) for x in range(SIZE))
+    levels = [i if size <= 8 else round(7*i/(size-1)) for i in range(size)]
+    return bytes((x << 5) | (y << 2) | 1 for y in levels for x in levels)
 
 
 
-def visibility_rays():
+def banded_gradient_terrain():
+    """Red and green ramps under a four-phase diagonal blue band pattern."""
+    return bytes(
+        (x << 5) | (y << 2) | ((x + y + 1) % 4)
+        for y in range(SIZE)
+        for x in range(SIZE)
+    )
+
+
+def rgb444_gradient(size):
+    return rgb_gradient(size,4)
+
+
+def rgb_gradient(size,channel_bits):
+    """A smooth surface with evenly quantized red and green ramps."""
+    maximum=(1 << channel_bits)-1
+    levels=[round(maximum*i/(size-1)) for i in range(size)]
+    return tuple((x << (2*channel_bits)) | (y << channel_bits) | (1 << (channel_bits-2))
+                 for y in levels for x in levels)
+
+
+def rgb444_measurement(ground, size, field, position):
+    return rgb_measurement(ground,size,field,position,4)
+
+
+def rgb_measurement(ground,size,field,position,channel_bits):
+    """Measure colour with opacity 1/(1 + distance), against black."""
+    channel_mask=(1 << channel_bits)-1
+    x, y = position % size, position // size
+    radius = field // 2
+    values = []
+    for dy in range(-radius, radius+1):
+        for dx in range(-radius, radius+1):
+            a, b = x+dx, y+dy
+            if not (0 <= a < size and 0 <= b < size):
+                values.append(0)
+                continue
+            colour = ground[b*size+a]
+            opacity = 1 / (1 + (dx*dx+dy*dy)**0.5)
+            values.append(sum(round(((colour >> shift) & channel_mask)*opacity) << shift
+                              for shift in (2*channel_bits,channel_bits,0)))
+    return tuple(values)
+
+
+@lru_cache(maxsize=None)
+def visibility_rays(field=FIELD):
     """Intermediate cells hit by a ray from centre to target centre.
 
     A cell touched only at a corner has zero intersection length and does
-    not obstruct the ray. Precompute the 25 short rays once.
+    not obstruct the ray. Precompute the short rays once per field size.
     """
     rays = []
-    for y in range(-2, 3):
-        for x in range(-2, 3):
+    for y in range(-(field//2), field//2+1):
+        for x in range(-(field//2), field//2+1):
             points = []
-            for dy in range(-2, 3):
-                for dx in range(-2, 3):
+            for dy in range(-(field//2), field//2+1):
+                for dx in range(-(field//2), field//2+1):
                     if (dx, dy) in ((0, 0), (x, y)):
                         continue
                     start, end = Fraction(0), Fraction(1)
@@ -45,8 +92,6 @@ def visibility_rays():
     return tuple(rays)
 
 
-RAYS = visibility_rays()
-
 
 @dataclass(frozen=True)
 class Body:
@@ -59,7 +104,7 @@ class Body:
     def __post_init__(self):
         if not self.cells or len(set(self.cells)) != len(self.cells):
             raise ValueError('Bodies need distinct occupied cells')
-        if any(not 0 <= cell < SIZE*SIZE for cell in self.cells):
+        if any(cell < 0 for cell in self.cells):
             raise ValueError('Occupied cell outside the grid')
         if not 0 <= self.colour <= 255 or self.nutrition < 0:
             raise ValueError('Invalid colour or nutrition')
@@ -68,9 +113,13 @@ class Body:
 class Scene:
     """Packed colours and an opacity bitmask indexed by physical cell."""
 
-    def __init__(self, bodies=(), *, ground=None):
-        self.ground = bytes(SIZE*SIZE) if ground is None else bytes(ground)
-        if len(self.ground) != SIZE*SIZE:
+    def __init__(self, bodies=(), *, ground=None, size=SIZE, field=FIELD):
+        if size < 1 or field < 1 or field % 2 == 0:
+            raise ValueError('Grid size and odd field size must be positive')
+        self.size = size
+        self.viewpoints = viewpoints(size, field)
+        self.ground = bytes(size*size) if ground is None else bytes(ground)
+        if len(self.ground) != size*size:
             raise ValueError('Ground must have one RGB332 colour per cell')
         self.cells = {}
         self.colours = bytearray(self.ground)
@@ -79,6 +128,8 @@ class Scene:
             self.add(body)
 
     def add(self, body):
+        if any(cell >= self.size*self.size for cell in body.cells):
+            raise ValueError('Occupied cell outside the grid')
         if any(cell in self.cells for cell in body.cells):
             raise ValueError('Bodies may not overlap')
         for cell in body.cells:
@@ -96,42 +147,40 @@ class Scene:
             self.opacity &= ~(1 << cell)
 
     def measurement(self, position):
-        if not 0 <= position < SIZE*SIZE:
+        if not 0 <= position < self.size*self.size:
             raise ValueError('Observer outside the grid')
         return self.measurements(position)
 
     def measurements(self, position):
         # Each entry contains a destination index and a mask of all
-        # intermediate occluders, compiled for each of the 49 viewpoints.
+        # intermediate occluders, compiled for every viewpoint.
         colours, opaque = self.colours, self.opacity
         return bytes(colours[cell] if cell >= 0 and not (opaque & blockers)
-                     else BACKGROUND for cell, blockers in VIEWPOINTS[position])
+                     else BACKGROUND for cell, blockers in self.viewpoints[position])
 
     def position_targets(self):
         """Index actual obtainable observations, including aliases."""
         groups = {}
-        for cell in range(SIZE*SIZE):
+        for cell in range(self.size*self.size):
             groups.setdefault(self.measurements(cell), []).append(cell)
         return {sample: tuple(cells) for sample, cells in groups.items()}
 
 
-def viewpoints():
+@lru_cache(maxsize=None)
+def viewpoints(size=SIZE, field=FIELD):
     fields = []
-    for cell in range(SIZE*SIZE):
-        x, y = cell%SIZE, cell//SIZE
-        field = []
-        for (dx, dy), ray in RAYS:
+    for cell in range(size*size):
+        x, y = cell%size, cell//size
+        entries = []
+        for (dx, dy), ray in visibility_rays(field):
             a, b = x+dx, y+dy
-            if not (0 <= a < SIZE and 0 <= b < SIZE):
-                field.append((-1, 0))
+            if not (0 <= a < size and 0 <= b < size):
+                entries.append((-1, 0))
                 continue
-            blocked = sum(1 << ((y+ry)*SIZE+x+rx) for rx, ry in ray)
-            field.append((b*SIZE+a, blocked))
-        fields.append(tuple(field))
+            blocked = sum(1 << ((y+ry)*size+x+rx) for rx, ry in ray)
+            entries.append((b*size+a, blocked))
+        fields.append(tuple(entries))
     return tuple(fields)
-
-
-VIEWPOINTS = viewpoints()
 
 
 class FoodGrid:

@@ -11,7 +11,7 @@ STATUS=('NORMAL','BUDGET','SIZE','UNMAPPED')
 
 class AgentS:
  schema='crt-agent-s-result-term-v1'
- def __init__(self,pairs,embedding,expectations,action_logits,mode_logits,*,terms=None,regions=2,width=24,balanced_input=True,reduction_budget=64,max_nodes=256,reduction_seed=0,kernels=None):
+ def __init__(self,pairs,embedding,expectations,action_logits,mode_logits,*,terms=None,regions=2,width=24,balanced_input=True,reduction_budget=64,max_nodes=256,reduction_seed=0,kernels=None,action_count=9):
   self.pairs=Structure(pairs,{}).pairs;self.ids=tuple(self.pairs);self.index={q:i for i,q in enumerate(self.ids)}
   if terms is None:terms={term_id(t):t for pair in self.pairs.values() for t in pair}
   terms={q:freeze(t) for q,t in terms.items()}
@@ -19,11 +19,13 @@ class AgentS:
   self.terms=MappingProxyType(dict(sorted(terms.items())));self.term_ids=tuple(self.terms);self.output_index={q:i for i,q in enumerate(self.term_ids)}
   if any(term_id(t) not in self.output_index for pair in self.pairs.values() for t in pair):raise ValueError('Output term registry must contain every pair component')
   self.pair_terms=tuple(tuple(self.output_index[term_id(t)] for t in self.pairs[q]) for q in self.ids)
-  if type(width)is not int or width not in (8,24,200) or type(regions)is not int or not 1<=regions<=min(8,width):raise ValueError('Invalid sensory interface')
+  if type(width)is not int or width not in (8,24,36,48,200,208,312,400,600,784,864,1200,3456,10368) or type(regions)is not int or not 1<=regions<=min(64 if width==10368 else 10 if width==864 else 8,width):raise ValueError('Invalid sensory interface')
   if type(balanced_input)is not bool or (balanced_input and width!=24):raise ValueError('Balanced input requires24 bits')
   if type(reduction_budget)is not int or not 0<=reduction_budget<=100000 or type(max_nodes)is not int or not 1<=max_nodes<=4096 or type(reduction_seed)is not int:raise ValueError('Invalid normalization budget')
+  if action_count not in (6,9,12):raise ValueError('Unsupported action count')
+  self.action_count=action_count
   self.width=width;self.regions=regions;self.balanced_input=balanced_input;self.reduction_budget=reduction_budget;self.max_nodes=max_nodes;self.reduction_seed=reduction_seed
-  for name,rows,count,columns in [('embedding',embedding,len(self.ids),width+1),('expectations',expectations,len(terms),width),('action_logits',action_logits,len(terms),9),('mode_logits',mode_logits,len(terms),1)]:
+  for name,rows,count,columns in [('embedding',embedding,len(self.ids),width+1),('expectations',expectations,len(terms),width),('action_logits',action_logits,len(terms),action_count),('mode_logits',mode_logits,len(terms),1)]:
    if len(rows)!=count or any(len(row)!=columns or not all(isfinite(v) for v in row) for row in rows):raise ValueError('Invalid '+name)
    setattr(self,name,[list(row) for row in rows])
   from .agent_s_kernels import NativeS
@@ -38,13 +40,14 @@ class AgentS:
   return Structure(self.pairs,edges)
  def world(self):return (BalancedNeighborNumberLine if self.balanced_input else NeighborNumberLine if self.width==24 else NumberLine)()
  def to_data(self):
-  return dict(schema_version=self.schema,pairs=dict(self.pairs),terms=dict(self.terms),embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],action_logits=[r[:] for r in self.action_logits],mode_logits=[r[:] for r in self.mode_logits],regions=self.regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=self.reduction_budget,max_nodes=self.max_nodes,reduction_seed=self.reduction_seed)
+  return dict(schema_version=self.schema,pairs=dict(self.pairs),terms=dict(self.terms),embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],action_logits=[r[:] for r in self.action_logits],mode_logits=[r[:] for r in self.mode_logits],regions=self.regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=self.reduction_budget,max_nodes=self.max_nodes,reduction_seed=self.reduction_seed,**({'action_count':self.action_count} if self.action_count!=9 else {}))
  @classmethod
  def from_data(cls,data,*,kernels=None):
   if data.get('schema_version')!=cls.schema or 'continuation' in data or 'successors' in data:raise ValueError('Expected Agent S schema without continuation/successor tables')
-  return cls(**{k:data[k] for k in ['pairs','terms','embedding','expectations','action_logits','mode_logits','regions','width','balanced_input','reduction_budget','max_nodes','reduction_seed']},kernels=kernels)
+  return cls(**{k:data[k] for k in ['pairs','terms','embedding','expectations','action_logits','mode_logits','regions','width','balanced_input','reduction_budget','max_nodes','reduction_seed']},kernels=kernels,action_count=data.get('action_count',9))
 
 def validate_evaluation(model,tasks,learning,rate,round_limit):
+ if model.action_count!=9:raise ValueError('Twelve-action models require the light-grid GPU evaluator')
  if learning not in ('off','empirical','input','input-evidence'):raise ValueError('Agent S supports off, empirical input/output, or input-only learning')
  if not isfinite(rate) or rate<0 or type(round_limit)is not int or not 0<=round_limit<=2**31-1:raise ValueError('Invalid learning/round budget')
  tasks=tuple(tasks)

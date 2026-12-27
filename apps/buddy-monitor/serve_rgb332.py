@@ -22,6 +22,8 @@ class Handler(BaseHTTPRequestHandler):
             directory.relative_to(ROOT/'runs')
             file = (directory/item[0]).resolve()
             file.relative_to(directory)
+            if route == '/status.json' and not file.exists() and (directory/'report.json').exists():
+                file = directory/'report.json'
             data = file.read_bytes()
         except (OSError, ValueError):
             self.send_error(404)

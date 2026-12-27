@@ -46,8 +46,11 @@ def _dump_json(data, handle, population, *, fast=False):
                 if agent_index:
                     handle.write(',')
                 agent_data = (agent.to_data(encoded_development=True) if isinstance(agent, Species)
-                              else agent.to_data())
-                json.dump(agent_data, handle, **options)
+                              else agent if isinstance(agent, dict) else agent.to_data())
+                if fast and isinstance(agent, dict):
+                    handle.write(json.dumps(agent_data, **options))
+                else:
+                    json.dump(agent_data, handle, **options)
             handle.write(']')
         else:
             json.dump(data[key], handle, **options)

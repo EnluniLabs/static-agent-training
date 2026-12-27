@@ -42,7 +42,7 @@ def build(seeds,budgets,rng,config,*,parents,parent=None,kernels=None,mutate_wei
  return model,stops
 
 def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learning='off',rate=.05,speciation=True,structure_preset='baseline',backend='native',round_limit=64,reduction_budget=64,max_nodes=256,direction='mixed',min_distance=1,max_distance=40,resume=False,initial_population=None,progress=None,evaluation_protocol=None,migrate_backend=False,environment="original",regions=2):
- if environment not in ('original','grid-2d'):raise ValueError('Unsupported bridge training environment')
+ if environment not in ('original','grid-2d','light-grid'):raise ValueError('Unsupported bridge training environment')
  if learning not in ('off','global-input','global-all','global-banks'):raise ValueError('Choose off, global-input, global-all or global-banks')
  if any(type(v)is not int or v<1 for v in [population,generations,episodes,round_limit]) or direction not in ('mixed','left','right') or not 1<=min_distance<=max_distance<=40 or learning not in ('off','global-input','global-all','global-banks') or backend not in ('native','gpu','cpu-batch'):raise ValueError('Invalid Agent S run settings')
  if backend!='native':
@@ -94,7 +94,18 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
   same=newseeds==seeds and newbudgets==budgets
   model,stops=build(newseeds,newbudgets,rng,config,parents=parents,parent=parent,kernels=kernels,inherited_structure=(parent.structure,stops) if same else None,mutate_weights=rng.random()<mut.weight_probability)
   return model,newseeds,newbudgets,stops
- if environment=='grid-2d':
+ if environment=='light-grid':
+  from .light_sensor_grid import task_split,sample_tasks,eligible_tasks,SIZE
+  split=task_split(seed)
+  def draw(label,allowed,side=None):
+   if side is None:return sample_tasks(label,episodes,allowed)
+   candidates=[]
+   for start,goal in eligible_tasks(tuple(allowed)):
+    x,y=start%SIZE,start//SIZE;gx,gy=goal%SIZE,goal//SIZE
+    if {'left':gx<x,'right':gx>x,'up':gy<y,'down':gy>y}[side]:candidates.append((start,goal))
+   return random.Random(label).choices(candidates,k=episodes)
+  write_json(directory/'task-split.json',split)
+ elif environment=='grid-2d':
   from .grid_2d_environment import task_split,sample_tasks,decode
   split=task_split(seed)
   def draw(label,allowed,side=None):
@@ -113,7 +124,10 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
  def score(model,tasks,**kw):
   mode=kw.pop('learning','off')
   if mode in ('global-all','global-banks'):
-   if environment!='original':raise ValueError('Lifetime bridge coverings currently support original number line only')
+   if environment not in ('original','light-grid'):raise ValueError('Lifetime bridge coverings require original number line or light grid')
+   if environment=='light-grid':
+    from .agent_s_plus_learning_light_bridge_gpu import scores_initial
+    return scores_initial([model],tasks,seed=kw.get('seed',0),round_limit=round_limit,bridge_learning=mode=='global-all',specialist_learning=True)[0]
    from .agent_s_plus_learning_bridge import create,evaluate as package_evaluate
    kw.pop('rate',None)
    return package_evaluate(create(model),tasks,bridge_learning=mode=='global-all',specialist_learning=True,**kw)
@@ -122,6 +136,10 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
    from .agent_s_plus_input_bridge import create,evaluate as input_evaluate
    kw.pop('rate',None)
    return input_evaluate(create(model),tasks,learning=True,**kw)
+  if environment=='light-grid':
+   if mode!='off':raise ValueError('Light-grid bridge evolution currently uses frozen lifetime evaluation')
+   from .agent_s_bridge_resident import ResidentBridge
+   return ResidentBridge([model],round_limit=round_limit,environment=environment).evaluate_serial_population(tasks,seed=kw.get('seed',0))['rows'][0]
   return evaluate(model,tasks,environment=environment,learning=mode,**kw)
  held=draw(f's:{seed}:held',split['assessment']);started=time.perf_counter()
  save();report('running')
@@ -134,9 +152,11 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
    if backend=='native':scores=[score(m,tasks,seed=f's:{seed}:replay:{generation}',learning=learning,rate=rate,round_limit=round_limit) for m,*_ in members]
    else:
     if learning in ('global-all','global-banks'):
-     if backend!='gpu' or environment!='original':raise ValueError('Package-cover population backend requires GPU and original number line')
-     from .agent_s_plus_learning_bridge import create
-     from .agent_s_plus_learning_bridge_gpu import scores_initial as package_scores
+     if backend!='gpu' or environment not in ('original','light-grid'):raise ValueError('Package-cover population backend requires GPU and supported environment')
+     if environment=='light-grid':
+      from .agent_s_plus_learning_light_bridge_gpu import scores_initial as package_scores
+     else:
+      from .agent_s_plus_learning_bridge_gpu import scores_initial as package_scores
      scores=package_scores([m for m,*_ in members],tasks,seed=f's:{seed}:replay:{generation}',round_limit=round_limit,bridge_learning=learning=='global-all',specialist_learning=True)
     elif learning=='global-input':
      if backend!='gpu' or environment!='original':raise ValueError('Global-input population backend requires GPU and original number line')
@@ -161,7 +181,7 @@ def run(*,directory,parents,seed=7,population=8,generations=3,episodes=100,learn
     row.update(held_out_after_lifetime=post['successes']/episodes,champion_cover_updates=learned['cover_updates'],champion_tested_predictions=learned['bridge_tested'],champion_moved_coordinates=sum(i!=j for j,i in enumerate(learned['state']['permutation'])))
     write_json(directory/'adapted-champions'/f'{generation+1:05d}.json.gz',learned['state'])
     if 'bank_cover_updates' in learned:row.update(champion_bank_cover_updates=learned['bank_cover_updates'],champion_bank_tested=learned['bank_tested'],champion_bank_moved_coordinates=[sum(j!=i for j,i in enumerate(c['permutation'])) for c in learned['state']['bank_covers']])
-   for side in (['left','right','up','down'] if environment=='grid-2d' else ['left','right']):
+   for side in (['left','right','up','down'] if environment in ('grid-2d','light-grid') else ['left','right']):
     directional=draw(f's:{seed}:held:{side}',split['assessment'],side)
     row['held_out_'+side]=score(directional_champion,directional,seed=f's:{seed}:held:{side}:replay',round_limit=round_limit)['successes']/episodes
    if niches:row['species_count']=sum(bool(g) for g in niches.group(ranks))

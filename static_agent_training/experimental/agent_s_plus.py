@@ -14,9 +14,15 @@ def represent(signal,permutation,width):
 class AgentSPlus:
  schema='crt-agent-s-plus-global-cover-v2'
  legacy_schema='crt-agent-s-plus-global-cover-v1'
- def __init__(self,source,*,permutation=None,evidence=None,evidence_count=0,embedding=None,expectations=None,adaptation='none',cover_objective='positive-support'):
+ def __init__(self,source,*,permutation=None,evidence=None,evidence_count=0,embedding=None,expectations=None,adaptation='none',cover_objective='positive-support',cross_region_cover=False,sensory_wiring=None,protected_pairs=None):
   self.base=AgentS.from_data(source.to_data());self.width=self.base.width;self.regions=self.base.regions
-  self.permutation=validate_permutation(list(range(self.width)) if permutation is None else permutation,self.width,self.regions)
+  self.cross_region_cover=bool(cross_region_cover)
+  self.protected_pairs=tuple(protected_pairs or ())
+  if self.protected_pairs:
+   from ..initialize import term_id
+   self.protected_terms={term_id(t) for q in self.protected_pairs for t in self.base.pairs[q]}
+  self.sensory_wiring=None if sensory_wiring is None else validate_permutation(sensory_wiring,self.width)
+  self.permutation=validate_permutation(list(range(self.width)) if permutation is None else permutation,self.width,None if self.cross_region_cover else self.regions)
   self.evidence=[[0.]*self.width for _ in range(self.width)] if evidence is None else [list(r) for r in evidence]
   if len(self.evidence)!=self.width or any(len(r)!=self.width or any(not isfinite(v) or v<0 for v in r) for r in self.evidence):raise ValueError('Invalid covering evidence')
   if type(evidence_count)is not int or not 0<=evidence_count<2**31:raise ValueError('Invalid evidence count')
@@ -49,16 +55,19 @@ class AgentSPlus:
  def term_ids(self):return self.base.term_ids
  @property
  def structure(self):return self.base.structure
- def to_data(self):return dict(schema_version=self.schema,source=self.base.to_data(),permutation=self.permutation[:],evidence=[r[:] for r in self.evidence],evidence_count=self.evidence_count,embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],adaptation=self.adaptation,cover_objective=self.cover_objective)
+ def to_data(self):return dict(schema_version=self.schema,source=self.base.to_data(),permutation=self.permutation[:],evidence=[r[:] for r in self.evidence],evidence_count=self.evidence_count,embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],adaptation=self.adaptation,cover_objective=self.cover_objective,**({"protected_pairs":list(self.protected_pairs)} if self.protected_pairs else {}),**({'sensory_wiring':self.sensory_wiring[:]} if self.sensory_wiring is not None else {}),**({'cross_region_cover':True} if self.cross_region_cover else {}))
  @classmethod
  def from_data(cls,data,*,kernels=None):
   version=data.get('schema_version')
   if version not in (cls.schema,cls.legacy_schema):raise ValueError('Expected Agent S+ global-cover candidate')
   values={k:data[k] for k in ['permutation','evidence','evidence_count','embedding','expectations','adaptation']}
+  values['protected_pairs']=data.get('protected_pairs')
+  if 'sensory_wiring' in data:values['sensory_wiring']=data['sensory_wiring']
   if version==cls.legacy_schema:
    values['cover_objective']='nll'
    if values['adaptation']=='local':values['adaptation']='local-legacy'
   else:values['cover_objective']=data['cover_objective']
+  values['cross_region_cover']=data.get('cross_region_cover',False)
   return cls(AgentS.from_data(data['source']),**values)
  def reset_covering(self):return AgentSPlus(self.base)
 

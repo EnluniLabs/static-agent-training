@@ -1,0 +1,11 @@
+# Agent S+ light-sensor grid
+
+This experiment uses the original 24-bit Agent S+ GPU execution path, coherent structures, global covering, four sensory regions and four chains per region. The physical world is a 9 × 9 grid with fixed grayscale brightness per cell. The brightness is deterministic from seed 55 and does not depend on the task goal.
+
+Four light sensors sit one cell left, right, above and below the animal. Each receives the sum of light from every cell. A cell with brightness `b` at squared distance `d²` from a sensor contributes `b / (1 + 2d²)`. Each sensor reading is divided by 140, rounded to the nearest integer and clamped to 0–7. The four three-bit readings form a 12-bit current measurement. A 12-bit desired measurement, produced by the same sensors at the goal cell, occupies the remaining 12 bits. The signal has no coordinate, direction, distance or object-type fields. The number and precision of sensors do not depend on the grid size.
+
+A goal cell is eligible only when its 12-bit measurement is unique in the world. A start–goal pair is sampled only when the goal cell's light contribution changes at least one quantized sensor reading at the starting cell. This defines visibility through attenuation and precision. The environment evaluates arrival at the selected goal cell. The agent receives current and desired measurements together throughout the episode.
+
+The GPU kernel substitutes only the measurement and physical grid movement. The S+ activation, reduction, emissions, local covering updates, speciation and selection use the original 24-bit implementation. Frozen held-out assessment uses the same sensor transformation without covering updates. Brightness is fixed across training and held-out tasks, while held-out goal cells are disjoint from training goal cells. This tests navigation toward unseen desired measurements in one light field, not transfer to a newly drawn light field.
+
+Run with `python -m static_agent_training.experimental.agent_s_plus_training --workspace-directory runs/NAME --environment light-grid --backend gpu --learning global --evidence-clock local --sensory-regions 4 --chains-per-region 4 --population 128 --episodes 500 --generations 1000 --seed 11`.

@@ -1,7 +1,7 @@
 """Tests for the RGB332 field and food-world interaction adapter."""
 import unittest
 
-from static_agent_training.experimental.universal_grid import Body, FoodGrid, Scene, gradient_terrain
+from static_agent_training.experimental.universal_grid import Body, FoodGrid, Scene, banded_gradient_terrain, gradient_terrain, rgb444_gradient, rgb444_measurement
 
 
 class UniversalGridTests(unittest.TestCase):
@@ -31,6 +31,29 @@ class UniversalGridTests(unittest.TestCase):
         self.assertEqual(scene.measurement(24)[12], 255)
         scene.remove(body)
         self.assertEqual(scene.measurement(24), views[0])
+
+    def test_banded_gradient_has_fixed_colour_transitions(self):
+        terrain = banded_gradient_terrain()
+        scene = Scene(ground=terrain)
+        self.assertEqual(len(scene.position_targets()), 49)
+        for y in range(7):
+            for x in range(7):
+                cell = y * 7 + x
+                colour = terrain[cell]
+                self.assertEqual(scene.measurement(cell)[12], colour)
+                if x < 6:
+                    self.assertEqual(terrain[cell + 1] >> 2, (colour >> 2) + 8)
+                    self.assertEqual(terrain[cell + 1] & 3, (colour + 1) & 3)
+                if y < 6:
+                    self.assertEqual(terrain[cell + 7] >> 2, (colour >> 2) + 1)
+                    self.assertEqual(terrain[cell + 7] & 3, (colour + 1) & 3)
+
+    def test_rgb444_distance_attenuation(self):
+        white = (0xfff,) * 100
+        view = rgb444_measurement(white, 10, 5, 55)
+        self.assertEqual((view[12], view[13], view[14]), (0xfff, 0x888, 0x555))
+        self.assertEqual(rgb444_measurement(white, 10, 5, 0)[0], 0)
+        self.assertEqual(len(set(rgb444_gradient(10))), 100)
 
     def test_last_affordable_move_can_eat_and_later_idle_costs_one(self):
         world = FoodGrid(1, initial_energy=1)

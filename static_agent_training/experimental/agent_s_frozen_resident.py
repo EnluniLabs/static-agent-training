@@ -22,9 +22,10 @@ def episode_seed_bank(seeds):
 
 class ResidentFrozen:
  def __init__(self,models,*,round_limit=64,extra_budget_factor=0,budget_bounds=None):
-  start=time.perf_counter();self.host=FrozenBatch(models,backend='cpu');self.models=self.host.models;self.limit=round_limit;self.qmax=self.host.maximum;self.rmax=max(m.regions for m in models);self.tmax=max(len(m.term_ids) for m in models)
+  start=time.perf_counter();self.host=FrozenBatch(models,backend='cpu');self.models=self.host.models;self.limit=round_limit;self.qmax=self.host.maximum;self.rmax=max(m.regions for m in models);self.tmax=max(len(m.term_ids) for m in models);self.action_count=models[0].base.action_count if hasattr(models[0],'base') else models[0].action_count
+  if any((m.base.action_count if hasattr(m,'base') else m.action_count)!=self.action_count for m in models):raise ValueError('Mixed action counts in GPU batch')
   if not 1<=round_limit<=1024 or self.qmax>256:raise ValueError('Prototype limits: 1..1024 rounds, <=256 pairs')
-  count=len(models);plans=np.zeros((count,self.qmax,4),dtype=np.int32);weights=np.zeros((count,self.qmax,25));ex=np.zeros((count,self.tmax,24));logits=np.zeros_like(ex);gate=np.zeros((count,self.tmax));motor=np.zeros((count,self.tmax,9));self.bounds=[]
+  count=len(models);plans=np.zeros((count,self.qmax,4),dtype=np.int32);weights=np.zeros((count,self.qmax,25));ex=np.zeros((count,self.tmax,24));logits=np.zeros_like(ex);gate=np.zeros((count,self.tmax));motor=np.zeros((count,self.tmax,self.action_count));self.bounds=[]
   self.host.lib.gb_heads.argtypes=[c.POINTER(Model),D,D,D];self.host.lib.gb_heads.restype=c.c_int
   for i,(m,d) in enumerate(zip(models,self.host.descriptors)):
    n=len(m.ids);t=len(m.term_ids);bound=(budget_bounds[i] if budget_bounds is not None else (m.regions+extra_budget_factor)*m.reduction_budget*(round_limit+1));self.bounds.append(bound);base=m.base if hasattr(m,'base') else m
@@ -34,7 +35,11 @@ class ResidentFrozen:
      if plans[i,q,2]==0:plans[i,q,1]=next_pair
    a=np.zeros(t*24);b=np.zeros(t);z=np.zeros(t*9)
    if self.host.lib.gb_heads(c.byref(d),a.ctypes.data_as(D),b.ctypes.data_as(D),z.ctypes.data_as(D)):raise RuntimeError('Native head preparation failed')
-   ex[i,:t]=a.reshape(t,24);logits[i,:t]=m.expectations;gate[i,:t]=b;motor[i,:t]=z.reshape(t,9)
+   ex[i,:t]=a.reshape(t,24);logits[i,:t]=m.expectations;gate[i,:t]=b
+   if self.action_count==9:motor[i,:t]=z.reshape(t,9)
+   else:
+    raw=np.asarray(base.action_logits,dtype=np.float64)
+    motor[i,:t]=np.exp(raw-raw.max(axis=1,keepdims=True))
   self.plans=plans;self.weights=cp.asarray(weights);self.expectations=cp.asarray(ex);self.logits=cp.asarray(logits);self.gates=cp.asarray(gate);self.motor=cp.asarray(motor);self.gplans=cp.asarray(plans);self.counts=cp.asarray([len(m.ids) for m in models],dtype=cp.int32);self.regions=cp.asarray([m.regions for m in models],dtype=cp.int32);self.budgets=cp.asarray([m.reduction_budget for m in models],dtype=cp.int32)
   world=models[0].base.world() if hasattr(models[0],'base') else models[0].world();self.moves=cp.asarray([world.actions[k] for k in sorted(world.actions)],dtype=cp.int32);self.kernels={};cp.cuda.Stream.null.synchronize();self.setup_seconds=time.perf_counter()-start
  def kernel(self,trace):
