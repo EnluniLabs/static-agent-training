@@ -19,7 +19,7 @@ class AgentS:
   self.terms=MappingProxyType(dict(sorted(terms.items())));self.term_ids=tuple(self.terms);self.output_index={q:i for i,q in enumerate(self.term_ids)}
   if any(term_id(t) not in self.output_index for pair in self.pairs.values() for t in pair):raise ValueError('Output term registry must contain every pair component')
   self.pair_terms=tuple(tuple(self.output_index[term_id(t)] for t in self.pairs[q]) for q in self.ids)
-  if type(width)is not int or width not in (8,24,36,48,200,208,312,400,600,784,864,1200,3456,10368) or type(regions)is not int or not 1<=regions<=min(64 if width==10368 else 10 if width==864 else 8,width):raise ValueError('Invalid sensory interface')
+  if type(width)is not int or width not in (8,24,36,48,200,208,312,400,600,784,864,1200,3456,6144,10368) or type(regions)is not int or not 1<=regions<=min(64 if width in (6144,10368) else 10 if width==864 else 8,width):raise ValueError('Invalid sensory interface')
   if type(balanced_input)is not bool or (balanced_input and width!=24):raise ValueError('Balanced input requires24 bits')
   if type(reduction_budget)is not int or not 0<=reduction_budget<=100000 or type(max_nodes)is not int or not 1<=max_nodes<=4096 or type(reduction_seed)is not int:raise ValueError('Invalid normalization budget')
   if action_count not in (6,9,12):raise ValueError('Unsupported action count')

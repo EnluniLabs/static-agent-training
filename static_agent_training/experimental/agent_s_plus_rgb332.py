@@ -122,7 +122,7 @@ def kernel(qmax, width, size, view_bits, regions=REGIONS, eyes=False, move_cap=1
     if wired and regions==1:code='#define BLOCK_COVER 1\n'+code
     if wired:code='#define SPLUS_EYES_WIRING 1\n'+code
     if eyes:code='#define SPLUS_EYES 1\n'+code
-    if eyes and width in (864,10368):code=f'#define EYES_MOVE_LIMIT {move_cap}\n'+'#define SPLUS_DISTANCE 1\n'+code
+    if eyes and width in (864,6144,10368):code=f'#define EYES_MOVE_LIMIT {move_cap}\n'+'#define SPLUS_DISTANCE 1\n'+code
     options=('--std=c++17','--fmad=false')
     return cp.RawKernel(code,'learning_population',options=options),cp.RawKernel(
         code,'prepare_support',options=options)
@@ -171,7 +171,7 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     models=list(models); n=len(models)
     width = models[0].width
     regions = models[0].regions
-    if not 1<=regions<=(64 if eyes and width==10368 else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,10368))):
+    if not 1<=regions<=(64 if eyes and width in (6144,10368) else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,6144,10368))):
         raise ValueError("Invalid region count for sensory width")
     size = isqrt(field[1].shape[1])
     qmax=max(len(m.ids) for m in models); tmax=max(len(m.term_ids) for m in models)
@@ -213,7 +213,7 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     prep(((size+255)//256,),(256,),(np.int32(size),logits,support))
     cols = (width+regions-1)//regions
     warps = regions if learning and optimize_cover and parallel_cover else 1
-    if width==10368:
+    if width in (6144,10368):
         warps=min(warps,16)
         costs=np.uint64(0)
     else:
@@ -228,7 +228,7 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     if eyes and field[1].ndim==3 and regions==1:
         shared_bytes+=96
         if learning and optimize_cover:warps=8
-    if width==10368:
+    if width in (6144,10368):
         # One workspace per region, stored after the cost matrices.
         scratch = n*regions*(2*(cols+1)+1)
         prediction_words = n*regions*4*(width//64)
@@ -306,7 +306,7 @@ def run(directory, population, generations, episodes, seed, resume=False, terrai
     view_bits = field * field * colour_bits
     width = view_bits + (goal_bits or view_bits)
     goal_radius = field // 2 if goal_bits > 8 else LOCAL_GOAL_RADIUS
-    if not 1<=regions<=(64 if eyes and width==10368 else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,10368))):
+    if not 1<=regions<=8 or width%regions:
         raise ValueError('Invalid region count for sensory width')
     if axis not in ("mixed", "horizontal", "vertical"):
         raise ValueError("Unknown goal axis")

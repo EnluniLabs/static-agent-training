@@ -28,13 +28,18 @@ REGIONS = 50
 MOVES = 15
 
 
-def world(seed=11, random_grid=False):
-    views = np.fromfile(DATA/'views.bin', np.uint8).reshape(648,1296)
-    if not random_grid: raise ValueError("Use --random-grid for color eyes")
-    bits = ((views[:,:,None] >> np.arange(3,-1,-1)) & 1).reshape(648,5184)
-    packed = np.packbits(bits,axis=1,bitorder='little')
-    # Align each 5184-bit view to 162 words. Padding stays outside the sensory signal.
-    scene = cp.asarray(packed.view(np.uint32))
+def world(seed=11, random_grid=False, maxwell_views=None):
+    if not random_grid:
+        raise ValueError("Use --random-grid for Eyes")
+    if maxwell_views is None:
+        views = np.fromfile(DATA/'views.bin', np.uint8).reshape(648,1296)
+        bits = ((views[:,:,None] >> np.arange(3,-1,-1)) & 1).reshape(648,5184)
+        scene = cp.asarray(np.packbits(bits,axis=1,bitorder='little').view(np.uint32))
+    else:
+        views = np.load(maxwell_views, allow_pickle=False)
+        if views.shape != (648,96) or views.dtype != np.dtype('<u4'):
+            raise ValueError("Expected 648 Maxwell poses with 96 packed words each")
+        scene = cp.asarray(views)
     if random_grid:
         # Uniform start and goal poses across the entire board. Hold out entire
         # goal cells, including their different viewing directions.
@@ -105,17 +110,18 @@ def baseline(views,tasks,move_cap=MOVES):
 
 def wire_scene(scene, wires):
     """Reorder sensor channels per individual before the lifetime covering."""
-    bits = ((scene[:,:,None] >> cp.arange(32,dtype=cp.uint32)) & 1).reshape(648,-1)[:,:5184].astype(cp.uint8)
+    bits = ((scene[:,:,None] >> cp.arange(32,dtype=cp.uint32)) & 1).reshape(648,-1).astype(cp.uint8)
     order = cp.asarray(wires,dtype=cp.int32)
     # The first and second half each gather from the corresponding physical
     # view. A bit's source side must travel with it when wiring is mutated.
-    indices = order % 5184
+    view_bits = scene.shape[1]*32
+    indices = order % view_bits
     current = cp.take(bits, indices, axis=1).transpose(1,0,2)
     # A pose table holds both halves for each candidate. Each half is packed
     # independently, with the unused final 16 bits left clear.
-    half = current.reshape(len(wires),648,2,5184)
-    packed = cp.sum(half.reshape(len(wires),648,2,648,8) << cp.arange(8,dtype=cp.uint8),axis=-1,dtype=cp.uint8)
-    return packed.view(cp.uint32).reshape(len(wires),648,324)
+    half = current.reshape(len(wires),648,2,view_bits)
+    packed = cp.sum(half.reshape(len(wires),648,2,view_bits//8,8) << cp.arange(8,dtype=cp.uint8),axis=-1,dtype=cp.uint8)
+    return packed.view(cp.uint32).reshape(len(wires),648,2*scene.shape[1])
 
 
 def score_layouts(models,wires,field,seed,move_cap,progress):
@@ -174,19 +180,21 @@ def score_held_out(champion, field, seed, move_cap, cover):
                   learning=False,eyes=True,move_cap=move_cap,covering=pair)
 
 
-def run(directory, population=64, episodes=64, generations=1000, seed=11, resume=False, move_cap=MOVES, random_grid=False, evolve_regions=False):
+def run(directory, population=64, episodes=64, generations=1000, seed=11, resume=False, move_cap=MOVES, random_grid=False, evolve_regions=False, maxwell_views=None):
     if episodes>2000:raise ValueError("Episode count exceeds the fixed-point fitness accumulator")
     if not 1<=move_cap<=64:raise ValueError('Invalid move cap')
     directory=Path(directory)
-    scene,views,train,held=world(seed,random_grid)
+    scene,views,train,held=world(seed,random_grid,maxwell_views)
+    view_bits=scene.shape[1]*32
+    width=2*view_bits
     test=np.array(random.Random(f's:{seed}:held').sample(held.tolist(),500),np.int32)
     held_field=(cp.asarray(test),scene)
     config=TrainingConfig()
     rng=random.Random(seed)
-    settings=dict(environment='splus-eyes-rgb',goal_radius=1,fitness='1/max(1,closest_euclidean_distance)',backend='gpu',learning='global',
+    settings=dict(environment='splus-eyes-maxwell' if maxwell_views else 'splus-eyes-rgb',goal_radius=1,fitness='1/max(1,closest_euclidean_distance)',backend='gpu',learning='global',
                   evidence_clock='local',feedback_half_life=10000,speciation=True,
                   population=population,episodes=episodes,held_episodes=len(test),
-                  generations=generations,seed=seed,width=WIDTH,regions=REGIONS,
+                  generations=generations,seed=seed,width=width,regions=REGIONS,
                   sensory_regions=REGIONS,chains_per_region=4,move_cap=move_cap,round_limit=64,
                   direction='mixed' if random_grid else 'horizontal',training_tasks=len(train),held_tasks=len(held),
                   views_sha256=hashlib.sha256(views.tobytes()).hexdigest())
@@ -220,10 +228,10 @@ def run(directory, population=64, episodes=64, generations=1000, seed=11, resume
                    for _ in range(config.initial_pairs)]
             budgets=[config.chain_budget]*len(seeds)
             model,stops=build(seeds,budgets,rng,config,sensory_regions=REGIONS,
-                              sensory_width=WIDTH,action_count=6)
+                              sensory_width=width,action_count=6)
             if evolve_regions:
                 model.regions=layout_rng.randint(50,64)
-                wiring.append(layout_rng.sample(range(5184),5184)+layout_rng.sample(range(5184,10368),5184))
+                wiring.append(layout_rng.sample(range(view_bits),view_bits)+layout_rng.sample(range(view_bits,width),view_bits))
             members.append((model,seeds,budgets,stops))
         niches.seed(m.structure for m,*_ in members)
     def status(state,**progress):
@@ -315,8 +323,8 @@ def run(directory, population=64, episodes=64, generations=1000, seed=11, resume
                         if layout_rng.random()<.15:
                             child.regions=layout_rng.choice([n for n in (parent.regions-1,parent.regions+1) if 50<=n<=64])
                         if layout_rng.random()<.25:
-                            start=layout_rng.choice((0,5184))
-                            i,j=layout_rng.sample(range(start,start+5184),2)
+                            start=layout_rng.choice((0,view_bits))
+                            i,j=layout_rng.sample(range(start,start+view_bits),2)
                             wire[i],wire[j]=wire[j],wire[i]
                         new_wiring.append(wire)
                     children.append((child,new,budgets2,stops2))
@@ -343,4 +351,5 @@ if __name__=='__main__':
     parser.add_argument('--random-grid',action='store_true')
     parser.add_argument('--evolve-regions',action='store_true')
     parser.add_argument('--move-cap',type=int,default=MOVES)
+    parser.add_argument('--maxwell-views',type=Path)
     run(**vars(parser.parse_args()))

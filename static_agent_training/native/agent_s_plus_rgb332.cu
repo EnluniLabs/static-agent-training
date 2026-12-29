@@ -80,7 +80,7 @@ constexpr int GOAL_BITS=WIDTH-VIEW_BITS, GOAL_WORDS=(GOAL_BITS+31)/32;
 #ifndef NREGIONS
 #define NREGIONS 4
 #endif
-static_assert(NREGIONS >= 1 && NREGIONS <= (WIDTH == 10368 ? 64 : WIDTH == 864 ? 10 : 8) && (WIDTH % NREGIONS == 0 || WIDTH == 864 || WIDTH == 10368),
+static_assert(NREGIONS >= 1 && NREGIONS <= ((WIDTH == 10368 || WIDTH == 6144) ? 64 : WIDTH == 864 ? 10 : 8) && (WIDTH % NREGIONS == 0 || WIDTH == 864 || WIDTH == 10368 || WIDTH == 6144),
               "The signal width must split evenly across the configured regions");
 constexpr int WORDS=VIEW_WORDS+GOAL_WORDS, COLS=(WIDTH+NREGIONS-1)/NREGIONS;
 constexpr int CENTRE_BIT=GOAL_BITS*(VIEW_BITS/GOAL_BITS/2);
@@ -513,10 +513,10 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
 
  for(int iteration=0;iteration<limit&&remaining&&!success;++iteration){
   int multiplicity[REGMAX],qold[REGMAX],result[REGMAX],next[REGMAX],status[REGMAX],cost[REGMAX],before[REGMAX],signals[REGMAX],modes[REGMAX];
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144
   // Only the execution warp samples intentions. Keep one prediction bank
   // per candidate, beyond the cost matrices and the region workspaces.
-  Signal* predictions=reinterpret_cast<Signal*>(regions_shared+n*NREGIONS)+job*REGMAX;
+  Signal* predictions=reinterpret_cast<Signal*>(regions_shared+(n-job)*NREGIONS)+job*REGMAX;
 #else
   Signal predictions[REGMAX]{};
 #endif
@@ -527,7 +527,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    if(s){counts[7]+=s==1;counts[8]+=s==2;counts[9]+=s==3;continue;}
    bool action=rng.uniform()<gate[c];modes[r]=action;int signal=0;if(action)signal=112+sample(act+c*MOTOR_COUNT,MOTOR_COUNT,rng);else {
     Signal prediction=sample_prediction(out+c*WIDTH,perm,rng);
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144
     if(lane==0)predictions[r]=prediction;
     __syncwarp();
 #else
@@ -556,7 +556,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
 #else
    success=at_target(observed,position,target);
 #endif
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144
    if(moves[signals[slot]-112]>=2)--remaining;
 #else
    --remaining;
@@ -566,7 +566,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
   bool pending=false;int feedback=0;
   for(int r=0;r<slots;++r)if(present[r]){
    if(status[r]==0&&modes[r]==0){++counts[4];
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144
     int exact=lane==0 && predictions[r]==measured;
     counts[5]+=__shfl_sync(0xffffffffu,exact,0);
 #else
@@ -654,7 +654,7 @@ extern "C" __global__ void prepare_support(int n,const double* logits,double*sup
 #define EYES_LAUNCH
 #endif
 extern "C" __global__ EYES_LAUNCH void learning_population(int n,const int*tasks,const unsigned* scenes,int episodes,unsigned*states,const int*pairs,const int*regions,const int*budgets,const int*plans,const double*weights,const double*expectations,const double*gates,const double*motor,const int*moves,int terms_stride,int limit,int*stats,const double*logits,int*permutations,double*evidence,int*evidence_counts,int*cover_updates,double feedback_half_life,int learning,const double*support,double*costs){
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144
  Coop* sh=reinterpret_cast<Coop*>(costs+n*(blockDim.x/32)*COLS*COLS)+blockIdx.x*NREGIONS;
 #elif defined(SPLUS_EYES)
  extern __shared__ Coop sh[];
