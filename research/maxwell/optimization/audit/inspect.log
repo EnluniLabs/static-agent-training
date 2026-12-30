@@ -1,0 +1,56 @@
+idx, species, size, actual frozen estimated expected fitness, repertoire
+1 1 2 0.5893200147569444 3
+2 1 2 0.5863124456018518 3
+44 23 3 0.5749862259837963 7
+43 22 1 0.5716067310474536 11
+45 23 3 0.5710437575231482 7
+17 7 1 0.5692241203703704 23
+53 25 4 0.5678374856770834 27
+47 24 4 0.5674781436631944 30
+16 6 4 0.5670743624131944 22
+55 25 4 0.5669490280671297 27
+46 23 3 0.5662336879340278 7
+62 30 1 0.5658866286168982 35
+Mode exact cross validation ref mean / weighted by expected offspring under random selection
+0.56261963704088 0.5634274412386147
+1 corr train champion singleton offspring_top16 agreement [0.18756592 0.62249859 0.56832972 0.125      0.56344234 0.56434115
+ 0.5125    ]
+2 corr train champion singleton offspring_top16 agreement [0.26033097 0.60714257 0.57115814 0.20833333 0.56357284 0.56476857
+ 0.52708333]
+4 corr train champion singleton offspring_top16 agreement [0.36403067 0.59495776 0.57559454 0.125      0.56347212 0.56590391
+ 0.51875   ]
+8 corr train champion singleton offspring_top16 agreement [0.4757406  0.58791662 0.58584198 0.08333333 0.56349223 0.56650185
+ 0.53541667]
+16 corr train champion singleton offspring_top16 agreement [0.59300443 0.58638206 0.590684   0.         0.56365373 0.56767646
+ 0.59166667]
+24 corr train champion singleton offspring_top16 agreement [0.65666283 0.58623473 0.59086266 0.         0.56334556 0.56839925
+ 0.6       ]
+Mode 2 cross validation ref mean / weighted by expected offspring under random selection
+0.5627405423414442 0.5638148093643065
+1 corr train champion singleton offspring_top16 agreement [0.21844927 0.62559172 0.57414089 0.20833333 0.56392729 0.56467116
+ 0.5125    ]
+2 corr train champion singleton offspring_top16 agreement [0.30455666 0.61149584 0.57630982 0.16666667 0.56403736 0.56553134
+ 0.525     ]
+4 corr train champion singleton offspring_top16 agreement [0.40932538 0.60461513 0.58091819 0.16666667 0.56420802 0.56597517
+ 0.57291667]
+8 corr train champion singleton offspring_top16 agreement [0.51825912 0.5993512  0.58285203 0.08333333 0.56434251 0.5665483
+ 0.6       ]
+16 corr train champion singleton offspring_top16 agreement [0.64448094 0.59750326 0.58522839 0.         0.56439192 0.5674071
+ 0.61458333]
+24 corr train champion singleton offspring_top16 agreement [0.71026381 0.59750326 0.58522839 0.         0.56461436 0.56849344
+ 0.65      ]
+Mode 3 cross validation ref mean / weighted by expected offspring under random selection
+0.5618010531277127 0.5625887600081144
+1 corr train champion singleton offspring_top16 agreement [0.16758436 0.6250892  0.56885039 0.375      0.5625385  0.56340051
+ 0.48541667]
+2 corr train champion singleton offspring_top16 agreement [0.22640176 0.60921987 0.57132782 0.20833333 0.56261894 0.56439725
+ 0.49791667]
+4 corr train champion singleton offspring_top16 agreement [0.31711022 0.59794422 0.57816858 0.04166667 0.56254524 0.56535623
+ 0.48958333]
+8 corr train champion singleton offspring_top16 agreement [0.43233709 0.59285277 0.58085965 0.04166667 0.56258527 0.56581193
+ 0.50208333]
+16 corr train champion singleton offspring_top16 agreement [0.55409024 0.58990348 0.58514663 0.         0.5625091  0.56666036
+ 0.51458333]
+24 corr train champion singleton offspring_top16 agreement [0.62393004 0.58986632 0.58453551 0.         0.56217187 0.56655892
+ 0.45      ]
+same heading TV and modal pair changed [0.54998025 0.5659451 ]

@@ -1,0 +1,4 @@
+baseline frozen {'pairs': 3, 'outputs': 1, 'swapped_fraction': 0.0, 'crossed_fraction': 0.0, 'activation_tv': 0.26091942440854715, 'emission_mode_and_motor_tv': 4.2961842602307877e-17}
+baseline adapted {'pairs': 3, 'outputs': 1, 'swapped_fraction': 0.9985416666666667, 'crossed_fraction': 0.5052083333333334, 'activation_tv': 0.2627150965429042, 'emission_mode_and_motor_tv': 4.2103346648030356e-17}
+revised frozen {'pairs': 9, 'outputs': 2, 'swapped_fraction': 0.0, 'crossed_fraction': 0.0, 'activation_tv': 0.39156490189769205, 'emission_mode_and_motor_tv': 0.07834574873615041}
+revised adapted {'pairs': 9, 'outputs': 2, 'swapped_fraction': 0.998125, 'crossed_fraction': 0.4975, 'activation_tv': 0.41357760479918526, 'emission_mode_and_motor_tv': 0.08911351206572944}

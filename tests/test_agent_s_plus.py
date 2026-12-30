@@ -110,5 +110,8 @@ class AgentSPlusTests(unittest.TestCase):
     run(directory=root/'resume',**(options|dict(generations=1)))
     resumed=run(directory=root/'resume',resume=True,**options)
    self.assertEqual(whole['history'],resumed['history']);self.assertEqual(whole['champion'],resumed['champion'])
-   self.assertEqual(whole['history'],original['history']);self.assertEqual(whole['champion']['source'],original['champion'])
+   # Only the S+ history records these two configuration defaults.
+   expected=[row|dict(move_cap=12,aggressive_structure=False) for row in original['history']]
+   self.assertEqual(whole['history'],expected)
+   self.assertEqual(whole['champion']['source'],original['champion'])
 if __name__=='__main__':unittest.main()

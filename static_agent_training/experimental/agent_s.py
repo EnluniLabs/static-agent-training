@@ -19,18 +19,21 @@ class AgentS:
   self.terms=MappingProxyType(dict(sorted(terms.items())));self.term_ids=tuple(self.terms);self.output_index={q:i for i,q in enumerate(self.term_ids)}
   if any(term_id(t) not in self.output_index for pair in self.pairs.values() for t in pair):raise ValueError('Output term registry must contain every pair component')
   self.pair_terms=tuple(tuple(self.output_index[term_id(t)] for t in self.pairs[q]) for q in self.ids)
-  if type(width)is not int or width not in (8,24,36,48,200,208,312,400,600,784,864,1200,3456,10368) or type(regions)is not int or not 1<=regions<=min(64 if width==10368 else 10 if width==864 else 8,width):raise ValueError('Invalid sensory interface')
+  if type(width)is not int or width not in (8,24,36,48,200,208,312,400,600,784,864,1200,3456,6144,9600,10368) or type(regions)is not int or not 1<=regions<=min(64 if width in (6144,9600,10368) else 10 if width==864 else 8,width):raise ValueError('Invalid sensory interface')
   if type(balanced_input)is not bool or (balanced_input and width!=24):raise ValueError('Balanced input requires24 bits')
   if type(reduction_budget)is not int or not 0<=reduction_budget<=100000 or type(max_nodes)is not int or not 1<=max_nodes<=4096 or type(reduction_seed)is not int:raise ValueError('Invalid normalization budget')
   if action_count not in (6,9,12):raise ValueError('Unsupported action count')
   self.action_count=action_count
   self.width=width;self.regions=regions;self.balanced_input=balanced_input;self.reduction_budget=reduction_budget;self.max_nodes=max_nodes;self.reduction_seed=reduction_seed
   for name,rows,count,columns in [('embedding',embedding,len(self.ids),width+1),('expectations',expectations,len(terms),width),('action_logits',action_logits,len(terms),action_count),('mode_logits',mode_logits,len(terms),1)]:
-   if len(rows)!=count or any(len(row)!=columns or not all(isfinite(v) for v in row) for row in rows):raise ValueError('Invalid '+name)
-   setattr(self,name,[list(row) for row in rows])
+   setattr(self,name,self._table(name,rows,count,columns))
   from .agent_s_kernels import NativeS
   if kernels is not None and not isinstance(kernels,NativeS):raise ValueError('Agent S requires native CPU kernels')
   self.kernels=kernels if kernels is not None else NativeS()
+ @staticmethod
+ def _table(name,rows,count,columns):
+  if len(rows)!=count or any(len(row)!=columns or not all(isfinite(v) for v in row) for row in rows):raise ValueError('Invalid '+name)
+  return [list(row) for row in rows]
  @cached_property
  def plan(self):
   return self.kernels.prepare(self)
@@ -40,7 +43,9 @@ class AgentS:
   return Structure(self.pairs,edges)
  def world(self):return (BalancedNeighborNumberLine if self.balanced_input else NeighborNumberLine if self.width==24 else NumberLine)()
  def to_data(self):
-  return dict(schema_version=self.schema,pairs=dict(self.pairs),terms=dict(self.terms),embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],action_logits=[r[:] for r in self.action_logits],mode_logits=[r[:] for r in self.mode_logits],regions=self.regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=self.reduction_budget,max_nodes=self.max_nodes,reduction_seed=self.reduction_seed,**({'action_count':self.action_count} if self.action_count!=9 else {}))
+  return dict(**self._metadata(),embedding=[r[:] for r in self.embedding],expectations=[r[:] for r in self.expectations],action_logits=[r[:] for r in self.action_logits],mode_logits=[r[:] for r in self.mode_logits])
+ def _metadata(self):
+  return dict(schema_version=self.schema,pairs=dict(self.pairs),terms=dict(self.terms),regions=self.regions,width=self.width,balanced_input=self.balanced_input,reduction_budget=self.reduction_budget,max_nodes=self.max_nodes,reduction_seed=self.reduction_seed,**({'action_count':self.action_count} if self.action_count!=9 else {}))
  @classmethod
  def from_data(cls,data,*,kernels=None):
   if data.get('schema_version')!=cls.schema or 'continuation' in data or 'successors' in data:raise ValueError('Expected Agent S schema without continuation/successor tables')

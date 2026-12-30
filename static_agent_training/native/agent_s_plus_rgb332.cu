@@ -80,7 +80,7 @@ constexpr int GOAL_BITS=WIDTH-VIEW_BITS, GOAL_WORDS=(GOAL_BITS+31)/32;
 #ifndef NREGIONS
 #define NREGIONS 4
 #endif
-static_assert(NREGIONS >= 1 && NREGIONS <= (WIDTH == 10368 ? 64 : WIDTH == 864 ? 10 : 8) && (WIDTH % NREGIONS == 0 || WIDTH == 864 || WIDTH == 10368),
+static_assert(NREGIONS >= 1 && NREGIONS <= ((WIDTH == 10368 || WIDTH == 6144 || WIDTH == 9600) ? 64 : WIDTH == 864 ? 10 : 8) && (WIDTH % NREGIONS == 0 || WIDTH == 864 || WIDTH == 10368 || WIDTH == 6144 || WIDTH == 9600),
               "The signal width must split evenly across the configured regions");
 constexpr int WORDS=VIEW_WORDS+GOAL_WORDS, COLS=(WIDTH+NREGIONS-1)/NREGIONS;
 constexpr int CENTRE_BIT=GOAL_BITS*(VIEW_BITS/GOAL_BITS/2);
@@ -210,7 +210,7 @@ struct Coop {
  int p[COLS+1],way[COLS+1];
  // Warp zero also borrows this scratch for activation outside the solve.
  double u[COLS+1];
-#ifdef BLOCK_COVER
+#if defined(BLOCK_COVER) || defined(MAXWELL_SPLIT_COVER)
  double minimum[8];
  int column[8];
 #endif
@@ -229,7 +229,11 @@ __device__ bool cover_observe(double* ev,const double* support,Signal measured,i
 }
 // Read one immutable cost row. For the cached path the next row can
 // be fetched while the current dual update is still in flight.
-#ifdef BLOCK_COVER
+#if defined(MAXWELL_SPLIT_COVER)
+constexpr int SOLVER_THREADS=128;
+__device__ int solver_lane(){return threadIdx.x;}
+__device__ void solver_sync(){__syncthreads();}
+#elif defined(BLOCK_COVER)
 constexpr int SOLVER_THREADS=256;
 __device__ int solver_lane(){return threadIdx.x;}
 __device__ void solver_sync(){__syncthreads();}
@@ -306,8 +310,8 @@ template<bool cached> __device__ __noinline__ void solve_region(double* e,int* p
      delta=x<delta?x:delta;
     }
    }
-#ifdef BLOCK_COVER
-   // Preserve the original (cost, column) order across all eight warps.
+#if defined(BLOCK_COVER) || defined(MAXWELL_SPLIT_COVER)
+   // Preserve the original (cost, column) order across the solver block.
    #pragma unroll
    for(int offset=16;offset;offset/=2){
     double other=__shfl_down_sync(0xffffffffu,delta,offset);
@@ -317,7 +321,7 @@ template<bool cached> __device__ __noinline__ void solve_region(double* e,int* p
    if(lane%32==0){s.minimum[lane/32]=delta;s.column[lane/32]=best;}
    __syncthreads();
    if(lane==0){
-    for(int k=1;k<8;++k){
+    for(int k=1;k<SOLVER_THREADS/32;++k){
      double x=s.minimum[k];int c=s.column[k];
      if(x<delta||(x==delta&&c<best)){delta=x;best=c;}
     }
@@ -396,7 +400,35 @@ struct CoverWorkers {
  unsigned long long supported[NREGIONS];
 #endif
  Signal measured;
+#ifdef MAXWELL_SPLIT_COVER
+ unsigned sequence, finished;
+#endif
 };
+#ifdef MAXWELL_SPLIT_COVER
+// All worker blocks are simultaneously resident via cooperative launch.
+// Release/acquire makes a command and completion visible across blocks.
+__device__ unsigned cover_acquire(const unsigned* address) {
+ unsigned value;
+ asm volatile("ld.acquire.gpu.global.u32 %0, [%1];" : "=r"(value) : "l"(address) : "memory");
+ return value;
+}
+__device__ void cover_release(unsigned* address,unsigned value) {
+ asm volatile("st.release.gpu.global.u32 [%0], %1;" :: "l"(address),"r"(value) : "memory");
+}
+__device__ void cover_finished(unsigned* address) {
+ unsigned previous;
+ asm volatile("atom.acq_rel.gpu.global.add.u32 %0, [%1], 1;" : "=r"(previous) : "l"(address) : "memory");
+}
+__device__ void dispatch_cover(CoverWorkers& w,int command) {
+ if(threadIdx.x==0){
+  w.finished=0;
+  w.command=command;
+  cover_release(&w.sequence,w.sequence+1);
+  if(command)while(cover_acquire(&w.finished)<NREGIONS)__nanosleep(64);
+ }
+ __syncwarp();
+}
+#endif
 
 __device__ void observe_region(double* evidence,const double* support,double decay,
                                int region,const CoverWorkers& workers,
@@ -442,7 +474,12 @@ __device__ void observe_region(double* evidence,const double* support,double dec
 #endif
 }
 __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int episodes,unsigned*states,const int*pairs,const int*regions,const int*budgets,const int*plans,const double*weights,const double*expectations,const double*gates,const double*motor,const int*moves,int terms_stride,int limit,int*stats,const double*logits,int*permutations,double*evidence,int*evidence_counts,int*cover_updates,double feedback_half_life,int learning,const double*support,double*costs,Coop* regions_shared,CoverWorkers& workers){
- int job=blockIdx.x;if(job>=n)return;
+#ifdef MAXWELL_SPLIT_COVER
+ int job=blockIdx.x/(NREGIONS+1);
+#else
+ int job=blockIdx.x;
+#endif
+ if(job>=n)return;
  int mi=job,nr=regions[mi],slots=nr*CHAINS_PER_REGION,nq=pairs[mi],initial_budget=budgets[mi];
  const double* emb=weights+mi*QMAX*(WIDTH+1);
  const double* out=expectations+mi*terms_stride*WIDTH;
@@ -452,6 +489,10 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
  int* perm=permutations+job*WIDTH;
  double* ev=evidence+job*WIDTH*COLS;
  const int warp=threadIdx.x/32,lane=threadIdx.x%32;
+#ifdef MAXWELL_SPLIT_COVER
+ const bool parallel=true;
+ Coop& sh=regions_shared[0];
+#else
 #ifdef BLOCK_COVER
  const bool parallel=false;
  Coop& sh=regions_shared[0];
@@ -487,6 +528,10 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    __syncthreads();
   }
  }
+#endif
+#ifdef MAXWELL_SPLIT_COVER
+ const double decay_factor=exp2(-1./feedback_half_life);
+#endif
  int ec=evidence_counts[job],totalstats[13]={0},updates=0;
  for(int episode=0;episode<episodes;++episode){
  int position=tasks[episode*2],target=tasks[episode*2+1],remaining=MOVE_LIMIT;
@@ -513,10 +558,10 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
 
  for(int iteration=0;iteration<limit&&remaining&&!success;++iteration){
   int multiplicity[REGMAX],qold[REGMAX],result[REGMAX],next[REGMAX],status[REGMAX],cost[REGMAX],before[REGMAX],signals[REGMAX],modes[REGMAX];
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144 || SIGNAL_WIDTH == 9600
   // Only the execution warp samples intentions. Keep one prediction bank
   // per candidate, beyond the cost matrices and the region workspaces.
-  Signal* predictions=reinterpret_cast<Signal*>(regions_shared+n*NREGIONS)+job*REGMAX;
+  Signal* predictions=reinterpret_cast<Signal*>(regions_shared+(n-job)*NREGIONS)+job*REGMAX;
 #else
   Signal predictions[REGMAX]{};
 #endif
@@ -527,7 +572,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    if(s){counts[7]+=s==1;counts[8]+=s==2;counts[9]+=s==3;continue;}
    bool action=rng.uniform()<gate[c];modes[r]=action;int signal=0;if(action)signal=112+sample(act+c*MOTOR_COUNT,MOTOR_COUNT,rng);else {
     Signal prediction=sample_prediction(out+c*WIDTH,perm,rng);
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144 || SIGNAL_WIDTH == 9600
     if(lane==0)predictions[r]=prediction;
     __syncwarp();
 #else
@@ -556,8 +601,13 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
 #else
    success=at_target(observed,position,target);
 #endif
-#if SIGNAL_WIDTH == 10368
-   if(moves[signals[slot]-112]>=2)--remaining;
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144 || SIGNAL_WIDTH == 9600
+   if(moves[signals[slot]-112]>=2){
+    --remaining;
+#ifdef MAXWELL_SINGLE_TRANSLATION
+    break;
+#endif
+   }
 #else
    --remaining;
 #endif
@@ -566,7 +616,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
   bool pending=false;int feedback=0;
   for(int r=0;r<slots;++r)if(present[r]){
    if(status[r]==0&&modes[r]==0){++counts[4];
-#if SIGNAL_WIDTH == 10368
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144 || SIGNAL_WIDTH == 9600
     int exact=lane==0 && predictions[r]==measured;
     counts[5]+=__shfl_sync(0xffffffffu,exact,0);
 #else
@@ -584,6 +634,9 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    for(int i=lane;i<64;i+=32)workers.supported[i/4][i%4]=0;
 #endif
    if(lane==0){workers.command=2;workers.measured=measured;workers.feedback_count=feedback;}
+#ifdef MAXWELL_SPLIT_COVER
+   dispatch_cover(workers,2);
+#else
    __syncthreads();
 #if REGMAX > 64
    for(int region=0;region<nr;region+=blockDim.x/32)
@@ -592,6 +645,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    observe_region(ev,support+(mi*terms_stride)*(2*WIDTH),decay_factor,0,workers,workers.supported);
 #endif
    __syncthreads();
+#endif
 #if REGMAX <= 64
    unsigned long long supported=0;
    for(int region=0;region<nr;++region)supported|=workers.supported[region];
@@ -618,6 +672,10 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    }
   }
   if(pending){
+#ifdef MAXWELL_SPLIT_COVER
+   if(lane==0)workers.count=ec;
+   dispatch_cover(workers,1);
+#else
    if(parallel || blockDim.x>32){
     if(lane==0){workers.count=ec;workers.command=1;}
     __syncthreads();
@@ -627,6 +685,7 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
    }else{
     for(int region=0;region<nr;++region)cover_region(ev,perm,ec,region,sh);
    }
+#endif
    ++updates;
   }
   ++counts[1];
@@ -639,26 +698,75 @@ __device__ void learning_agent(int n,const int*tasks,const unsigned* scenes,int 
 #endif
  counts[3]=MOVE_LIMIT-remaining;counts[6]=counts[0]?counts[3]:0;for(int j=0;j<13;++j)totalstats[j]+=counts[j];
  }
+#ifdef MAXWELL_SPLIT_COVER
+ dispatch_cover(workers,0);
+#else
  if(blockDim.x>32){
   if(lane==0)workers.command=0;
   __syncthreads();
  }
+#endif
  if(threadIdx.x==0){for(int j=0;j<13;++j)stats[job*13+j]+=totalstats[j];evidence_counts[job]=ec;cover_updates[job]+=updates;states[625*job+624]=rng.index;}
 }
 
 extern "C" __global__ void prepare_support(int n,const double* logits,double*support){int k=blockIdx.x*blockDim.x+threadIdx.x;if(k>=n)return;double z=logits[k];for(int y=0;y<2;++y){double loss=fmax(z,0.)-z*y+log1p(exp(-fabs(z)));support[k*2+y]=fmax(0.,log(2.)-loss);}}
 
-#if NREGIONS > 8
+#if defined(MAXWELL_SPLIT_COVER)
+#define EYES_LAUNCH __launch_bounds__(128)
+#elif NREGIONS > 8
 #define EYES_LAUNCH __launch_bounds__((NREGIONS>16?16:NREGIONS)*32)
 #else
 #define EYES_LAUNCH
 #endif
-extern "C" __global__ EYES_LAUNCH void learning_population(int n,const int*tasks,const unsigned* scenes,int episodes,unsigned*states,const int*pairs,const int*regions,const int*budgets,const int*plans,const double*weights,const double*expectations,const double*gates,const double*motor,const int*moves,int terms_stride,int limit,int*stats,const double*logits,int*permutations,double*evidence,int*evidence_counts,int*cover_updates,double feedback_half_life,int learning,const double*support,double*costs){
-#if SIGNAL_WIDTH == 10368
+extern "C" __global__ EYES_LAUNCH void learning_population(int n,const int*tasks,const unsigned* scenes,int episodes,unsigned*states,const int*pairs,const int*regions,const int*budgets,const int*plans,const double*weights,const double*expectations,const double*gates,const double*motor,const int*moves,int terms_stride,int limit,int*stats,const double*logits,int*permutations,double*evidence,int*evidence_counts,int*cover_updates,double feedback_half_life,int learning,const double*support,double*costs
+#ifdef MAXWELL_SPLIT_COVER
+ ,CoverWorkers* shared_workers
+#endif
+ ){
+#ifdef MAXWELL_SPLIT_COVER
+ static_assert(NREGIONS==12 && WIDTH==9600,"Specialist split-cover kernel");
+ static_assert(sizeof(CoverWorkers)<=2048,"Insufficient command storage");
+ const int job=blockIdx.x/(NREGIONS+1);
+ const int role=blockIdx.x%(NREGIONS+1);
+ CoverWorkers& shared=*reinterpret_cast<CoverWorkers*>(reinterpret_cast<char*>(shared_workers)+job*2048);
+ Coop* work=reinterpret_cast<Coop*>(costs+n*NREGIONS*COLS*COLS)+job*NREGIONS;
+ if(role==0){
+  if(threadIdx.x<32) learning_agent(n,tasks,scenes,episodes,states,pairs,regions,budgets,plans,weights,expectations,gates,motor,moves,terms_stride,limit,stats,logits,permutations,evidence,evidence_counts,cover_updates,feedback_half_life,learning,support,costs,work,shared);
+  return;
+ }
+ const int region=role-1;
+ Coop& coop=work[region];
+ double* ev=evidence+job*WIDTH*COLS;
+ int* perm=permutations+job*WIDTH;
+ if(threadIdx.x==0)coop.costs=costs+(job*NREGIONS+region)*COLS*COLS;
+ __shared__ int command;
+ unsigned last=0;
+ const double factor=exp2(-1./feedback_half_life);
+ for(;;){
+  if(threadIdx.x==0){
+   unsigned next;
+   do{next=cover_acquire(&shared.sequence);if(next==last)__nanosleep(64);}while(next==last);
+   last=next;
+   command=shared.command;
+  }
+  __syncthreads();
+  if(!command)return;
+  if(command==1)cover_region(ev,perm,shared.count,region,coop);
+  else if(threadIdx.x<32)observe_region(ev,support+job*terms_stride*(2*WIDTH),factor,
+                                      region,shared,shared.supported+region);
+  __threadfence();
+  __syncthreads();
+  if(threadIdx.x==0)cover_finished(&shared.finished);
+  __syncthreads();
+ }
+#else
+#if SIGNAL_WIDTH == 10368 || SIGNAL_WIDTH == 6144 || SIGNAL_WIDTH == 9600
  Coop* sh=reinterpret_cast<Coop*>(costs+n*(blockDim.x/32)*COLS*COLS)+blockIdx.x*NREGIONS;
 #elif defined(SPLUS_EYES)
  extern __shared__ Coop sh[];
 #else
  __shared__ Coop sh[NREGIONS];
 #endif
- __shared__ CoverWorkers workers;learning_agent(n,tasks,scenes,episodes,states,pairs,regions,budgets,plans,weights,expectations,gates,motor,moves,terms_stride,limit,stats,logits,permutations,evidence,evidence_counts,cover_updates,feedback_half_life,learning,support,costs,sh,workers);}
+ __shared__ CoverWorkers workers;learning_agent(n,tasks,scenes,episodes,states,pairs,regions,budgets,plans,weights,expectations,gates,motor,moves,terms_stride,limit,stats,logits,permutations,evidence,evidence_counts,cover_updates,feedback_half_life,learning,support,costs,sh,workers);
+#endif
+}

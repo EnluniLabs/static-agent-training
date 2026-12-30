@@ -1,0 +1,11 @@
+{
+  "poses": 648,
+  "eyes": 2,
+  "rows": 16,
+  "columns": 24,
+  "bits_per_pixel": 4,
+  "words_per_pose": 96,
+  "view_bits": 3072,
+  "combined_bits": 6144,
+  "packed_bytes": 248832
+}

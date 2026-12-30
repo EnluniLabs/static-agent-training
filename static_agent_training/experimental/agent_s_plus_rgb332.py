@@ -115,16 +115,20 @@ def tasks(seed, count, terrain="food", axis="mixed"):
 
 
 @lru_cache(maxsize=64)
-def kernel(qmax, width, size, view_bits, regions=REGIONS, eyes=False, move_cap=12, wired=False):
+def kernel(qmax, width, size, view_bits, regions=REGIONS, eyes=False, move_cap=12, wired=False, split_cover=False):
     src = Path(__file__).resolve().parents[1] / 'native/agent_s_plus_rgb332.cu'
     defines = f'#define QMAX {qmax}\n#define REGMAX {regions*4}\n#define CHAINS_PER_REGION 4\n#define NREGIONS {regions}\n'
     code=defines+f'#define SIGNAL_WIDTH {width}\n#define GRID_SIZE {size}\n#define VIEW_WIDTH {view_bits}\n'+src.read_text()
     if wired and regions==1:code='#define BLOCK_COVER 1\n'+code
     if wired:code='#define SPLUS_EYES_WIRING 1\n'+code
     if eyes:code='#define SPLUS_EYES 1\n'+code
-    if eyes and width in (864,10368):code=f'#define EYES_MOVE_LIMIT {move_cap}\n'+'#define SPLUS_DISTANCE 1\n'+code
+    if eyes and width in (864,6144,9600,10368):code=f'#define EYES_MOVE_LIMIT {move_cap}\n'+'#define SPLUS_DISTANCE 1\n'+code
+    if eyes and width == 9600 and regions == 12:
+        code='#define MAXWELL_SINGLE_TRANSLATION 1\n'+code
+    if split_cover:
+        code='#define MAXWELL_SPLIT_COVER 1\n'+code
     options=('--std=c++17','--fmad=false')
-    return cp.RawKernel(code,'learning_population',options=options),cp.RawKernel(
+    return cp.RawKernel(code,'learning_population',options=options,enable_cooperative_groups=split_cover),cp.RawKernel(
         code,'prepare_support',options=options)
 
 
@@ -171,7 +175,7 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     models=list(models); n=len(models)
     width = models[0].width
     regions = models[0].regions
-    if not 1<=regions<=(64 if eyes and width==10368 else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,10368))):
+    if not 1<=regions<=(64 if eyes and width in (6144,9600,10368) else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,6144,9600,10368))):
         raise ValueError("Invalid region count for sensory width")
     size = isqrt(field[1].shape[1])
     qmax=max(len(m.ids) for m in models); tmax=max(len(m.term_ids) for m in models)
@@ -207,13 +211,16 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     else:
         permutations,evidence,count=(cp.array(x,copy=True) for x in covering)
     stats=cp.zeros((n,13),dtype=cp.int32);updates=cp.zeros(n,dtype=cp.int32)
-    run,prep=kernel(qmax, width, size, {208: 200, 312: 300, 600: 588, 1200: 1176}.get(width, width//2),regions,eyes,move_cap,eyes and field[1].ndim==3)
+    split_cover = (eyes and width == 9600 and regions == 12 and n <= 12
+                   and learning and optimize_cover and parallel_cover
+                   and os.environ.get("MAXWELL_SPLIT_COVER") == "1")
+    run,prep=kernel(qmax, width, size, {208: 200, 312: 300, 600: 588, 1200: 1176}.get(width, width//2),regions,eyes,move_cap,eyes and field[1].ndim==3,split_cover)
     support=cp.empty((n,tmax,width,2),dtype=cp.float64)
     size=n*tmax*width
     prep(((size+255)//256,),(256,),(np.int32(size),logits,support))
     cols = (width+regions-1)//regions
     warps = regions if learning and optimize_cover and parallel_cover else 1
-    if width==10368:
+    if width in (6144,9600,10368):
         warps=min(warps,16)
         costs=np.uint64(0)
     else:
@@ -222,26 +229,31 @@ def _score_steps(models, field, seed, *, learning=True, covering=None, retain=Fa
     pairs=to_i([len(m.ids) for m in models])
     region_counts=to_i([regions]*n)
     budgets=to_i([m.reduction_budget for m in models])
-    if eyes and qmax > cols+1:
+    if eyes and width != 9600 and qmax > cols+1:
         raise ValueError("Too many pairs for activation scratch")
     shared_bytes=regions*(16*(cols+1)+8) if eyes else 0
     if eyes and field[1].ndim==3 and regions==1:
         shared_bytes+=96
         if learning and optimize_cover:warps=8
-    if width==10368:
+    if width in (6144,9600,10368):
         # One workspace per region, stored after the cost matrices.
         scratch = n*regions*(2*(cols+1)+1)
+        if split_cover:
+            scratch += n*regions*12
         prediction_words = n*regions*4*(width//64)
         costs = cp.empty(n*warps*cols*cols+scratch+prediction_words,dtype=cp.float64)
         shared_bytes=0
     if eyes and shared_bytes:
         run.max_dynamic_shared_size_bytes=shared_bytes
+    commands = cp.empty((n,2048), dtype=cp.uint8) if split_cover else None
     for start in range(0,len(coords),episode_chunk):
         end=min(start+episode_chunk,len(coords))
-        run((n,),(32*warps,),(np.int32(n),coords[start:end],scenes if eyes else scenes[start:end],np.int32(end-start),rng,
+        if split_cover:
+            commands.fill(0)
+        run((n*(regions+1) if split_cover else n,),(128 if split_cover else 32*warps,),(np.int32(n),coords[start:end],scenes if eyes else scenes[start:end],np.int32(end-start),rng,
             pairs,region_counts,budgets,
             plans,weights,output,gates,motor,moves,np.int32(tmax),np.int32(ROUNDS),stats,logits,
-            permutations,evidence,count,updates,np.float64(10000),np.int32(learning),support,costs),shared_mem=shared_bytes)
+            permutations,evidence,count,updates,np.float64(10000),np.int32(learning),support,costs)+((commands,) if split_cover else ()),shared_mem=shared_bytes)
         # Keep launches short so the desktop can service other GPU work.
         yield end,None
     result=cp.asnumpy(stats)
@@ -306,7 +318,7 @@ def run(directory, population, generations, episodes, seed, resume=False, terrai
     view_bits = field * field * colour_bits
     width = view_bits + (goal_bits or view_bits)
     goal_radius = field // 2 if goal_bits > 8 else LOCAL_GOAL_RADIUS
-    if not 1<=regions<=(64 if eyes and width==10368 else 10 if eyes and width==864 else 8) or (width%regions and not (eyes and width in (864,10368))):
+    if not 1<=regions<=8 or width%regions:
         raise ValueError('Invalid region count for sensory width')
     if axis not in ("mixed", "horizontal", "vertical"):
         raise ValueError("Unknown goal axis")

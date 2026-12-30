@@ -57,7 +57,7 @@ def _dump_json(data, handle, population, *, fast=False):
     handle.write('}')
 
 
-def write_json(path, data, *, population=None, fast=False):
+def write_json(path, data, *, population=None, fast=False, compresslevel=None):
     """Replace a complete file atomically; interrupted writes preserve its predecessor."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +66,7 @@ def write_json(path, data, *, population=None, fast=False):
         # Checkpoints and the candidate collection are replaced each generation;
         # prioritize save latency. Named exports retain archival compression.
         level = 1 if path.name in (CHECKPOINT, 'best-population.json.gz') else 9
-        with gzip.open(temporary, 'wt', encoding='utf-8', compresslevel=level) as handle:
+        with gzip.open(temporary, 'wt', encoding='utf-8', compresslevel=level if compresslevel is None else compresslevel) as handle:
             _dump_json(data, handle, population, fast=fast)
     else:
         with temporary.open('w', encoding='utf-8') as handle:

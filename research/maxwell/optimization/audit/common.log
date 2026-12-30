@@ -1,0 +1,23 @@
+niches Counter({4: 6, 11: 6, 18: 5, 13: 5, 6: 4, 24: 4, 25: 4, 23: 3, 1: 2, 3: 2, 26: 2, 0: 1, 2: 1, 5: 1, 7: 1, 8: 1, 9: 1, 10: 1, 12: 1, 14: 1, 15: 1, 16: 1, 17: 1, 19: 1, 20: 1, 21: 1, 22: 1, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1})
+1 mean corr 0.054935079467003566
+1 champ train / reeval / pop avg / best / selected avg / group agreement [0.62559172 0.57615744 0.56168015 0.59750326 0.56189998 0.45416667]
+2 mean corr 0.11107498267003768
+2 champ train / reeval / pop avg / best / selected avg / group agreement [0.60894829 0.58425534 0.56168015 0.59750326 0.56191013 0.4625    ]
+4 mean corr 0.19534683260791633
+4 champ train / reeval / pop avg / best / selected avg / group agreement [0.60630199 0.59016447 0.56168015 0.59750326 0.56235032 0.49166667]
+8 mean corr 0.2526244129739321
+8 champ train / reeval / pop avg / best / selected avg / group agreement [0.59889408 0.58762733 0.56168015 0.59750326 0.56203642 0.55      ]
+mean candidate SD 0.03199130332705946 SD avg candidate 0.008008849508171427
+train fitness range 0.5495385256076389 0.5975032621527777
+hits range 0.2717013888888889 0.34765625
+1 mean corr 0.03297325426054266
+1 champ train / reeval / pop avg / best / selected avg / group agreement [0.6250892  0.56942383 0.56355913 0.58986632 0.56456451 0.50833333]
+2 mean corr 0.05622883781472294
+2 champ train / reeval / pop avg / best / selected avg / group agreement [0.61177275 0.56956931 0.56355913 0.58986632 0.56420792 0.49583333]
+4 mean corr 0.11298594490507048
+4 champ train / reeval / pop avg / best / selected avg / group agreement [0.59716866 0.58132161 0.56355913 0.58986632 0.56486776 0.59166667]
+8 mean corr 0.23023767642921902
+8 champ train / reeval / pop avg / best / selected avg / group agreement [0.59364342 0.57771161 0.56355913 0.58986632 0.56436911 0.5       ]
+mean candidate SD 0.030769971337749415 SD avg candidate 0.006746051791112671
+train fitness range 0.5484320976562499 0.5898663159722223
+hits range 0.27734375 0.3389756944444445
